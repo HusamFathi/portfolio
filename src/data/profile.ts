@@ -12,7 +12,7 @@ export const profile = {
   timeZone: "Africa/Tripoli",
   email: "husamfathi132@gmail.com",
   phone: "+218926313362",
-  resume: "/Husam_Fathi_ALQidray_CV_2026.pdf",
+  resume: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Husam_Fathi_ALQidray_CV_2026.pdf`,
   availability: ["Full-time", "Part-time", "Remote", "Freelance"],
   languages: ["Arabic — native", "English — fluent"],
   links: {
