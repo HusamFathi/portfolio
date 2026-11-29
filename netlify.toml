@@ -1,0 +1,7 @@
+# Netlify builds the static export and serves out/ from the site root.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"

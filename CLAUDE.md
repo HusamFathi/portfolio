@@ -33,7 +33,7 @@ There is no test suite.
 
 `next.config.ts` sets `output: "export"` and `images.unoptimized`, so there are no server features: no API routes, server actions, middleware or runtime image optimization.
 
-When the site is served from a subpath (GitHub Pages), build with `PAGES_BASE_PATH=/portfolio npm run build`. The value is exposed as `NEXT_PUBLIC_BASE_PATH`, and hand-built links to files in `public/` must be prefixed with it (see `profile.resume`). There is currently no deploy workflow; deploying is done by hand.
+When the site is served from a subpath (GitHub Pages), build with `PAGES_BASE_PATH=/portfolio npm run build`. The value is exposed as `NEXT_PUBLIC_BASE_PATH`, and hand-built links to files in `public/` must be prefixed with it (see `profile.resume`). The live site is on Netlify, which serves from the root (no base path) and builds from `netlify.toml` (`npm run build`, publishing `out/`) on every push to `main`.
 
 ## README
 
