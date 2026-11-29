@@ -116,7 +116,6 @@ Campaign-driven bots for Facebook and Instagram that use OpenAI GPT to reply to 
 | --- | --- |
 | 🖼️ **[BG Remover Offline](https://play.google.com/store/apps/details?id=com.atheerio.media_tools)** | Offline, on-device background removal with Google ML Kit |
 | 🎞️ **[Etar: Video to Images](https://play.google.com/store/apps/dev?id=7723910534564217209)** | Extract quality frames from videos, then edit and share them |
-| 🛍️ **Zahy (ZAHY.LY)** | A Libyan e-commerce brand I started on the side; Arabic RTL React storefront |
 
 ## 🛠️ Skills
 

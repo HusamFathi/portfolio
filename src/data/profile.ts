@@ -136,12 +136,6 @@ export const moreWork = [
     meta: "Google Play · Atheer-io",
     url: "https://play.google.com/store/apps/dev?id=7723910534564217209",
   },
-  {
-    name: "Zahy (ZAHY.LY)",
-    description: "Side venture: a Libyan e-commerce brand. React storefront in Arabic RTL with an animated product grid and cart.",
-    meta: "Side venture",
-    url: "",
-  },
 ];
 
 // Tiered capabilities: core areas first, then the full toolkit.
