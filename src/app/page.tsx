@@ -314,7 +314,7 @@ export default function Home() {
             rail={
               <div data-reveal>
                 <h3 className="text-[1.0625rem] font-medium text-fg">Also shipped</h3>
-                <p className="t-label mt-1">Smaller apps on Google Play and a side venture.</p>
+                <p className="t-label mt-1">Smaller apps on Google Play.</p>
               </div>
             }
           >
