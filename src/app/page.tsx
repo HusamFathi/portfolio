@@ -24,6 +24,7 @@ import {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const isDev = process.env.NODE_ENV === "development";
+const toolkitCount = toolkit.reduce((n, g) => n + g.primary.length + g.rest.length, 0);
 
 function Ext({ href, children, className = "", label }: { href: string; children: ReactNode; className?: string; label?: string }) {
   return (
@@ -183,7 +184,7 @@ function ProjectShots({ shots, name }: { shots: Shot[]; name: string }) {
 export default function Home() {
   return (
     <>
-      <Nav email={profile.email} />
+      <Nav />
       <RevealObserver />
 
       <main id="top" className="flex-1">
@@ -473,51 +474,59 @@ export default function Home() {
           id="capabilities"
           label="Capabilities"
           title="Strongest in mobile, backend and AI automation."
-          intro="Four areas I work in every day, then the wider toolkit I use in production."
+          intro="Four areas I work in every day. The full toolkit is folded away below for anyone who wants the detail."
         >
           <Row>
-            <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2" data-reveal>
+            <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4" data-reveal>
               {coreCapabilities.map((c) => (
                 <div key={c.area} className="border-t border-line-strong pt-5">
                   <p className="t-label">{c.area}</p>
-                  <h3 className="t-h3 mt-2">{c.lead}</h3>
-                  <p className="t-body mt-3">{c.description}</p>
-                  <p className="mt-4 font-mono text-[0.8125rem] leading-relaxed text-fg-3">{c.tools.join(" · ")}</p>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight">{c.lead}</h3>
+                  <p className="t-small mt-2">{c.description}</p>
                 </div>
               ))}
             </div>
           </Row>
 
-          <Row
-            className="mt-20"
-            rail={
-              <div data-reveal>
-                <h3 className="text-[1.0625rem] font-medium text-fg">Full toolkit</h3>
-                <p className="t-label mt-1">
-                  <span className="text-fg">Primary</span> tools first, <span className="text-fg-3">supporting</span> after.
-                </p>
-              </div>
-            }
-          >
-            <dl data-reveal>
-              {toolkit.map((g) => (
-                <div key={g.group} className="grid gap-y-1 border-t border-line py-3.5 sm:grid-cols-9 sm:gap-x-6">
-                  <dt className="t-label sm:col-span-2">{g.group}</dt>
-                  <dd className="text-[0.9375rem] leading-relaxed sm:col-span-7">
-                    {g.primary.map((t) => (
-                      <span key={t} className="mr-4 inline-block text-fg">
-                        {t}
-                      </span>
-                    ))}
-                    {g.rest.map((t) => (
-                      <span key={t} className="mr-4 inline-block text-fg-3">
-                        {t}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <Row className="mt-16">
+            <details className="group border-y border-line" data-reveal>
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span className="block text-[1.0625rem] font-medium text-fg">Full toolkit</span>
+                  <span className="t-label block">
+                    {toolkit.length} areas · {toolkitCount} tools
+                  </span>
+                </span>
+                <span className="inline-flex items-center gap-3 text-[0.9375rem] text-fg-2 transition-colors group-hover:text-fg">
+                  <span className="group-open:hidden">Show</span>
+                  <span className="hidden group-open:inline">Hide</span>
+                  <span aria-hidden className="text-lg leading-none transition-transform duration-200 group-open:rotate-45">
+                    +
+                  </span>
+                </span>
+              </summary>
+              <p className="t-label pb-4">Main tools first, then supporting tools after the “also” marker.</p>
+              <dl>
+                {toolkit.map((g) => (
+                  <div key={g.group} className="grid gap-y-1 border-t border-line py-3.5 sm:grid-cols-9 sm:gap-x-6">
+                    <dt className="t-label sm:col-span-2">{g.group}</dt>
+                    <dd className="text-[0.9375rem] leading-relaxed sm:col-span-7">
+                      {g.primary.map((t) => (
+                        <span key={t} className="mr-4 inline-block text-fg">
+                          {t}
+                        </span>
+                      ))}
+                      {g.rest.length > 0 && <span className="t-meta mr-3 inline-block">also</span>}
+                      {g.rest.map((t) => (
+                        <span key={t} className="mr-4 inline-block text-fg-2">
+                          {t}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           </Row>
         </Section>
 

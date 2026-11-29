@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const items = [
   { id: "work", label: "Work" },
@@ -10,9 +10,11 @@ const items = [
   { id: "contact", label: "Contact" },
 ];
 
-export function Nav({ email }: { email: string }) {
+export function Nav() {
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -41,9 +43,15 @@ export function Nav({ email }: { email: string }) {
     };
   }, []);
 
+  // Opening the menu moves focus into it; Escape closes it and hands focus back to the toggle.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    menuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -89,18 +97,20 @@ export function Nav({ email }: { email: string }) {
 
         <div className="flex items-center gap-2">
           <a
-            href={`mailto:${email}`}
-            className="inline-flex h-8 items-center rounded-[4px] border border-line-strong px-3 text-[0.8125rem] font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="inline-flex h-11 items-center rounded-[4px] border border-line-strong px-4 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent md:h-9 md:px-3 md:text-[0.8125rem]"
           >
             Hire me
           </a>
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-line-strong text-fg md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-line-strong text-fg md:hidden"
           >
             <span className="relative block h-2.5 w-3.5" aria-hidden>
               <span
@@ -119,7 +129,7 @@ export function Nav({ email }: { email: string }) {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line md:hidden">
+        <nav ref={menuRef} id="mobile-nav" aria-label="Mobile" className="border-t border-line md:hidden">
           <ul className="container-x py-2">
             {items.map((item, i) => (
               <li key={item.id}>

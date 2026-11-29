@@ -165,25 +165,21 @@ export const coreCapabilities = [
     area: "Mobile",
     lead: "Flutter & Dart",
     description: "Cross-platform apps on Clean Architecture, shipped and maintained on Google Play.",
-    tools: ["BLoC", "GetIt", "go_router", "fpdart", "Hive", "Firebase"],
   },
   {
     area: "Backend",
     lead: "Python & Django",
     description: "ASGI APIs with real-time WebSockets and async work queues.",
-    tools: ["DRF", "Channels", "Celery", "Redis", "RabbitMQ", "PostgreSQL"],
   },
   {
     area: "AI & Automation",
     lead: "OpenAI & Meta APIs",
     description: "GPT-powered bots, generation pipelines, scrapers and automation tooling.",
-    tools: ["OpenAI API", "Meta Graph API", "Svix", "Web scraping"],
   },
   {
     area: "Production",
     lead: "Deploy & observe",
     description: "Containerised services, auth, payments and monitoring in production.",
-    tools: ["Docker", "Nginx", "Sentry", "PostHog", "RevenueCat", "Adapty"],
   },
 ];
 
