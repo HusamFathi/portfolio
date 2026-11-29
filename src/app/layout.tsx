@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { yearsShipping } from "@/data/profile";
+import { profile } from "@/data/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,9 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Husam Fathi ALQidray — Full-Stack Software Engineer",
-  description:
-    `Full-Stack Software Engineer building Flutter apps, real-time Django backends and AI automation. ${yearsShipping} years shipping production software.`,
+  title: `${profile.name} — ${profile.title}`,
+  description: profile.metaDescription,
 };
 
 export const viewport: Viewport = {

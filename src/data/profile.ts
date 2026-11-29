@@ -4,6 +4,17 @@
 // Years of professional shipping, used everywhere the site states experience. Update it here only.
 export const yearsShipping = 7;
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export type Link = { label: string; url: string };
+
+const links = {
+  github: "https://github.com/HusamFathi",
+  linkedin: "https://linkedin.com/in/husam-f-alqidray-6ab362219/",
+  fiverr: "https://www.fiverr.com/hussam_f",
+  freelancer: "https://www.freelancer.com/u/HussamF132",
+};
+
 export const profile = {
   name: "Husam Fathi ALQidray",
   greetingName: "Husam Fathi",
@@ -12,31 +23,71 @@ export const profile = {
   headline: "I build the whole product, from Flutter app to RabbitMQ queue.",
   intro:
     "Cross-platform Flutter apps on Google Play, real-time Django backends and AI-driven automation — designed, built and kept running in production.",
+  metaDescription: `Full-Stack Software Engineer building Flutter apps, real-time Django backends and AI automation. ${yearsShipping} years shipping production software.`,
+  // Availability line in the hero; `more` is hidden on small screens.
+  status: { short: "Open to full-time roles", more: " — remote welcome, part-time and freelance too" },
   location: "Libya",
+  utcOffset: "UTC+2",
   timeZone: "Africa/Tripoli",
   email: "husamfathi132@gmail.com",
   phone: "+218926313362",
   phoneDisplay: "+218 92 631 3362",
-  resume: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Husam_Fathi_ALQidray_CV_2026.pdf`,
-  availability: ["Full-time", "Part-time", "Remote", "Freelance"],
-  languages: ["Arabic — native", "English — fluent"],
-  links: {
-    github: "https://github.com/HusamFathi",
-    linkedin: "https://linkedin.com/in/husam-f-alqidray-6ab362219/",
-    fiverr: "https://www.fiverr.com/hussam_f",
-    freelancer: "https://www.freelancer.com/u/HussamF132",
-  },
+  resume: `${basePath}/Husam_Fathi_ALQidray_CV_2026.pdf`,
+  links,
   playAccounts: [
-    { name: "Atheerio", url: "https://play.google.com/store/apps/dev?id=5027869535780838024" },
-    { name: "Atheer-io", url: "https://play.google.com/store/apps/dev?id=7723910534564217209" },
-    { name: "MSF-HoR", url: "https://play.google.com/store/apps/dev?id=7956219089975954704" },
-  ],
+    { label: "Atheerio", url: "https://play.google.com/store/apps/dev?id=5027869535780838024" },
+    { label: "Atheer-io", url: "https://play.google.com/store/apps/dev?id=7723910534564217209" },
+    { label: "MSF-HoR", url: "https://play.google.com/store/apps/dev?id=7956219089975954704" },
+  ] satisfies Link[],
 };
 
-export const about = {
-  heading: "Building production software since 2019.",
-  lead: `${yearsShipping} years shipping mobile, web and backend systems for production — often as the only engineer on the project.`,
-};
+/*
+ * Page sections, in order. The ids are the anchors used by the nav and the
+ * section elements, so this is the only place they are defined.
+ */
+export const sections = {
+  work: {
+    id: "work",
+    nav: "Work",
+    label: "Selected work",
+    title: "Two products I designed, built and run on my own.",
+    intro: "Mobile app, web front end, backend and infrastructure — each one a solo, end-to-end build.",
+  },
+  experience: {
+    id: "experience",
+    nav: "Experience",
+    label: "Experience",
+    title: `${yearsShipping} years of shipping, in-house and freelance.`,
+  },
+  about: {
+    id: "about",
+    nav: "About",
+    label: "About",
+    title: "Building production software since 2019.",
+  },
+  capabilities: {
+    id: "capabilities",
+    nav: "Capabilities",
+    label: "Capabilities",
+    title: "Strongest in mobile, backend and AI automation.",
+    intro: "Four areas I work in every day. The full toolkit is folded away below for anyone who wants the detail.",
+  },
+  contact: {
+    id: "contact",
+    nav: "Contact",
+    label: "Contact",
+    title: "Hiring a mobile or full-stack engineer?",
+    intro:
+      "I’m looking for a full-time role in mobile, backend or AI integration. Remote, part-time and freelance work are welcome too.",
+  },
+} as const;
+
+export type SectionInfo = { id: string; label: string; title: string; intro?: string };
+export type NavItem = { id: string; label: string };
+
+export const navItems: NavItem[] = Object.values(sections).map((s) => ({ id: s.id, label: s.nav }));
+
+export const aboutLead = `${yearsShipping} years shipping mobile, web and backend systems for production — often as the only engineer on the project.`;
 
 // Quiet facts list in About — no marketing counters.
 export const facts = [
@@ -49,7 +100,11 @@ export const facts = [
 
 // What's true right now — shown in the hero.
 export const now = [
-  { what: "Lead Mobile Developer", where: "Media Services Foundation · Libyan House of Representatives", since: "2022" },
+  {
+    what: "Lead Mobile Developer",
+    where: "Media Services Foundation · Libyan House of Representatives",
+    since: "2022",
+  },
   { what: "Building Skillably", where: "AI learning platform", since: "2024" },
   { what: "Building Autobots", where: "Social automation", since: "2024" },
 ];
@@ -58,9 +113,23 @@ export type ArchLayer = { layer: string; nodes: string[]; note?: string };
 export type PipeStep = { step: string; node: string; note?: string; key?: boolean /* highlight a measured result */ };
 export type Diagram = { type: "layers"; layers: ArchLayer[] } | { type: "pipeline"; steps: PipeStep[] };
 
-export const projects = [
+export type Project = {
+  name: string;
+  kind: string;
+  role: string;
+  period: string;
+  surfaces: string[];
+  summary: string;
+  built: string[];
+  outcome: string;
+  stack: string[];
+  diagram: Diagram;
+  links: Link[];
+};
+
+// Displayed in this order and numbered by position (01, 02, …).
+export const projects: Project[] = [
   {
-    index: "01",
     name: "Skillably",
     kind: "AI-powered learning platform",
     role: "Solo full-stack developer",
@@ -74,7 +143,8 @@ export const projects = [
       "Per-user Redis caching through a custom DRF generic-view mixin; Adapty subscription webhooks processed asynchronously on Celery.",
       "Flutter app on Clean Architecture, BLoC, GetIt and go_router, with ML Kit background removal, l10n, Sentry and offline Hive caching.",
     ],
-    outcome: "Live on Google Play. The whole stack — Django, Celery worker and beat, Redis, RabbitMQ, Nginx, PostgreSQL — ships from one compose.yaml with automated deploy scripts.",
+    outcome:
+      "Live on Google Play. The whole stack — Django, Celery worker and beat, Redis, RabbitMQ, Nginx, PostgreSQL — ships from one compose.yaml with automated deploy scripts.",
     stack: ["Flutter", "Django 6.0", "Channels", "Celery", "Redis", "RabbitMQ", "PostgreSQL", "Docker", "Next.js 15"],
     diagram: {
       type: "layers",
@@ -85,14 +155,13 @@ export const projects = [
         { layer: "async", nodes: ["Celery worker + beat", "RabbitMQ"], note: "Adapty webhooks" },
         { layer: "data", nodes: ["PostgreSQL", "Redis cache"] },
       ],
-    } as Diagram,
+    },
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.atheerio.skillab.ly" },
       { label: "skillab.ly", url: "https://skillab.ly" },
     ],
   },
   {
-    index: "02",
     name: "Autobots",
     kind: "Social media automation platform",
     role: "Solo full-stack developer",
@@ -106,7 +175,8 @@ export const projects = [
       "Clean Architecture / DDD domain entities (e.g. FacebookPageWebhookEventEntity) that isolate API payloads from database models.",
       "Flutter app with BLoC, GetIt, go_router and fpdart, offline Hive + Dio caching, dynamic i18n, and Talker logging for production observability.",
     ],
-    outcome: "Meta webhooks are acknowledged with a 200 OK in under 50 ms, eliminating third-party timeout retries. Rich domain entities reduced integration bugs.",
+    outcome:
+      "Meta webhooks are acknowledged with a 200 OK in under 50 ms, eliminating third-party timeout retries. Rich domain entities reduced integration bugs.",
     stack: ["Django", "Celery", "RabbitMQ", "Kombu", "Svix", "OpenAI", "Meta Graph API", "Flutter", "Next.js 16"],
     diagram: {
       type: "pipeline",
@@ -118,12 +188,14 @@ export const projects = [
         { step: "generate", node: "OpenAI GPT" },
         { step: "act", node: "Graph API reply" },
       ],
-    } as Diagram,
-    links: [] as { label: string; url: string }[],
+    },
+    links: [],
   },
 ];
 
-export const moreWork = [
+export type SmallProject = { name: string; description: string; meta: string; url?: string };
+
+export const moreWork: SmallProject[] = [
   {
     name: "BG Remover Offline",
     description: "Offline, on-device background removal powered by Google ML Kit.",
@@ -162,15 +234,41 @@ export const coreCapabilities = [
   },
 ];
 
-export const toolkit: { group: string; primary: string[]; rest: string[] }[] = [
+export type ToolGroup = { group: string; primary: string[]; rest: string[] };
+
+export const toolkit: ToolGroup[] = [
   { group: "Languages", primary: ["Dart", "Python", "TypeScript"], rest: ["JavaScript", "SQL"] },
-  { group: "Mobile", primary: ["Flutter", "BLoC", "Clean Architecture"], rest: ["GetIt", "go_router", "fpdart", "Mason", "Flutter l10n", "Hive", "Dio Cache", "encrypt_shared_preferences"] },
-  { group: "Backend", primary: ["Django 6.0 (ASGI)", "Django REST Framework", "Channels"], rest: ["WebSockets", "django-allauth", "Pydantic", "Psycopg3", "Gunicorn"] },
+  {
+    group: "Mobile",
+    primary: ["Flutter", "BLoC", "Clean Architecture"],
+    rest: ["GetIt", "go_router", "fpdart", "Mason", "Flutter l10n", "Hive", "Dio Cache", "encrypt_shared_preferences"],
+  },
+  {
+    group: "Backend",
+    primary: ["Django 6.0 (ASGI)", "Django REST Framework", "Channels"],
+    rest: ["WebSockets", "django-allauth", "Pydantic", "Psycopg3", "Gunicorn"],
+  },
   { group: "Async & queues", primary: ["Celery", "Redis", "RabbitMQ"], rest: ["django-celery-beat", "Kombu"] },
-  { group: "AI & automation", primary: ["OpenAI API"], rest: ["Python AI scripting", "Web scraping", "Automation pipelines"] },
-  { group: "Web frontend", primary: ["Next.js 15/16", "React 19", "Tailwind CSS v4"], rest: ["GSAP", "Framer Motion", "Radix UI", "HeroUI", "tsparticles"] },
-  { group: "APIs & integrations", primary: ["Meta Graph API", "Firebase Admin SDK"], rest: ["Svix", "Stripe", "RevenueCat", "Adapty", "Google API Console"] },
-  { group: "Auth & security", primary: ["JWT", "Firebase Auth"], rest: ["Google OAuth", "Social auth", "CSRF / CORS policies"] },
+  {
+    group: "AI & automation",
+    primary: ["OpenAI API"],
+    rest: ["Python AI scripting", "Web scraping", "Automation pipelines"],
+  },
+  {
+    group: "Web frontend",
+    primary: ["Next.js 15/16", "React 19", "Tailwind CSS v4"],
+    rest: ["GSAP", "Framer Motion", "Radix UI", "HeroUI", "tsparticles"],
+  },
+  {
+    group: "APIs & integrations",
+    primary: ["Meta Graph API", "Firebase Admin SDK"],
+    rest: ["Svix", "Stripe", "RevenueCat", "Adapty", "Google API Console"],
+  },
+  {
+    group: "Auth & security",
+    primary: ["JWT", "Firebase Auth"],
+    rest: ["Google OAuth", "Social auth", "CSRF / CORS policies"],
+  },
   { group: "Observability", primary: ["Sentry", "PostHog"], rest: ["Mixpanel", "Talker", "Pretty Dio Logger"] },
   { group: "DevOps", primary: ["Docker", "PostgreSQL", "Nginx"], rest: ["Docker Compose", "SQLite", "Git / GitHub"] },
   { group: "Testing", primary: ["bloc_test", "Unit tests"], rest: ["mocktail"] },
@@ -216,3 +314,18 @@ export const education = {
   year: "2021",
   certifications: ["Udemy — Flutter & Dart"],
 };
+
+// Contact section: direct channels, then freelance marketplaces.
+export type ContactChannel = { label: string; value: string; href: string; icon: string; external: boolean };
+
+export const contactChannels: ContactChannel[] = [
+  { label: "LinkedIn", value: "husam-f-alqidray", href: links.linkedin, icon: "↗", external: true },
+  { label: "Résumé", value: "PDF, 2026", href: profile.resume, icon: "↓", external: true },
+  { label: "GitHub", value: "HusamFathi", href: links.github, icon: "↗", external: true },
+  { label: "Phone", value: profile.phoneDisplay, href: `tel:${profile.phone}`, icon: "", external: false },
+];
+
+export const freelanceProfiles: (Link & { ariaLabel: string })[] = [
+  { label: "Fiverr", url: links.fiverr, ariaLabel: "Fiverr profile" },
+  { label: "Freelancer.com", url: links.freelancer, ariaLabel: "Freelancer.com profile" },
+];
