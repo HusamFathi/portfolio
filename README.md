@@ -134,6 +134,17 @@ Campaign-driven bots for Facebook and Instagram that use OpenAI GPT to reply to 
 | 🐳 **DevOps** | ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white) |
 | 🧪 **Testing** | ![bloc_test](https://img.shields.io/badge/bloc__test-0175C2) ![mocktail](https://img.shields.io/badge/mocktail-7B1FA2) ![Unit tests](https://img.shields.io/badge/Unit_tests-2E7D32) |
 
+## 📊 GitHub stats
+
+<div align="center">
+
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=HusamFathi&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="Husam's GitHub stats" />
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=HusamFathi&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top languages" />
+
+<img src="https://streak-stats.demolab.com?user=HusamFathi&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+
+</div>
+
 ## 🎓 Education
 
 🏫 **B.Sc. Electrical & Communication Engineering**, University of Benghazi, 2021
