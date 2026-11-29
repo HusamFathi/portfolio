@@ -56,11 +56,6 @@ export const now = [
 
 export type ArchLayer = { layer: string; nodes: string[]; note?: string };
 export type PipeStep = { step: string; node: string; note?: string; key?: boolean /* highlight a measured result */ };
-// App screenshots shown above each project. Put the files in public/work/ with these names.
-// Missing files are skipped on the live site (and shown as placeholders in `npm run dev`).
-// Portrait phone captures (about 9:19.5) look best. Write each alt as what the screen shows.
-export type Shot = { src: string; alt: string };
-
 export type Diagram = { type: "layers"; layers: ArchLayer[] } | { type: "pipeline"; steps: PipeStep[] };
 
 export const projects = [
@@ -91,11 +86,6 @@ export const projects = [
         { layer: "data", nodes: ["PostgreSQL", "Redis cache"] },
       ],
     } as Diagram,
-    shots: [
-      { src: "/work/skillably-1.png", alt: "Skillably app screen" },
-      { src: "/work/skillably-2.png", alt: "Skillably app screen" },
-      { src: "/work/skillably-3.png", alt: "Skillably app screen" },
-    ] as Shot[],
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.atheerio.skillab.ly" },
       { label: "skillab.ly", url: "https://skillab.ly" },
@@ -129,11 +119,6 @@ export const projects = [
         { step: "act", node: "Graph API reply" },
       ],
     } as Diagram,
-    shots: [
-      { src: "/work/autobots-1.png", alt: "Autobots app screen" },
-      { src: "/work/autobots-2.png", alt: "Autobots app screen" },
-      { src: "/work/autobots-3.png", alt: "Autobots app screen" },
-    ] as Shot[],
     links: [] as { label: string; url: string }[],
   },
 ];

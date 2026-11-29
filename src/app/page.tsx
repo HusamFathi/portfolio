@@ -1,6 +1,3 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/CopyEmail";
 import { LocalTime } from "@/components/LocalTime";
@@ -18,12 +15,9 @@ import {
   projects,
   toolkit,
   type Diagram,
-  type Shot,
   yearsShipping,
 } from "@/data/profile";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const isDev = process.env.NODE_ENV === "development";
 const toolkitCount = toolkit.reduce((n, g) => n + g.primary.length + g.rest.length, 0);
 
 function Ext({ href, children, className = "", label }: { href: string; children: ReactNode; className?: string; label?: string }) {
@@ -145,42 +139,6 @@ function SystemDiagram({ diagram, name }: { diagram: Diagram; name: string }) {
   );
 }
 
-/* ───────── App screenshots: checked at build time, so a missing file never ships a broken image ───────── */
-
-function ProjectShots({ shots, name }: { shots: Shot[]; name: string }) {
-  const present = shots.filter((s) => existsSync(join(process.cwd(), "public", s.src)));
-  const missing = shots.filter((s) => !present.includes(s));
-  if (present.length === 0 && !isDev) return null;
-
-  return (
-    <div
-      role="group"
-      aria-label={`${name} screenshots`}
-      tabIndex={0}
-      className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
-    >
-      {present.map((s) => (
-        <div key={s.src} className="relative aspect-[9/19.5] w-[62%] shrink-0 snap-start overflow-hidden rounded-[6px] border border-line bg-raised sm:w-auto">
-          <Image src={`${basePath}${s.src}`} alt={s.alt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 62vw" className="object-cover object-top" />
-        </div>
-      ))}
-      {isDev &&
-        missing.map((s) => (
-          <div
-            key={s.src}
-            className="flex aspect-[9/19.5] w-[62%] shrink-0 snap-start items-center justify-center rounded-[6px] border border-dashed border-line-strong p-4 text-center sm:w-auto"
-          >
-            <span className="t-meta">
-              dev only — add
-              <br />
-              public{s.src}
-            </span>
-          </div>
-        ))}
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -280,9 +238,7 @@ export default function Home() {
                 <p className="mt-3 text-lg text-fg-2">{p.kind}</p>
                 <p className="t-lead mt-8 max-w-[44rem] text-balance">{p.outcome}</p>
 
-                {/* The evidence: the shipped app, then the system that runs it */}
-                <div className="mt-10 space-y-4 lg:mt-12">
-                  <ProjectShots shots={p.shots} name={p.name} />
+                <div className="mt-10 lg:mt-12">
                   <SystemDiagram diagram={p.diagram} name={p.name} />
                 </div>
 
