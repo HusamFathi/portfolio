@@ -54,11 +54,25 @@ body {
 
 /* ───────────── Type system ───────────── */
 @layer components {
+  /* Two headline tiers only: the hero claim leads, project names and the contact ask sit one clear step below. */
   .t-display {
-    font-size: clamp(2.75rem, 1.6rem + 5.4vw, 6rem);
-    line-height: 0.96;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.5rem, 1.45rem + 4.6vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
     font-weight: 600;
+  }
+  .t-title {
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+  }
+  /* Large supporting line: the name under the hero claim, the email address in Contact */
+  .t-sub {
+    font-size: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 500;
   }
   .t-h2 {
     font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);

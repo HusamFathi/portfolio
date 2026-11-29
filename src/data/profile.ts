@@ -1,17 +1,22 @@
 // All portfolio content lives here — edit this file to update the site.
 // Every fact below comes from the CV (Husam_Fathi_ALQidray_CV_2026.pdf).
 
+// Years of professional shipping, used everywhere the site states experience. Update it here only.
+export const yearsShipping = 7;
+
 export const profile = {
   name: "Husam Fathi ALQidray",
   greetingName: "Husam Fathi",
   title: "Full-Stack Software Engineer",
-  tagline: ["Flutter", "Django", "Next.js", "AI & Automation"],
+  // The hero claim: what only this portfolio can say, backed by the projects below.
+  headline: "I build the whole product, from Flutter app to RabbitMQ queue.",
   intro:
-    "I design, build and ship production software end to end — cross-platform Flutter apps on Google Play, real-time Django backends, and AI-driven automation.",
+    "Cross-platform Flutter apps on Google Play, real-time Django backends and AI-driven automation — designed, built and kept running in production.",
   location: "Libya",
   timeZone: "Africa/Tripoli",
   email: "husamfathi132@gmail.com",
   phone: "+218926313362",
+  phoneDisplay: "+218 92 631 3362",
   resume: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Husam_Fathi_ALQidray_CV_2026.pdf`,
   availability: ["Full-time", "Part-time", "Remote", "Freelance"],
   languages: ["Arabic — native", "English — fluent"],
@@ -30,17 +35,12 @@ export const profile = {
 
 export const about = {
   heading: "Building production software since 2019.",
-  lead: "Six-plus years shipping mobile, web and backend systems for production — often as the only engineer on the project.",
-  paragraphs: [
-    "On mobile I work in Flutter and Dart with Clean Architecture, BLoC, GetIt and go_router, and I own the whole release path: architecture, UI, versioning, Play Store policy and listing optimisation.",
-    "On the backend I build with Django 6.0 (ASGI) and Django REST Framework, with real-time features over Channels and WebSockets, background work on Celery, Redis and RabbitMQ, and everything containerised behind Nginx and PostgreSQL.",
-    "Across both, I integrate AI and automation — OpenAI-powered bots, scraping and automation pipelines, and Meta Graph API workflows.",
-  ],
+  lead: `${yearsShipping} years shipping mobile, web and backend systems for production — often as the only engineer on the project.`,
 };
 
 // Quiet facts list in About — no marketing counters.
 export const facts = [
-  { label: "Experience", value: "6+ years, shipping since 2019" },
+  { label: "Experience", value: `${yearsShipping} years, shipping since 2019` },
   { label: "Google Play", value: "Apps published under 3 developer accounts" },
   { label: "Freelance", value: "5-star rated on Fiverr and Freelancer.com" },
   { label: "Open source", value: "14 public repositories on GitHub" },
@@ -49,13 +49,18 @@ export const facts = [
 
 // What's true right now — shown in the hero.
 export const now = [
-  { what: "Lead Mobile Developer", where: "Media Services Foundation", since: "2022" },
+  { what: "Lead Mobile Developer", where: "Media Services Foundation · Libyan House of Representatives", since: "2022" },
   { what: "Building Skillably", where: "AI learning platform", since: "2024" },
   { what: "Building Autobots", where: "Social automation", since: "2024" },
 ];
 
 export type ArchLayer = { layer: string; nodes: string[]; note?: string };
 export type PipeStep = { step: string; node: string; note?: string; key?: boolean /* highlight a measured result */ };
+// App screenshots shown above each project. Put the files in public/work/ with these names.
+// Missing files are skipped on the live site (and shown as placeholders in `npm run dev`).
+// Portrait phone captures (about 9:19.5) look best. Write each alt as what the screen shows.
+export type Shot = { src: string; alt: string };
+
 export type Diagram = { type: "layers"; layers: ArchLayer[] } | { type: "pipeline"; steps: PipeStep[] };
 
 export const projects = [
@@ -86,6 +91,11 @@ export const projects = [
         { layer: "data", nodes: ["PostgreSQL", "Redis cache"] },
       ],
     } as Diagram,
+    shots: [
+      { src: "/work/skillably-1.png", alt: "Skillably app screen" },
+      { src: "/work/skillably-2.png", alt: "Skillably app screen" },
+      { src: "/work/skillably-3.png", alt: "Skillably app screen" },
+    ] as Shot[],
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.atheerio.skillab.ly" },
       { label: "skillab.ly", url: "https://skillab.ly" },
@@ -119,6 +129,11 @@ export const projects = [
         { step: "act", node: "Graph API reply" },
       ],
     } as Diagram,
+    shots: [
+      { src: "/work/autobots-1.png", alt: "Autobots app screen" },
+      { src: "/work/autobots-2.png", alt: "Autobots app screen" },
+      { src: "/work/autobots-3.png", alt: "Autobots app screen" },
+    ] as Shot[],
     links: [] as { label: string; url: string }[],
   },
 ];

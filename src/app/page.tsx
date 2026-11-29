@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/CopyEmail";
 import { LocalTime } from "@/components/LocalTime";
@@ -15,7 +18,12 @@ import {
   projects,
   toolkit,
   type Diagram,
+  type Shot,
+  yearsShipping,
 } from "@/data/profile";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const isDev = process.env.NODE_ENV === "development";
 
 function Ext({ href, children, className = "", label }: { href: string; children: ReactNode; className?: string; label?: string }) {
   return (
@@ -121,7 +129,7 @@ function SystemDiagram({ diagram, name }: { diagram: Diagram; name: string }) {
           >
             <span aria-hidden className="absolute left-0 top-[1.05rem] h-[7px] w-[7px] rounded-full border border-fg-3 bg-raised lg:hidden" />
             <span className="t-meta w-[5.5rem] shrink-0 lg:block lg:w-auto">
-              <span className="text-fg-3/70">{String(i + 1).padStart(2, "0")}</span> {s.step}
+              <span className="text-fg-3">{String(i + 1).padStart(2, "0")}</span> {s.step}
             </span>
             <span className="step relative inline-block whitespace-nowrap rounded-[3px] border bg-raised px-2 py-1.5 font-mono text-xs lg:mt-2.5">
               {s.node}
@@ -136,6 +144,42 @@ function SystemDiagram({ diagram, name }: { diagram: Diagram; name: string }) {
   );
 }
 
+/* ───────── App screenshots: checked at build time, so a missing file never ships a broken image ───────── */
+
+function ProjectShots({ shots, name }: { shots: Shot[]; name: string }) {
+  const present = shots.filter((s) => existsSync(join(process.cwd(), "public", s.src)));
+  const missing = shots.filter((s) => !present.includes(s));
+  if (present.length === 0 && !isDev) return null;
+
+  return (
+    <div
+      role="group"
+      aria-label={`${name} screenshots`}
+      tabIndex={0}
+      className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
+    >
+      {present.map((s) => (
+        <div key={s.src} className="relative aspect-[9/19.5] w-[62%] shrink-0 snap-start overflow-hidden rounded-[6px] border border-line bg-raised sm:w-auto">
+          <Image src={`${basePath}${s.src}`} alt={s.alt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 62vw" className="object-cover object-top" />
+        </div>
+      ))}
+      {isDev &&
+        missing.map((s) => (
+          <div
+            key={s.src}
+            className="flex aspect-[9/19.5] w-[62%] shrink-0 snap-start items-center justify-center rounded-[6px] border border-dashed border-line-strong p-4 text-center sm:w-auto"
+          >
+            <span className="t-meta">
+              dev only — add
+              <br />
+              public{s.src}
+            </span>
+          </div>
+        ))}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -145,12 +189,12 @@ export default function Home() {
       <main id="top" className="flex-1">
         {/* ───────── Hero ───────── */}
         <section aria-labelledby="hero-title">
-          <div className="container-x pt-24 pb-20 sm:pt-28 lg:pt-32 lg:pb-28">
+          <div className="container-x pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20">
             <div className="rise flex items-center justify-between gap-4">
               <p className="t-label flex items-center gap-2.5">
                 <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                 <span>
-                  Available for work<span className="hidden sm:inline"> — full-time, part-time, remote or freelance</span>
+                  Open to full-time roles<span className="hidden sm:inline"> — remote welcome, part-time and freelance too</span>
                 </span>
               </p>
               <p className="t-meta shrink-0">
@@ -162,12 +206,18 @@ export default function Home() {
             </div>
             <div aria-hidden className="draw-line mt-4 h-px bg-line" />
 
-            <h1 id="hero-title" className="rise t-display mt-16 sm:mt-20 lg:mt-28" style={{ animationDelay: "80ms" }}>
-              Hi, I&apos;m <span className="whitespace-nowrap">{profile.greetingName}.</span>
-              <span className="mt-3 block text-[0.6em] leading-[1.02] tracking-[-0.04em] text-fg-3">{profile.title}.</span>
+            <h1
+              id="hero-title"
+              className="rise t-display mt-12 max-w-[18ch] text-balance sm:mt-16 lg:mt-20"
+              style={{ animationDelay: "80ms" }}
+            >
+              {profile.headline}
+              <span className="t-sub mt-5 block text-pretty text-fg-3">
+                {profile.greetingName}, <span className="whitespace-nowrap">{profile.title.toLowerCase()}.</span>
+              </span>
             </h1>
 
-            <div className="rise mt-14 grid gap-y-10 border-t border-line pt-8 lg:mt-20 lg:grid-cols-12 lg:gap-x-8" style={{ animationDelay: "180ms" }}>
+            <div className="rise mt-10 grid gap-y-10 border-t border-line pt-8 lg:mt-14 lg:grid-cols-12 lg:gap-x-8" style={{ animationDelay: "180ms" }}>
               {/* Intro + actions */}
               <div className="lg:col-span-5 lg:col-start-4">
                 <p className="t-lead text-fg-2">{profile.intro}</p>
@@ -185,24 +235,14 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Core stack — rail */}
-              <div className="lg:order-first lg:col-span-3">
-                <p className="t-label">Core stack</p>
-                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.8125rem] text-fg-2 lg:block lg:space-y-1.5">
-                  {profile.tagline.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-
               {/* Now */}
               <div className="lg:col-span-4">
                 <p className="t-label">Now</p>
                 <ul className="mt-2">
-                  {now.map((n) => (
+                  {now.map((n, i) => (
                     <li key={n.what} className="flex items-baseline justify-between gap-4 border-b border-line py-3 last:border-0">
                       <span>
-                        <span className="block text-[0.9375rem] text-fg">{n.what}</span>
+                        <span className={i === 0 ? "block text-[1.0625rem] font-medium text-fg" : "block text-[0.9375rem] text-fg-2"}>{n.what}</span>
                         <span className="t-label block">{n.where}</span>
                       </span>
                       <span className="t-meta shrink-0">since {n.since}</span>
@@ -213,32 +253,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* ───────── About ───────── */}
-        <Section id="about" label="About" title={about.heading}>
-          <Row>
-            <div className="grid gap-12 md:grid-cols-9 md:gap-x-8" data-reveal>
-              <div className="md:col-span-5">
-                <p className="t-lead">{about.lead}</p>
-                <div className="mt-6 space-y-5">
-                  {about.paragraphs.map((p) => (
-                    <p key={p} className="t-body">
-                      {p}
-                    </p>
-                  ))}
-                </div>
-              </div>
-              <dl className="md:col-span-4" aria-label="At a glance">
-                {facts.map((f) => (
-                  <div key={f.label} className="border-t border-line py-3.5 first:border-line-strong">
-                    <dt className="t-label">{f.label}</dt>
-                    <dd className="mt-0.5 text-[0.9375rem] text-fg">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </Row>
-        </Section>
 
         {/* ───────── Work ───────── */}
         <Section
@@ -255,30 +269,30 @@ export default function Home() {
                 idx < projects.length - 1 ? "pb-20 lg:pb-28" : ""
               }`}
             >
-              <div className="lg:col-span-9 lg:col-start-4 lg:row-start-1" data-reveal>
-                <h3 id={`p-${p.index}`} className="text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em]">
+              <div className="min-w-0 lg:col-span-9 lg:col-start-4 lg:row-start-1" data-reveal>
+                <h3
+                  id={`p-${p.index}`}
+                  className="t-title"
+                >
                   {p.name}
                 </h3>
                 <p className="mt-3 text-lg text-fg-2">{p.kind}</p>
+                <p className="t-lead mt-8 max-w-[44rem] text-balance">{p.outcome}</p>
 
-                <div className="mt-8 grid gap-8 md:grid-cols-9 md:gap-x-8">
-                  <p className="t-body md:col-span-5">{p.summary}</p>
-                  <div className="md:col-span-4">
-                    <p className="t-label">Outcome</p>
-                    <p className="mt-1 text-[0.9875rem] leading-relaxed text-fg">{p.outcome}</p>
-                  </div>
-                </div>
-
-                <div className="mt-10">
+                {/* The evidence: the shipped app, then the system that runs it */}
+                <div className="mt-10 space-y-4 lg:mt-12">
+                  <ProjectShots shots={p.shots} name={p.name} />
                   <SystemDiagram diagram={p.diagram} name={p.name} />
                 </div>
+
+                <p className="t-body mt-10 max-w-[42rem]">{p.summary}</p>
 
                 <h4 className="t-label mt-10">What I built</h4>
                 <ol className="mt-3 grid md:grid-cols-2 md:gap-x-8">
                   {p.built.map((b, i) => (
                     <li key={b} className="grid grid-cols-[2.25rem_1fr] border-t border-line py-4">
                       <span className="t-meta leading-6">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="text-[0.9875rem] leading-relaxed text-fg-2">{b}</span>
+                      <span className="text-[0.9375rem] leading-relaxed text-fg-2">{b}</span>
                     </li>
                   ))}
                 </ol>
@@ -376,11 +390,81 @@ export default function Home() {
             <p className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2" data-reveal>
               <span className="t-label">Google Play developer accounts</span>
               {profile.playAccounts.map((a) => (
-                <Ext key={a.name} href={a.url} className="u-link font-mono text-[0.8125rem] text-fg-2 hover:text-fg" label={`${a.name} on Google Play`}>
+                <Ext key={a.name} href={a.url} className="u-link inline-block py-1 font-mono text-[0.8125rem] text-fg-2 hover:text-fg" label={`${a.name} on Google Play`}>
                   {a.name} <span aria-hidden className="arrow">↗</span>
                 </Ext>
               ))}
             </p>
+          </Row>
+        </Section>
+
+        {/* ───────── Experience (+ education) ───────── */}
+        <Section id="experience" label="Experience" title={`${yearsShipping} years of shipping, in-house and freelance.`}>
+          {experience.map((e) => (
+            <Row
+              key={e.role}
+              className={`border-t pt-8 pb-14 ${e.primary ? "border-line-strong" : "border-line"}`}
+              rail={
+                <div className="flex items-baseline gap-3 lg:block" data-reveal>
+                  <p className="font-mono text-[0.8125rem] text-fg">
+                    {e.period.start} — {e.period.end}
+                  </p>
+                  <p className="t-meta lg:mt-1">{e.period.length}</p>
+                </div>
+              }
+            >
+              <div data-reveal>
+                <h3 className={e.primary ? "t-h3" : "text-xl font-semibold tracking-tight"}>{e.role}</h3>
+                <p className="mt-1.5 text-[1.0625rem] text-fg">
+                  {e.company} <span className="text-fg-3">· {e.org}</span>
+                </p>
+                <p className="t-body mt-5 max-w-[42rem] text-fg">{e.summary}</p>
+                <ul className="mt-5 max-w-[42rem] space-y-2.5">
+                  {e.points.map((pt) => (
+                    <li key={pt} className="grid grid-cols-[1.25rem_1fr] text-[0.9375rem] leading-relaxed text-fg-2">
+                      <span aria-hidden className="text-fg-3">–</span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 font-mono text-[0.8125rem] text-fg-3">{e.tech.join(" · ")}</p>
+              </div>
+            </Row>
+          ))}
+
+          <Row
+            className="border-t border-line pt-8"
+            rail={
+              <div className="flex items-baseline gap-3 lg:block" data-reveal>
+                <p className="font-mono text-[0.8125rem] text-fg">{education.year}</p>
+                <p className="t-meta lg:mt-1">Education</p>
+              </div>
+            }
+          >
+            <div data-reveal>
+              <h3 className="text-xl font-semibold tracking-tight">{education.degree}</h3>
+              <p className="mt-1.5 text-[1.0625rem] text-fg">{education.school}</p>
+              <p className="t-label mt-4">Certification: {education.certifications.join(", ")}</p>
+            </div>
+          </Row>
+        </Section>
+
+        {/* ───────── About ───────── */}
+        <Section id="about" label="About" title={about.heading}>
+          <Row>
+            <div className="grid gap-12 md:grid-cols-9 md:gap-x-8" data-reveal>
+              <div className="md:col-span-5">
+                <p className="t-lead">{about.lead}</p>
+              </div>
+              <dl className="md:col-span-4" aria-label="At a glance">
+                {facts.map((f) => (
+                  <div key={f.label} className="border-t border-line py-3.5 first:border-line-strong">
+                    <dt className="t-label">{f.label}</dt>
+                    <dd className="mt-0.5 text-[0.9375rem] text-fg">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </Row>
         </Section>
 
@@ -437,57 +521,6 @@ export default function Home() {
           </Row>
         </Section>
 
-        {/* ───────── Experience (+ education) ───────── */}
-        <Section id="experience" label="Experience" title="Seven years of shipping, in-house and freelance.">
-          {experience.map((e) => (
-            <Row
-              key={e.role}
-              className={`border-t pt-8 pb-14 ${e.primary ? "border-line-strong" : "border-line"}`}
-              rail={
-                <div className="flex items-baseline gap-3 lg:block" data-reveal>
-                  <p className="font-mono text-[0.8125rem] text-fg">
-                    {e.period.start} — {e.period.end}
-                  </p>
-                  <p className="t-meta lg:mt-1">{e.period.length}</p>
-                </div>
-              }
-            >
-              <div data-reveal>
-                <h3 className={e.primary ? "t-h3" : "text-xl font-semibold tracking-tight"}>{e.role}</h3>
-                <p className="mt-1.5 text-[1.0625rem] text-fg">
-                  {e.company} <span className="text-fg-3">· {e.org}</span>
-                </p>
-                <p className="t-body mt-5 max-w-[42rem] text-fg">{e.summary}</p>
-                <ul className="mt-5 max-w-[42rem] space-y-2.5">
-                  {e.points.map((pt) => (
-                    <li key={pt} className="grid grid-cols-[1.25rem_1fr] text-[0.9875rem] leading-relaxed text-fg-2">
-                      <span aria-hidden className="text-fg-3">–</span>
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 font-mono text-[0.8125rem] text-fg-3">{e.tech.join(" · ")}</p>
-              </div>
-            </Row>
-          ))}
-
-          <Row
-            className="border-t border-line pt-8"
-            rail={
-              <div className="flex items-baseline gap-3 lg:block" data-reveal>
-                <p className="font-mono text-[0.8125rem] text-fg">{education.year}</p>
-                <p className="t-meta lg:mt-1">Education</p>
-              </div>
-            }
-          >
-            <div data-reveal>
-              <h3 className="text-xl font-semibold tracking-tight">{education.degree}</h3>
-              <p className="mt-1.5 text-[1.0625rem] text-fg">{education.school}</p>
-              <p className="t-label mt-4">Certification: {education.certifications.join(", ")}</p>
-            </div>
-          </Row>
-        </Section>
-
         {/* ───────── Contact ───────── */}
         <section id="contact" aria-labelledby="contact-title" className="border-t border-line">
           <div className="container-x py-24 sm:py-28 lg:py-32">
@@ -495,18 +528,18 @@ export default function Home() {
               <div data-reveal>
                 <h2
                   id="contact-title"
-                  className="max-w-[16ch] text-balance text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.042em]"
+                  className="t-title max-w-[16ch] text-balance"
                 >
-                  Have something that needs to ship?
+                  Hiring a mobile or full-stack engineer?
                 </h2>
                 <p className="t-lead mt-6 max-w-[36rem] text-fg-2">
-                  Open to full-time, part-time, remote and freelance roles — especially work involving AI integration and
-                  product innovation.
+                  I’m looking for a full-time role in mobile, backend or AI integration. Remote, part-time and freelance
+                  work are welcome too.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-4">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="u-link break-all text-[clamp(1.25rem,0.95rem+1.5vw,2rem)] font-medium tracking-tight text-fg hover:text-accent"
+                    className="t-sub u-link break-all text-fg hover:text-accent"
                   >
                     {profile.email}
                   </a>
@@ -516,12 +549,10 @@ export default function Home() {
 
               <ul className="mt-14 grid gap-x-10 sm:grid-cols-2" data-reveal>
                 {[
-                  { label: "GitHub", value: "HusamFathi", href: profile.links.github, icon: "↗" },
                   { label: "LinkedIn", value: "husam-f-alqidray", href: profile.links.linkedin, icon: "↗" },
-                  { label: "Fiverr", value: "hussam_f", href: profile.links.fiverr, icon: "↗" },
-                  { label: "Freelancer", value: "HussamF132", href: profile.links.freelancer, icon: "↗" },
                   { label: "Résumé", value: "PDF, 2026", href: profile.resume, icon: "↓" },
-                  { label: "Phone", value: profile.phone, href: `tel:${profile.phone}`, icon: "" },
+                  { label: "GitHub", value: "HusamFathi", href: profile.links.github, icon: "↗" },
+                  { label: "Phone", value: profile.phoneDisplay, href: `tel:${profile.phone}`, icon: "" },
                 ].map((c) => {
                   const external = c.href.startsWith("http") || c.href.endsWith(".pdf");
                   return (
@@ -541,6 +572,16 @@ export default function Home() {
                   );
                 })}
               </ul>
+
+              <p className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2" data-reveal>
+                <span className="t-label">Freelance profiles</span>
+                <Ext href={profile.links.fiverr} className="u-link text-[0.9375rem] text-fg-2 hover:text-fg" label="Fiverr profile">
+                  Fiverr <span aria-hidden className="arrow text-fg-3">↗</span>
+                </Ext>
+                <Ext href={profile.links.freelancer} className="u-link text-[0.9375rem] text-fg-2 hover:text-fg" label="Freelancer.com profile">
+                  Freelancer.com <span aria-hidden className="arrow text-fg-3">↗</span>
+                </Ext>
+              </p>
             </Row>
           </div>
         </section>
@@ -549,7 +590,7 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className="container-x flex flex-wrap items-center justify-between gap-4 py-8">
           <p className="t-label">© 2026 {profile.name}</p>
-          <a href="#top" className="t-label u-link hover:text-fg">
+          <a href="#top" className="t-label u-link inline-block py-1.5 hover:text-fg">
             Back to top ↑
           </a>
         </div>

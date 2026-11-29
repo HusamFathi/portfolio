@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 
 const items = [
-  { id: "about", label: "About" },
   { id: "work", label: "Work" },
-  { id: "capabilities", label: "Capabilities" },
   { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "capabilities", label: "Capabilities" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -57,7 +57,7 @@ export function Nav({ email }: { email: string }) {
       <div className="container-x flex h-14 items-center justify-between gap-6">
         <a href="#top" className="flex items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight">
           Husam Fathi
-          <span className="hidden font-normal text-fg-3 lg:inline">/ Software Engineer</span>
+          <span className="hidden font-normal text-fg-3 lg:inline">/ Full-Stack Software Engineer</span>
         </a>
 
         <nav aria-label="Primary" className="hidden md:block">
