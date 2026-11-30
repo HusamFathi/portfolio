@@ -56,7 +56,7 @@ export function Section({ info, children }: { info: SectionInfo; children: React
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
       <div className="container-x py-20 sm:py-24 lg:py-28">
         <header className="grid gap-y-3 lg:grid-cols-12 lg:gap-x-8" data-reveal>
-          <p className="t-label lg:col-span-3 lg:pt-2">{label}</p>
+          <p className="t-label text-accent lg:col-span-3 lg:pt-2">{label}</p>
           <div className="lg:col-span-9">
             <h2 id={`${id}-title`} className="t-h2 max-w-[24ch] text-balance">
               {title}

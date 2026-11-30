@@ -9,8 +9,8 @@
   --fg: #ecedef;
   --fg-2: #b4b9c2; /* secondary text — 9.5:1 on bg */
   --fg-3: #7d838d; /* metadata — 5:1 on bg */
-  --accent: #5ee6b0;
-  --accent-dim: #5ee6b01f;
+  --accent: #7c83ff; /* indigo — 6.1:1 on bg */
+  --accent-dim: #7c83ff1f;
 }
 
 @theme inline {
@@ -139,8 +139,8 @@ body {
       border-color 0.15s;
   }
   .tag:hover {
-    color: var(--fg);
-    border-color: var(--fg-3);
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
   /* Animated underline link */
@@ -185,6 +185,18 @@ body {
       padding-inline: 3rem;
     }
   }
+}
+
+/* Soft indigo glow behind the top of the page */
+.hero-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40rem;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 15% 0%, #7c83ff33, transparent 70%),
+    radial-gradient(45% 45% at 90% 10%, #a855f71f, transparent 70%);
 }
 
 /* ───────────── One-shot motion ───────────── */

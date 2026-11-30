@@ -4,7 +4,8 @@ import { now, profile, sections } from "@/data/profile";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title">
+    <section aria-labelledby="hero-title" className="relative isolate">
+      <div aria-hidden className="hero-glow" />
       <div className="container-x pt-20 pb-16 sm:pt-24 lg:pb-20">
         <div className="rise flex items-center justify-between gap-4">
           <p className="t-label flex items-center gap-2.5">
@@ -22,7 +23,7 @@ export function Hero() {
             </span>
           </p>
         </div>
-        <div aria-hidden className="draw-line mt-4 h-px bg-line" />
+        <div aria-hidden className="draw-line mt-4 h-px bg-gradient-to-r from-accent via-line-strong to-line" />
 
         <div className="lg:grid lg:grid-cols-12 lg:gap-x-8">
           <div className="lg:col-span-9">
@@ -34,7 +35,7 @@ export function Hero() {
                 width={460}
                 height={460}
                 priority
-                className="size-16 shrink-0 rounded-full border border-line object-cover sm:size-20 lg:size-24"
+                className="size-16 shrink-0 rounded-full border-2 border-accent object-cover sm:size-20 lg:size-24"
               />
               <p>
                 <span className="block text-[1.0625rem] font-medium text-fg sm:text-xl">{profile.name}</span>
