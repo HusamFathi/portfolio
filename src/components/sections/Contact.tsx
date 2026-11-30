@@ -20,6 +20,15 @@ export function Contact() {
                 {profile.email}
               </a>
               <CopyEmail email={profile.email} />
+              <a
+                href={profile.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-line-strong px-3 font-mono text-xs text-fg-2 transition-colors hover:border-accent hover:text-accent"
+              >
+                WhatsApp
+                <span aria-hidden>↗</span>
+              </a>
             </div>
           </div>
 

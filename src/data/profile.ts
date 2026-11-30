@@ -30,6 +30,8 @@ export const profile = {
   email: "husamfathi132@gmail.com",
   phone: "+218926313362",
   phoneDisplay: "+218 92 631 3362",
+  // WhatsApp chat link for the same number (wa.me wants digits only).
+  whatsapp: "https://wa.me/218926313362",
   resume: "/Husam_Fathi_ALQidray_CV_2026.pdf",
   // Same photo as the GitHub profile picture.
   photo: "/husam-fathi.jpg",
