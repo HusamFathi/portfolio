@@ -41,7 +41,7 @@
 Sole developer behind the organisation's production apps on Google Play (MSF-HoR), owning everything from architecture to store listing.
 
 - 🧭 Lead end-to-end mobile development: architecture, features, UI/UX, versioning and Google Play management.
-- 🧱 Introduced Flutter Clean Architecture with BLoC across every project, improving maintainability and scalability.
+- 🧱 Introduced Flutter Clean Architecture with BLoC across every project to make the apps easier to maintain and scale.
 - 🔥 Integrated Firebase (Auth, Firestore, FCM), RevenueCat and Adapty subscriptions, and Google OAuth sign-in.
 - 🎨 Designed and refreshed the visual identity of every app I manage: icons, splash screens and branding.
 - 📈 Manage Google Play policy compliance, ASO keyword strategy and store listing optimisation.
@@ -56,7 +56,7 @@ Sole developer behind the organisation's production apps on Google Play (MSF-HoR
 ### 🌐 Freelance Software Engineer
 **Fiverr & Freelancer.com** · `2019 – Present`
 
-⭐⭐⭐⭐⭐ Consistently rated five stars on both platforms for high-quality, on-time delivery.
+⭐⭐⭐⭐⭐ Consistently rated five stars on both platforms for quality work delivered on time.
 
 - 📱 Built cross-platform Flutter apps with Firebase, REST APIs and clean architecture for clients across sectors.
 - 🤖 Developed AI-based automation tools, web scrapers and OpenAI-powered bots in Python.
@@ -115,7 +115,7 @@ Campaign-driven bots for Facebook and Instagram that use OpenAI GPT to reply to 
 
 | App | What it does |
 | --- | --- |
-| 🖼️ **[BG Remover Offline](https://play.google.com/store/apps/details?id=com.atheerio.media_tools)** | Offline, on-device background removal with Google ML Kit |
+| 🖼️ **[BG Remover Offline](https://play.google.com/store/apps/details?id=com.atheerio.media_tools)** | Removes image backgrounds on the device with Google ML Kit, so it works offline |
 | 🎞️ **[Etar: Video to Images](https://play.google.com/store/apps/dev?id=7723910534564217209)** | Extract quality frames from videos, then edit and share them |
 
 ## 🛠️ Skills

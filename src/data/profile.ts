@@ -20,10 +20,10 @@ export const profile = {
   // The hero claim: what only this portfolio can say, backed by the projects below.
   headline: "I build the whole product, from Flutter app to RabbitMQ queue.",
   intro:
-    "Cross-platform Flutter apps on Google Play, real-time Django backends and AI-driven automation — designed, built and kept running in production.",
+    "Cross-platform Flutter apps on Google Play, real-time Django backends and AI-driven automation. I design them, build them and keep them running in production.",
   metaDescription: `Full-Stack Software Engineer building Flutter apps, real-time Django backends and AI automation. ${yearsShipping} years shipping production software.`,
   // Availability line in the hero; `more` is hidden on small screens.
-  status: { short: "Open to full-time roles", more: " — remote welcome, part-time and freelance too" },
+  status: { short: "Open to full-time roles", more: " · remote, part-time and freelance welcome too" },
   location: "Libya",
   utcOffset: "UTC+2",
   timeZone: "Africa/Tripoli",
@@ -54,7 +54,7 @@ export const sections = {
     nav: "Work",
     label: "Selected work",
     title: "Two products I designed, built and run on my own.",
-    intro: "Mobile app, web front end, backend and infrastructure — each one a solo, end-to-end build.",
+    intro: "Each one covers the mobile app, web front end, backend and infrastructure.",
   },
   experience: {
     id: "experience",
@@ -90,7 +90,7 @@ export type NavItem = { id: string; label: string };
 
 export const navItems: NavItem[] = Object.values(sections).map((s) => ({ id: s.id, label: s.nav }));
 
-export const aboutLead = `${yearsShipping} years shipping mobile, web and backend systems for production — often as the only engineer on the project.`;
+export const aboutLead = `${yearsShipping} years shipping mobile, web and backend systems for production, often as the only engineer on the project.`;
 
 // Quiet facts list in About — no marketing counters.
 export const facts = [
@@ -147,7 +147,7 @@ export const projects: Project[] = [
       "Flutter app on Clean Architecture, BLoC, GetIt and go_router, with ML Kit background removal, l10n, Sentry and offline Hive caching.",
     ],
     outcome:
-      "Live on Google Play. The whole stack — Django, Celery worker and beat, Redis, RabbitMQ, Nginx, PostgreSQL — ships from one compose.yaml with automated deploy scripts.",
+      "Live on Google Play. The whole stack (Django, Celery worker and beat, Redis, RabbitMQ, Nginx and PostgreSQL) ships from one compose.yaml with automated deploy scripts.",
     stack: ["Flutter", "Django 6.0", "Channels", "Celery", "Redis", "RabbitMQ", "PostgreSQL", "Docker", "Next.js 15"],
     diagram: {
       type: "layers",
@@ -201,7 +201,7 @@ export type SmallProject = { name: string; description: string; meta: string; ur
 export const moreWork: SmallProject[] = [
   {
     name: "BG Remover Offline",
-    description: "Offline, on-device background removal powered by Google ML Kit.",
+    description: "Removes image backgrounds on the device with Google ML Kit, so it works offline.",
     meta: "Google Play · Atheerio",
     url: "https://play.google.com/store/apps/details?id=com.atheerio.media_tools",
   },
@@ -288,7 +288,7 @@ export const experience = [
       "Sole developer behind the organisation's production apps on Google Play (MSF-HoR), owning everything from architecture to store listing.",
     points: [
       "Lead end-to-end mobile development: architecture, features, UI/UX, versioning and Google Play management.",
-      "Introduced Flutter Clean Architecture with BLoC across every project, improving maintainability and scalability.",
+      "Introduced Flutter Clean Architecture with BLoC across every project to make the apps easier to maintain and scale.",
       "Integrated Firebase (Auth, Firestore, FCM), RevenueCat and Adapty subscriptions, and Google OAuth sign-in.",
       "Designed and refreshed the visual identity of every managed app: icons, splash screens and branding.",
       "Manage Google Play policy compliance, ASO keyword strategy and store listing optimisation.",
@@ -301,7 +301,7 @@ export const experience = [
     org: "hussam_f · HussamF132",
     period: { start: "2019", end: "Present", length: "7 yrs" },
     primary: false,
-    summary: "Consistently rated five stars on both platforms for high-quality, on-time delivery.",
+    summary: "Consistently rated five stars on both platforms for quality work delivered on time.",
     points: [
       "Built cross-platform Flutter apps with Firebase, REST APIs and clean architecture for clients across sectors.",
       "Developed AI-based automation tools, web scrapers and OpenAI-powered bots in Python.",
