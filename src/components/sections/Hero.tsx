@@ -39,7 +39,8 @@ export function Hero() {
           style={{ animationDelay: "180ms" }}
         >
           {/* Photo */}
-          <div className="lg:col-span-3">
+          {/* Pull the intro closer when stacked: 24px instead of the grid's 40px row gap. */}
+          <div className="-mb-4 lg:col-span-3 lg:mb-0">
             <Image
               src={profile.photo}
               alt={`Portrait of ${profile.name}`}
