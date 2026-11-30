@@ -16,11 +16,10 @@ export function Hero() {
             </span>
           </p>
           <p className="t-meta shrink-0">
-            {profile.location} · {/* The offset is dropped on phones so the status line fits on one line. */}
-            <span className="hidden sm:inline">{profile.utcOffset} · </span>
-            <span className="text-fg-2">
-              <LocalTime timeZone={profile.timeZone} />
-            </span>
+            {/* Reads "14:05 in Libya · UTC+2". The offset is dropped on phones so the line fits; "in Libya" keeps the time from reading as the visitor's own. */}
+            <LocalTime timeZone={profile.timeZone} />
+            {profile.location}
+            <span className="hidden sm:inline"> · {profile.utcOffset}</span>
           </p>
         </div>
         <div aria-hidden className="draw-line mt-4 h-px bg-gradient-to-r from-accent via-line-strong to-line" />
