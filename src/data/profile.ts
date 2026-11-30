@@ -4,8 +4,6 @@
 // Years of professional shipping, used everywhere the site states experience. Update it here only.
 export const yearsShipping = 7;
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 export type Link = { label: string; url: string };
 
 const links = {
@@ -32,7 +30,7 @@ export const profile = {
   email: "husamfathi132@gmail.com",
   phone: "+218926313362",
   phoneDisplay: "+218 92 631 3362",
-  resume: `${basePath}/Husam_Fathi_ALQidray_CV_2026.pdf`,
+  resume: "/Husam_Fathi_ALQidray_CV_2026.pdf",
   links,
   playAccounts: [
     { label: "Atheerio", url: "https://play.google.com/store/apps/dev?id=5027869535780838024" },

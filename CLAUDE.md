@@ -29,11 +29,11 @@ There is no test suite.
 - **Client components are small and isolated:** `Nav`, `RevealObserver`, `CopyEmail` and `LocalTime`. Everything else is a server component. Scroll reveal is progressive enhancement: elements marked `data-reveal` stay visible without JavaScript.
 - **Styling.** Color tokens are CSS variables on `:root` in `src/app/globals.css`, exposed to Tailwind via `@theme inline` (`bg`, `raised`, `line`, `fg`, `fg-2`, `fg-3`, `accent`). Typography uses custom `t-*` classes (e.g. `t-display`, `t-label`) defined in that file. The site is dark only. Tailwind is loaded through the `@tailwindcss/turbopack` loader configured in `next.config.ts`.
 
-## Static export and base path
+## Static export and deploy
 
 `next.config.ts` sets `output: "export"` and `images.unoptimized`, so there are no server features: no API routes, server actions, middleware or runtime image optimization.
 
-When the site is served from a subpath (GitHub Pages), build with `PAGES_BASE_PATH=/portfolio npm run build`. The value is exposed as `NEXT_PUBLIC_BASE_PATH`, and hand-built links to files in `public/` must be prefixed with it (see `profile.resume`). The live site is on Netlify, which serves from the root (no base path) and builds from `netlify.toml` (`npm run build`, publishing `out/`) on every push to `main`.
+The live site is https://husamfathi.netlify.app/. Netlify builds from `netlify.toml` (`npm run build`, publishing `out/`) on every push to `main` and serves from the root, so links to files in `public/` are plain root-relative paths (e.g. `profile.resume`).
 
 ## README
 
