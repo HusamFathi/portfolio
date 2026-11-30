@@ -15,7 +15,8 @@ export function Hero() {
             </span>
           </p>
           <p className="t-meta shrink-0">
-            {profile.location} · {profile.utcOffset} ·{" "}
+            {profile.location} · {/* The offset is dropped on phones so the status line fits on one line. */}
+            <span className="hidden sm:inline">{profile.utcOffset} · </span>
             <span className="text-fg-2">
               <LocalTime timeZone={profile.timeZone} />
             </span>
