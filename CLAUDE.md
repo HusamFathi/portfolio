@@ -38,3 +38,17 @@ The live site is https://husamfathi.netlify.app/. Netlify builds from `netlify.t
 ## README
 
 `README.md` is a CV-style profile, not developer docs. A near-identical copy is the GitHub profile README in the separate `HusamFathi/HusamFathi` repo. That copy links the CV with an absolute URL and replaces the "About this repository" section with a link back here. When CV content changes, `profile.ts`, this README and the profile repo README may all need updating.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues for HusamFathi/portfolio, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
