@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { LocalTime } from "@/components/LocalTime";
 import { now, profile, sections } from "@/data/profile";
 
@@ -37,8 +38,20 @@ export function Hero() {
           className="rise mt-10 grid gap-y-10 border-t border-line pt-8 lg:mt-14 lg:grid-cols-12 lg:gap-x-8"
           style={{ animationDelay: "180ms" }}
         >
+          {/* Photo */}
+          <div className="lg:col-span-3">
+            <Image
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              width={460}
+              height={460}
+              priority
+              className="size-24 rounded-full border border-line object-cover sm:size-28 lg:size-36"
+            />
+          </div>
+
           {/* Intro + actions */}
-          <div className="lg:col-span-5 lg:col-start-4">
+          <div className="lg:col-span-5">
             <p className="t-lead text-fg-2">{profile.intro}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a

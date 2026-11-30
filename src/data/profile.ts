@@ -31,6 +31,8 @@ export const profile = {
   phone: "+218926313362",
   phoneDisplay: "+218 92 631 3362",
   resume: "/Husam_Fathi_ALQidray_CV_2026.pdf",
+  // Same photo as the GitHub profile picture.
+  photo: "/husam-fathi.jpg",
   links,
   playAccounts: [
     { label: "Atheerio", url: "https://play.google.com/store/apps/dev?id=5027869535780838024" },
