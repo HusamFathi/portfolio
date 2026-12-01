@@ -38,10 +38,13 @@ function SheetContent({
 	children,
 	side = "right",
 	showCloseButton = true,
+	closeLabel = "Close",
 	...props
 }: SheetPrimitive.Popup.Props & {
 	side?: "top" | "right" | "bottom" | "left";
 	showCloseButton?: boolean;
+	/** Screen reader name of the close button, in the page's language. */
+	closeLabel?: string;
 }) {
 	return (
 		<SheetPortal>
@@ -62,13 +65,13 @@ function SheetContent({
 						render={
 							<Button
 								variant="ghost"
-								className="absolute top-3 right-3"
+								className="absolute end-3 top-3"
 								size="icon-sm"
 							/>
 						}
 					>
 						<XIcon />
-						<span className="sr-only">Close</span>
+						<span className="sr-only">{closeLabel}</span>
 					</SheetPrimitive.Close>
 				)}
 			</SheetPrimitive.Popup>

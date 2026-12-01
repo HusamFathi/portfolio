@@ -1,4 +1,3 @@
-import { coreCapabilities, sections, toolkit } from "@portfolio/content";
 import {
 	Accordion,
 	AccordionContent,
@@ -8,13 +7,14 @@ import {
 import { Badge } from "@portfolio/ui/components/badge";
 
 import { Section, Track } from "@/components/section";
-
-const toolCount = toolkit.reduce(
-	(n, g) => n + g.primary.length + g.rest.length,
-	0,
-);
+import { useContent } from "@/lib/content";
 
 export function Capabilities() {
+	const { coreCapabilities, sections, toolkit, ui } = useContent();
+	const toolCount = toolkit.reduce(
+		(n, g) => n + g.primary.length + g.rest.length,
+		0,
+	);
 	return (
 		<Section info={sections.capabilities}>
 			<Track>
@@ -39,17 +39,15 @@ export function Capabilities() {
 						<AccordionTrigger className="min-h-16 items-center py-3 text-base hover:no-underline">
 							<span>
 								<span className="block text-[1.0625rem] font-medium">
-									Full toolkit
+									{ui.capabilities.fullToolkit}
 								</span>
 								<span className="t-label block font-normal">
-									{toolkit.length} areas, {toolCount} tools
+									{ui.capabilities.toolkitSize(toolkit.length, toolCount)}
 								</span>
 							</span>
 						</AccordionTrigger>
 						<AccordionContent className="pb-6 text-base">
-							<p className="t-label pb-4">
-								Main tools are filled; supporting tools are outlined.
-							</p>
+							<p className="t-label pb-4">{ui.capabilities.toolkitKey}</p>
 							<dl>
 								{toolkit.map((g) => (
 									<div

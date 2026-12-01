@@ -1,4 +1,4 @@
-import * as content from "@portfolio/content";
+import { contents, type Locale } from "@portfolio/content";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
@@ -21,9 +21,12 @@ app.get("/", (c) => {
 	return c.text("OK");
 });
 
-// Every export of the content package (the same data the web app renders), as JSON.
-app.get("/profile", (c) => {
-	return c.json({ ...content });
+// One language's content (the same data the web app renders), as JSON: English at /profile,
+// Arabic at /profile/ar. The page's own UI labels that are functions are left out.
+app.get("/profile/:locale?", (c) => {
+	const locale = c.req.param("locale") ?? "en";
+	if (!Object.hasOwn(contents, locale)) return c.notFound();
+	return c.json(contents[locale as Locale]);
 });
 
 export default app;

@@ -1,11 +1,4 @@
-import {
-	moreWork,
-	type Project,
-	profile,
-	projects,
-	type SmallProject,
-	sections,
-} from "@portfolio/content";
+import type { Project, SmallProject } from "@portfolio/content";
 import { Badge } from "@portfolio/ui/components/badge";
 import { buttonVariants } from "@portfolio/ui/components/button";
 import {
@@ -20,9 +13,11 @@ import type { ReactNode } from "react";
 
 import { Section } from "@/components/section";
 import { SystemDiagram } from "@/components/system-diagram";
+import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
 
 export function Work() {
+	const { projects, sections } = useContent();
 	return (
 		<Section info={sections.work}>
 			<div className="space-y-10 lg:space-y-14">
@@ -38,6 +33,7 @@ export function Work() {
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 function ProjectCard({ project: p }: { project: Project }) {
+	const { ui } = useContent();
 	const titleId = `project-${slug(p.name)}`;
 	return (
 		<article aria-labelledby={titleId}>
@@ -51,12 +47,15 @@ function ProjectCard({ project: p }: { project: Project }) {
 						<p className="t-lead mt-6 max-w-[40rem] text-pretty">{p.outcome}</p>
 					</div>
 					<dl className="grid grid-cols-2 gap-x-6 gap-y-5 text-[0.9375rem] lg:col-span-4 lg:grid-cols-1 lg:content-start">
-						<Meta label="Role">{p.role}</Meta>
-						<Meta label="Period">
+						<Meta label={ui.work.role}>{p.role}</Meta>
+						<Meta label={ui.work.period}>
 							<span className="tabular-nums">{p.period}</span>
 						</Meta>
-						<Meta label="Platforms" className="col-span-2 lg:col-span-1">
-							{p.surfaces.join(", ")}
+						<Meta
+							label={ui.work.platforms}
+							className="col-span-2 lg:col-span-1"
+						>
+							{p.surfaces.join(ui.listSeparator)}
 						</Meta>
 					</dl>
 				</CardHeader>
@@ -67,7 +66,7 @@ function ProjectCard({ project: p }: { project: Project }) {
 					</div>
 					<p className="text-muted-foreground lg:col-span-4">{p.summary}</p>
 					<div className="lg:col-span-8">
-						<h4 className="text-sm font-medium">What I built</h4>
+						<h4 className="text-sm font-medium">{ui.work.whatIBuilt}</h4>
 						<ul className="mt-3 grid md:grid-cols-2 md:gap-x-8">
 							{p.built.map((b) => (
 								<li
@@ -82,7 +81,10 @@ function ProjectCard({ project: p }: { project: Project }) {
 				</CardContent>
 
 				<CardFooter className="bg-muted/40 flex-wrap items-center justify-between gap-x-8 gap-y-5">
-					<ul aria-label={`${p.name} stack`} className="flex flex-wrap gap-1.5">
+					<ul
+						aria-label={ui.work.stackLabel(p.name)}
+						className="flex flex-wrap gap-1.5"
+					>
 						{p.stack.map((s) => (
 							<li key={s}>
 								<Badge
@@ -101,14 +103,14 @@ function ProjectCard({ project: p }: { project: Project }) {
 									key={l.url}
 									href={l.url}
 									{...newTab}
-									aria-label={`${p.name} on ${l.label}`}
+									aria-label={ui.work.linkLabel(p.name, l.label)}
 									className={cn(
 										buttonVariants({ variant: "outline" }),
 										"h-10 gap-1.5 px-3.5 text-sm",
 									)}
 								>
 									{l.label}
-									<ArrowUpRightIcon aria-hidden />
+									<ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />
 								</a>
 							))}
 						</div>
@@ -137,11 +139,14 @@ function Meta({
 }
 
 function AlsoShipped() {
+	const { moreWork, profile, ui } = useContent();
 	return (
 		<div className="mt-20 grid gap-y-6 lg:mt-24 lg:grid-cols-12 lg:gap-x-8">
 			<div className="lg:col-span-3">
-				<h3 className="text-lg font-semibold tracking-tight">Also shipped</h3>
-				<p className="t-label mt-1">Smaller apps on Google Play.</p>
+				<h3 className="text-lg font-semibold tracking-tight">
+					{ui.work.alsoShipped}
+				</h3>
+				<p className="t-label mt-1">{ui.work.alsoShippedNote}</p>
 			</div>
 			<div className="lg:col-span-9">
 				<ul className="border-border border-b">
@@ -152,7 +157,7 @@ function AlsoShipped() {
 					))}
 				</ul>
 				<div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-					<span className="t-label">Google Play developer accounts</span>
+					<span className="t-label">{ui.work.playAccounts}</span>
 					<ul className="flex flex-wrap gap-2">
 						{profile.playAccounts.map((a) => (
 							<li key={a.label}>
@@ -162,13 +167,13 @@ function AlsoShipped() {
 										<a
 											href={a.url}
 											{...newTab}
-											aria-label={`${a.label} on Google Play`}
+											aria-label={ui.work.playAccountLabel(a.label)}
 										/>
 									}
 									className="h-8 gap-1.5 px-2.5 font-mono text-[0.8125rem] font-normal"
 								>
 									{a.label}
-									<ArrowUpRightIcon aria-hidden />
+									<ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />
 								</Badge>
 							</li>
 						))}
@@ -190,12 +195,12 @@ function SmallProjectRow({ work: w }: { work: SmallProject }) {
 			<span className="text-muted-foreground text-[0.9375rem] sm:col-span-4">
 				{w.description}
 			</span>
-			<span className="t-label flex items-start justify-between gap-3 sm:col-span-2 sm:justify-end sm:text-right">
+			<span className="t-label flex items-start justify-between gap-3 sm:col-span-2 sm:justify-end sm:text-end">
 				{w.meta}
 				{w.url && (
 					<ArrowUpRightIcon
 						aria-hidden
-						className="text-foreground size-4 shrink-0 translate-y-0.5"
+						className="text-foreground size-4 shrink-0 translate-y-0.5 rtl:-scale-x-100"
 					/>
 				)}
 			</span>

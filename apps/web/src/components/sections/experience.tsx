@@ -1,11 +1,12 @@
-import { education, experience, sections } from "@portfolio/content";
 import { Badge } from "@portfolio/ui/components/badge";
 import { cn } from "@portfolio/ui/lib/utils";
 import type { ReactNode } from "react";
 
 import { Section } from "@/components/section";
+import { useContent } from "@/lib/content";
 
 export function Experience() {
+	const { education, experience, sections, ui } = useContent();
 	return (
 		<Section info={sections.experience}>
 			<ol>
@@ -37,7 +38,7 @@ export function Experience() {
 								))}
 							</ul>
 							<ul
-								aria-label="Technologies"
+								aria-label={ui.experience.technologies}
 								className="mt-6 flex flex-wrap gap-1.5"
 							>
 								{e.tech.map((t) => (
@@ -56,13 +57,14 @@ export function Experience() {
 				))}
 			</ol>
 
-			<DatedRow date={education.year} caption="Education">
+			<DatedRow date={education.year} caption={ui.experience.education}>
 				<h3 className="text-xl font-semibold tracking-tight">
 					{education.degree}
 				</h3>
 				<p className="mt-1.5 text-lg">{education.school}</p>
 				<p className="t-label mt-4">
-					Certification: {education.certifications.join(", ")}
+					{ui.experience.certification}:{" "}
+					{education.certifications.join(ui.listSeparator)}
 				</p>
 			</DatedRow>
 		</Section>

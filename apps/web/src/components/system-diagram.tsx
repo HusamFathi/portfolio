@@ -1,23 +1,11 @@
 import type { ArchLayer, Diagram, PipeStep } from "@portfolio/content";
 import { cn } from "@portfolio/ui/lib/utils";
 
+import { useContent } from "@/lib/content";
 import { pad2 } from "@/lib/format";
 
 /* The form follows the system: a layered architecture reads top to bottom,
-   an event pipeline reads left to right on wide screens. */
-
-const captions = {
-	layers: {
-		label: "Architecture",
-		note: "Request path, top to bottom",
-		aria: "architecture",
-	},
-	pipeline: {
-		label: "Event flow",
-		note: "Per incoming event",
-		aria: "event flow",
-	},
-} as const;
+   an event pipeline reads across on wide screens, in the page's reading direction. */
 
 const node =
 	"inline-flex h-7 items-center border border-border bg-card px-2 font-mono text-[0.8125rem] text-foreground";
@@ -30,11 +18,11 @@ export function SystemDiagram({
 	diagram: Diagram;
 	name: string;
 }) {
-	const caption = captions[diagram.type];
+	const caption = useContent().ui.work.diagram[diagram.type];
 	return (
 		<figure
 			className="border-border bg-background border"
-			aria-label={`${name} ${caption.aria}`}
+			aria-label={caption.ariaLabel(name)}
 		>
 			<figcaption className="border-border flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b px-4 py-3 sm:px-5">
 				<span className="text-sm font-medium">{caption.label}</span>
@@ -69,7 +57,7 @@ function Layers({ layers }: { layers: ArchLayer[] }) {
 					{i < layers.length - 1 && (
 						<span
 							aria-hidden
-							className="bg-border-strong absolute top-[calc(0.875rem+4px)] -bottom-[calc(0.875rem-4px)] left-[calc(0.25rem-0.5px)] w-px sm:left-[calc(4.5rem+1rem+0.25rem-0.5px)]"
+							className="bg-border-strong absolute start-[calc(0.25rem-0.5px)] top-[calc(0.875rem+4px)] -bottom-[calc(0.875rem-4px)] w-px sm:start-[calc(4.5rem+1rem+0.25rem-0.5px)]"
 						/>
 					)}
 					<span className="col-start-2 flex flex-wrap items-center gap-1.5 sm:col-start-3">
@@ -80,8 +68,10 @@ function Layers({ layers }: { layers: ArchLayer[] }) {
 						))}
 						{l.note && (
 							<span className="text-primary text-sm">
-								<span aria-hidden>← </span>
-								{l.note}
+								<span aria-hidden className="inline-block rtl:-scale-x-100">
+									←
+								</span>{" "}
+								<bdi>{l.note}</bdi>
 							</span>
 						)}
 					</span>
@@ -107,7 +97,7 @@ function Pipeline({ steps }: { steps: PipeStep[] }) {
 					{i < steps.length - 1 && (
 						<span
 							aria-hidden
-							className="bg-border-strong absolute top-[calc(0.875rem+4px)] -bottom-[calc(0.875rem-4px)] left-[calc(0.25rem-0.5px)] w-px lg:hidden"
+							className="bg-border-strong absolute start-[calc(0.25rem-0.5px)] top-[calc(0.875rem+4px)] -bottom-[calc(0.875rem-4px)] w-px lg:hidden"
 						/>
 					)}
 					<span

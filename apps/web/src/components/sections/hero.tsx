@@ -1,11 +1,4 @@
-import {
-	type ArchLayer,
-	now,
-	type Project,
-	profile,
-	projects,
-	sections,
-} from "@portfolio/content";
+import type { ArchLayer, Project } from "@portfolio/content";
 import { buttonVariants } from "@portfolio/ui/components/button";
 import { Separator } from "@portfolio/ui/components/separator";
 import { cn } from "@portfolio/ui/lib/utils";
@@ -13,18 +6,19 @@ import { FileDownIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { LocalTime } from "@/components/local-time";
+import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
 
 type LayeredProject = Project & {
 	diagram: { type: "layers"; layers: ArchLayer[] };
 };
 
-// The hero draws the first project with a layered architecture: the stack the headline claims.
-const stackProject = projects.find(
-	(p): p is LayeredProject => p.diagram.type === "layers",
-);
-
 export function Hero() {
+	const { now, profile, projects, sections, ui } = useContent();
+	// The hero draws the first project with a layered architecture: the stack the headline claims.
+	const stackProject = projects.find(
+		(p): p is LayeredProject => p.diagram.type === "layers",
+	);
 	return (
 		<section
 			aria-labelledby="hero-title"
@@ -56,7 +50,7 @@ export function Hero() {
 				<div className="flex items-center gap-4 lg:col-span-5 lg:col-start-8 lg:row-start-1">
 					<img
 						src={profile.photo}
-						alt={`Portrait of ${profile.name}`}
+						alt={ui.hero.portraitAlt(profile.name)}
 						width={460}
 						height={460}
 						className="border-border size-14 shrink-0 border object-cover sm:size-16"
@@ -82,7 +76,7 @@ export function Hero() {
 							href={`#${sections.contact.id}`}
 							className={cn(buttonVariants(), "h-11 px-5 text-[0.9375rem]")}
 						>
-							Hire me
+							{ui.hireMe}
 						</a>
 						<a
 							href={`#${sections.work.id}`}
@@ -91,7 +85,7 @@ export function Hero() {
 								"h-11 px-5 text-[0.9375rem]",
 							)}
 						>
-							See selected work
+							{ui.hero.seeWork}
 						</a>
 						<a
 							href={profile.resume}
@@ -102,7 +96,7 @@ export function Hero() {
 							)}
 						>
 							<FileDownIcon aria-hidden />
-							Résumé (PDF)
+							{ui.hero.resume}
 						</a>
 					</div>
 				</div>
@@ -116,7 +110,7 @@ export function Hero() {
 
 			<div className="mt-16 grid gap-y-4 lg:mt-20 lg:grid-cols-12 lg:gap-x-8">
 				<h2 className="text-primary text-sm font-medium lg:col-span-3 lg:pt-4">
-					Now
+					{ui.hero.now}
 				</h2>
 				<ul className="border-border bg-border grid gap-px border sm:grid-cols-3 lg:col-span-9">
 					{now.map((n) => (
@@ -124,7 +118,7 @@ export function Hero() {
 							<span className="font-medium">{n.what}</span>
 							<span className="t-label mt-1">{n.where}</span>
 							<span className="t-label mt-auto pt-4 tabular-nums">
-								Since {n.since}
+								{ui.hero.since} {n.since}
 							</span>
 						</li>
 					))}
@@ -139,6 +133,7 @@ export function Hero() {
  * lights as the line reaches it (see `.stack-*` in index.css).
  */
 function HeroStack({ project }: { project: LayeredProject }) {
+	const { sections, ui } = useContent();
 	const { layers } = project.diagram;
 	return (
 		<figure className="border-border bg-card border">
@@ -147,7 +142,7 @@ function HeroStack({ project }: { project: LayeredProject }) {
 					<li
 						key={l.layer}
 						style={{ "--i": i } as CSSProperties}
-						className="relative grid grid-cols-[0.625rem_3.25rem_1fr] gap-x-4 pb-5 last:pb-0"
+						className="relative grid grid-cols-[0.625rem_3.25rem_1fr] gap-x-4 pb-5 last:pb-0 rtl:grid-cols-[0.625rem_4.25rem_1fr]"
 					>
 						<span aria-hidden className="flex h-7 items-center">
 							<span className="stack-dot size-2.5 rounded-full border" />
@@ -155,7 +150,7 @@ function HeroStack({ project }: { project: LayeredProject }) {
 						{i < layers.length - 1 && (
 							<span
 								aria-hidden
-								className="bg-border-strong absolute top-[calc(0.875rem+5px)] -bottom-[calc(0.875rem-5px)] left-[calc(0.3125rem-0.5px)] w-px"
+								className="bg-border-strong absolute start-[calc(0.3125rem-0.5px)] top-[calc(0.875rem+5px)] -bottom-[calc(0.875rem-5px)] w-px"
 							>
 								<span className="stack-seg bg-primary block size-full" />
 							</span>
@@ -172,7 +167,9 @@ function HeroStack({ project }: { project: LayeredProject }) {
 							))}
 							{l.note && (
 								<span className="text-primary text-sm">
-									<span aria-hidden>← </span>
+									<span aria-hidden className="inline-block rtl:-scale-x-100">
+										←
+									</span>{" "}
 									{l.note}
 								</span>
 							)}
@@ -187,7 +184,7 @@ function HeroStack({ project }: { project: LayeredProject }) {
 				>
 					{project.name}
 				</a>
-				, client to data. I built every layer.
+				{ui.hero.stackCaption}
 			</figcaption>
 		</figure>
 	);

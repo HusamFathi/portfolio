@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
-/** The current time in `timeZone`, followed by " in ". Renders nothing until the first tick. */
+import { useContent } from "@/lib/content";
+
+/** The current time in `timeZone`, followed by " in " in the page's language. Renders nothing until the first tick. */
 export function LocalTime({ timeZone }: { timeZone: string }) {
+	const { ui } = useContent();
 	const [time, setTime] = useState<string | null>(null);
 
 	useEffect(() => {
@@ -20,11 +23,11 @@ export function LocalTime({ timeZone }: { timeZone: string }) {
 	if (!time) return null;
 	return (
 		<>
-			<span className="sr-only">Local time </span>
+			<span className="sr-only">{ui.hero.localTime} </span>
 			<time dateTime={time} className="text-foreground tabular-nums">
 				{time}
 			</time>{" "}
-			in{" "}
+			{ui.hero.timeIn}{" "}
 		</>
 	);
 }

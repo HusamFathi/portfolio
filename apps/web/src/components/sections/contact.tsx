@@ -1,10 +1,4 @@
-import {
-	type ContactChannel,
-	contactChannels,
-	freelanceProfiles,
-	profile,
-	sections,
-} from "@portfolio/content";
+import type { ContactChannel } from "@portfolio/content";
 import { buttonVariants } from "@portfolio/ui/components/button";
 import { cn } from "@portfolio/ui/lib/utils";
 import {
@@ -15,9 +9,8 @@ import {
 } from "lucide-react";
 
 import { CopyEmail } from "@/components/copy-email";
+import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
-
-const { id, label, title, intro } = sections.contact;
 
 // The data marks each channel with a glyph; the page shows the matching icon.
 function ChannelIcon({ channel }: { channel: ContactChannel }) {
@@ -26,7 +19,9 @@ function ChannelIcon({ channel }: { channel: ContactChannel }) {
 	if (channel.icon === "↓")
 		return <ArrowDownToLineIcon aria-hidden className={cls} />;
 	if (channel.icon === "↗")
-		return <ArrowUpRightIcon aria-hidden className={cls} />;
+		return (
+			<ArrowUpRightIcon aria-hidden className={cn(cls, "rtl:-scale-x-100")} />
+		);
 	if (channel.href.startsWith("tel:"))
 		return <PhoneIcon aria-hidden className={cls} />;
 	return null;
@@ -34,6 +29,9 @@ function ChannelIcon({ channel }: { channel: ContactChannel }) {
 
 /* Contact breaks from the standard section layout: the heading is set larger and the email leads. */
 export function Contact() {
+	const { contactChannels, freelanceProfiles, profile, sections, ui } =
+		useContent();
+	const { id, label, title, intro } = sections.contact;
 	return (
 		<section
 			id={id}
@@ -73,7 +71,7 @@ export function Contact() {
 							)}
 						>
 							<MessageCircleIcon aria-hidden />
-							WhatsApp
+							{ui.contact.whatsapp}
 						</a>
 					</div>
 
@@ -87,7 +85,12 @@ export function Contact() {
 								>
 									<span className="t-label">{c.label}</span>
 									<span className="group-hover:text-primary text-[0.9375rem] transition-colors">
-										{c.value}
+										{/* Phone numbers read left to right in every language. */}
+										{c.href.startsWith("tel:") ? (
+											<bdi dir="ltr">{c.value}</bdi>
+										) : (
+											c.value
+										)}
 									</span>
 									<ChannelIcon channel={c} />
 								</a>
@@ -96,7 +99,7 @@ export function Contact() {
 					</ul>
 
 					<div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-						<span className="t-label">Freelance profiles</span>
+						<span className="t-label">{ui.contact.freelanceProfiles}</span>
 						{freelanceProfiles.map((f) => (
 							<a
 								key={f.url}
@@ -108,7 +111,7 @@ export function Contact() {
 								{f.label}
 								<ArrowUpRightIcon
 									aria-hidden
-									className="text-muted-foreground size-4"
+									className="text-muted-foreground size-4 rtl:-scale-x-100"
 								/>
 							</a>
 						))}

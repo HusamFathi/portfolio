@@ -29,15 +29,19 @@ There is no test suite.
 
 ## Architecture
 
-- **Content is data.** Every piece of text, every project, job and skill lives in `packages/content/src/profile.ts` (`@portfolio/content`). It was written from the CV PDF in `apps/web/public/`. Content changes go there, not into components. `yearsShipping` is the single source for years of experience everywhere it appears.
+- **Content is data.** Every piece of text, every project, job and skill lives in `packages/content` (`@portfolio/content`), written from the CV PDF in `apps/web/public/`. Content changes go there, not into components.
+  - The site is in English and Arabic. `profile.ts` (English) and `profile.ar.ts` (Arabic) each export a `Content` bundle (type in `types.ts`), including `ui`, the words components use for buttons, labels and aria labels. A change to one language's copy usually needs the same change in the other.
+  - `shared.ts` holds the facts that read the same in both: links, contact details, stacks and tool names. `yearsShipping` there is the single source for years of experience everywhere it appears.
+  - Components read their language's content with `useContent()` from `src/lib/content.tsx`, never by importing a bundle.
 - **One page.**
   - `apps/web/src/routes/__root.tsx` sets up the theme provider and the not-found view.
-  - `apps/web/src/routes/index.tsx` composes the page: the skip link, `SiteHeader`, the section components and the footer.
+  - `src/components/home-page.tsx` composes the page: the skip link, `SiteHeader`, the section components and the footer. `routes/index.tsx` renders it in English at `/` and `routes/ar.tsx` in Arabic at `/ar`.
+  - Arabic is right to left. Use logical utilities (`start-*`, `ms-*`, `text-start`) rather than `left`/`right`, and `rtl:-scale-x-100` on directional icons. Noto Sans Arabic sets Arabic text after Bricolage in `--font-sans`.
   - Each section (`hero`, `work`, `experience`, `about`, `capabilities`, `contact`) lives in `apps/web/src/components/sections/`.
   - `Section` and `Track` in `src/components/section.tsx` give every section the shared 12-column layout.
   - `system-diagram.tsx` draws each project's architecture diagram from its `diagram` field (`layers` or `pipeline`).
-- **Section ids and nav come from data.** The `sections` object in `profile.ts` defines each section's `id`, title and nav label, and `navItems` is derived from it. To rename, reorder or add a section, edit `sections` and update `src/routes/index.tsx`.
-- **Meta tags.** `vite.config.ts` fills the `%PROFILE_*%` placeholders in `apps/web/index.html` from `profile.ts` at build time. Crawlers get the real title and description without running JavaScript.
+- **Section ids and nav come from data.** The `sections` object in `profile.ts` defines each section's `id`, title and nav label, and `navItems` is derived from it. To rename, reorder or add a section, edit `sections` in both languages and update `src/components/home-page.tsx`.
+- **Meta tags.** At build time `vite.config.ts` writes `index.html` once per language, `dist/index.html` and `dist/ar/index.html`, filling `lang`, `dir` and the `%PROFILE_*%` placeholders from each bundle's `meta`. Crawlers get the real title and description without running JavaScript.
 - **UI components** live in `packages/ui` (`@portfolio/ui`).
   - They are shadcn/ui in the base-lyra style, on Base UI, not Radix. Compose with the `render` prop, not `asChild`. Card has no `render` prop, so wrap it instead.
   - To add a component, run `npx shadcn@latest add <name> -c packages/ui`, then import it from `@portfolio/ui/components/<name>`.
@@ -50,7 +54,7 @@ There is no test suite.
   - No all-caps labels, and no arrows on buttons.
   - Numbers only on real sequences, such as pipeline steps.
   - The hero stack is the only load animation, and it stops when the visitor prefers reduced motion.
-- **API (`apps/server`).** Hono on Bun, with two routes: `GET /`, a health check, and `GET /profile`, which returns all of `@portfolio/content` as JSON. The site doesn't call the API; the page reads its content at build time.
+- **API (`apps/server`).** Hono on Bun, with two routes: `GET /`, a health check, and `GET /profile/:locale?`, which returns one language's content as JSON (`en` by default, or `ar`). The site doesn't call the API; the page reads its content at build time.
 - **Environment.** Each app has a Varlock `.env.schema`, and `src/env.ts` is generated from it. The web app needs no variables. The server requires `CORS_ORIGIN`.
 
 ## Deploy
@@ -59,7 +63,7 @@ The live site is https://husamfathi.netlify.app/. Netlify builds from `netlify.t
 
 - it installs with Bun (`BUN_VERSION`);
 - it runs `bun x turbo run build --filter=web` and publishes `apps/web/dist`;
-- unknown paths fall back to `index.html`.
+- unknown paths under `/ar` fall back to `ar/index.html`, and all others to `index.html`.
 
 Files in `apps/web/public/` are served from the site root, so links to them are plain root-relative paths (e.g. `profile.resume`).
 
@@ -70,7 +74,7 @@ The scaffold also set up two deploys that are not live:
 
 ## README
 
-`README.md` is a CV-style profile, not developer docs. A near-identical copy is the GitHub profile README in the separate `HusamFathi/HusamFathi` repo. That copy links the CV with an absolute URL and replaces the "About this repository" section with a link back here. When CV content changes, `profile.ts`, this README and the profile repo README may all need updating.
+`README.md` is a CV-style profile, not developer docs. A near-identical copy is the GitHub profile README in the separate `HusamFathi/HusamFathi` repo. That copy links the CV with an absolute URL and replaces the "About this repository" section with a link back here. When CV content changes, `profile.ts`, `profile.ar.ts`, this README and the profile repo README may all need updating.
 
 ## Agent skills
 
