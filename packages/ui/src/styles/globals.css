@@ -46,39 +46,44 @@
 	--sidebar-ring: #4f46e5;
 }
 
+/*
+ * Dark takes its colors from a daisyUI theme, mapped onto shadcn's tokens: base-100/200/300 are the
+ * page, raised surfaces and hover surfaces; base-content is the text. Muted text and borders are
+ * base-content mixed into base-100. Contrast notes are against --background.
+ */
 .dark {
-	--background: #0c0e1a;
-	--foreground: #e7e9f5;
-	--card: #111426;
-	--card-foreground: #e7e9f5;
-	--popover: #151830;
-	--popover-foreground: #e7e9f5;
-	--primary: #818cf8; /* indigo-400, 6.5:1 */
-	--primary-foreground: #0c0e1a;
-	--secondary: #1a1e36;
-	--secondary-foreground: #e7e9f5;
-	--muted: #161a30;
-	--muted-foreground: #959bb7; /* 6.9:1 */
-	--accent: #1d2140;
-	--accent-foreground: #e7e9f5;
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: #222740;
-	--border-strong: #323859;
-	--input: #2a2f4d;
-	--ring: #818cf8;
+	--background: oklch(25.33% 0.016 252.42); /* base-100 */
+	--foreground: oklch(97.807% 0.029 256.847); /* base-content, 14.8:1 */
+	--card: oklch(23.26% 0.014 253.1); /* base-200 */
+	--card-foreground: oklch(97.807% 0.029 256.847);
+	--popover: oklch(23.26% 0.014 253.1);
+	--popover-foreground: oklch(97.807% 0.029 256.847);
+	--primary: oklch(58% 0.233 277.117); /* 3.4:1 */
+	--primary-foreground: oklch(96% 0.018 272.314); /* 4.1:1 on primary */
+	--secondary: oklch(21.15% 0.012 254.09); /* base-300 */
+	--secondary-foreground: oklch(97.807% 0.029 256.847);
+	--muted: oklch(23.26% 0.014 253.1);
+	--muted-foreground: oklch(70% 0.022 255); /* 5.9:1 */
+	--accent: oklch(21.15% 0.012 254.09);
+	--accent-foreground: oklch(97.807% 0.029 256.847);
+	--destructive: oklch(71% 0.194 13.428); /* error */
+	--border: oklch(32% 0.018 254);
+	--border-strong: oklch(38% 0.02 254);
+	--input: oklch(35% 0.018 254);
+	--ring: oklch(58% 0.233 277.117);
 	--chart-1: oklch(0.809 0.105 251.813);
 	--chart-2: oklch(0.623 0.214 259.815);
 	--chart-3: oklch(0.546 0.245 262.881);
 	--chart-4: oklch(0.488 0.243 264.376);
 	--chart-5: oklch(0.424 0.199 265.638);
-	--sidebar: #111426;
-	--sidebar-foreground: #e7e9f5;
-	--sidebar-primary: #818cf8;
-	--sidebar-primary-foreground: #0c0e1a;
-	--sidebar-accent: #1d2140;
-	--sidebar-accent-foreground: #e7e9f5;
-	--sidebar-border: #222740;
-	--sidebar-ring: #818cf8;
+	--sidebar: oklch(23.26% 0.014 253.1);
+	--sidebar-foreground: oklch(97.807% 0.029 256.847);
+	--sidebar-primary: oklch(58% 0.233 277.117);
+	--sidebar-primary-foreground: oklch(96% 0.018 272.314);
+	--sidebar-accent: oklch(21.15% 0.012 254.09);
+	--sidebar-accent-foreground: oklch(97.807% 0.029 256.847);
+	--sidebar-border: oklch(32% 0.018 254);
+	--sidebar-ring: oklch(58% 0.233 277.117);
 }
 
 @theme inline {

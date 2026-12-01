@@ -58,7 +58,7 @@ export function LightRays({ className }: { className?: string }) {
 			const primary = getComputedStyle(document.documentElement)
 				.getPropertyValue("--primary")
 				.trim();
-			gl.uniform3fv(u.color, hexToRgb(primary));
+			gl.uniform3fv(u.color, cssColorToRgb(primary));
 			draw();
 		};
 		setColor();
@@ -139,18 +139,19 @@ export function LightRays({ className }: { className?: string }) {
 	);
 }
 
-function hexToRgb(hex: string): [number, number, number] {
-	const c = hex.replace("#", "");
-	const full =
-		c.length === 3
-			? c
-					.split("")
-					.map((d) => d + d)
-					.join("")
-			: c.slice(0, 6);
-	const n = Number.parseInt(full, 16);
-	if (Number.isNaN(n)) return [0.506, 0.549, 0.973]; // indigo-400
-	return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+/**
+ * Any CSS color (hex, oklch, ...) as 0-1 sRGB. The browser does the conversion: paint one pixel in
+ * the color and read it back.
+ */
+function cssColorToRgb(color: string): [number, number, number] {
+	const ctx = document.createElement("canvas").getContext("2d", {
+		willReadFrequently: true,
+	});
+	if (!ctx) return [0.38, 0.36, 1];
+	ctx.fillStyle = color;
+	ctx.fillRect(0, 0, 1, 1);
+	const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+	return [r / 255, g / 255, b / 255];
 }
 
 function linkProgram(gl: WebGLRenderingContext) {
