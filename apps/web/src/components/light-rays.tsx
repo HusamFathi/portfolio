@@ -131,8 +131,8 @@ export function LightRays({ className }: { className?: string }) {
 			ref={canvasRef}
 			aria-hidden
 			className={cn(
-				// Half strength keeps the muted status line, which sits in the brightest band, at AA contrast.
-				"pointer-events-none absolute inset-0 -z-10 size-full opacity-50",
+				// Low strength keeps the rays an atmosphere behind the text rather than a feature beside it.
+				"pointer-events-none absolute inset-0 -z-10 size-full opacity-30",
 				className,
 			)}
 		/>

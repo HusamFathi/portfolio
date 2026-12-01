@@ -47,7 +47,7 @@ Design rules:
 - Labels are sentence case; buttons carry their text alone.
 - Numbers mark real sequences only, such as pipeline steps.
 - The hero is the one load sequence: the headline's word stagger and the stack trace. Both stop under `prefers-reduced-motion`.
-- `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at half opacity so the text keeps its contrast, and holds a still frame under reduced motion.
+- `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at 30% opacity so the text stays the focus, and holds a still frame under reduced motion.
 
 ## API
 
