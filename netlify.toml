@@ -1,7 +1,14 @@
-# Netlify builds the static export and serves out/ from the site root.
+# Netlify builds the web app with Bun and serves apps/web/dist from the site root.
 [build]
-  command = "npm run build"
-  publish = "out"
+  command = "bun x turbo run build --filter=web"
+  publish = "apps/web/dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  BUN_VERSION = "1.4.5"
+
+# One page: unknown paths load the app, which shows its not-found view.
+# Files that exist, such as the CV PDF, are served as they are.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

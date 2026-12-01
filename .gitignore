@@ -1,44 +1,56 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Dependencies
+node_modules
+.pnp
+.pnp.js
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# Build outputs
+dist
+build
+*.tsbuildinfo
 
-# testing
-/coverage
+# Generated files
+apps/web/src/routeTree.gen.ts
 
-# next.js
-/.next/
-/out/
+# Environment variables (the committed .env.schema files describe them)
+.env
+.env*.local
 
-# production
-/build
-
-# misc
+# IDEs and editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
 .DS_Store
-*.pem
 
-# debug
+# Logs
+logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# Turbo
+.turbo
 
-# vercel
+# Deploy tooling
 .vercel
+.netlify
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Testing
+coverage
 
-# playwright mcp screenshots
+# Misc
+*.pem
+*.tgz
+.cache
+tmp
+temp
+
+# Playwright MCP screenshots
 /.playwright-mcp/

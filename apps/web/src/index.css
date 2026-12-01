@@ -1,0 +1,158 @@
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@portfolio/ui/globals.css";
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
+}
+
+body {
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	font-optical-sizing: auto;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: var(--primary);
+	color: var(--primary-foreground);
+}
+
+/* In the base layer so `outline-none` can opt out the elements that only take focus to move the
+   reading position: <main> for the skip link, and sections for the phone menu. */
+@layer base {
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 3px;
+	}
+}
+
+/* ───────────── Type scale ─────────────
+   One family. Headlines narrow the width axis and tighten tracking as they grow;
+   body text stays at the regular width. */
+@layer components {
+	.t-display {
+		font-size: clamp(2.75rem, 1.5rem + 5.2vw, 5.75rem);
+		line-height: 0.98;
+		letter-spacing: -0.016em;
+		font-weight: 660;
+		font-stretch: 90%;
+	}
+	.t-project {
+		font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+		line-height: 1;
+		letter-spacing: -0.022em;
+		font-weight: 670;
+		font-stretch: 90%;
+	}
+	.t-h2 {
+		font-size: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+		line-height: 1.04;
+		letter-spacing: -0.02em;
+		font-weight: 640;
+		font-stretch: 92%;
+	}
+	.t-h3 {
+		font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+		line-height: 1.15;
+		letter-spacing: -0.014em;
+		font-weight: 620;
+		font-stretch: 95%;
+	}
+	.t-lead {
+		font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
+		line-height: 1.45;
+		letter-spacing: -0.012em;
+	}
+	.t-label {
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--muted-foreground);
+	}
+	/* System names: services, frameworks and queues, the only place mono appears. */
+	.t-sys {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		letter-spacing: -0.01em;
+	}
+
+	.shell {
+		width: 100%;
+		max-width: 80rem;
+		margin-inline: auto;
+		padding-inline: 1.25rem;
+	}
+	@media (min-width: 640px) {
+		.shell {
+			padding-inline: 2rem;
+		}
+	}
+	@media (min-width: 1280px) {
+		.shell {
+			padding-inline: 3rem;
+		}
+	}
+}
+
+/* ───────────── The one load sequence ─────────────
+   The hero stack traces from the client layer down to the data layer, lighting each
+   layer as the line reaches it: the headline's claim, drawn. Layer i lights at
+   i × 300ms + 300ms, and the segment below it takes 300ms to reach layer i + 1. */
+.stack-seg {
+	transform-origin: top;
+	animation: trace 0.3s linear both;
+	animation-delay: calc(var(--i, 0) * 300ms + 300ms);
+}
+@keyframes trace {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+
+.stack-layer {
+	animation: light 0.45s ease-out both;
+	animation-delay: calc(var(--i, 0) * 300ms + 300ms);
+}
+@keyframes light {
+	from {
+		opacity: 0.28;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.stack-dot {
+	animation: dot 0.45s ease-out both;
+	animation-delay: calc(var(--i, 0) * 300ms + 300ms);
+}
+@keyframes dot {
+	from {
+		background: var(--card);
+		border-color: var(--border-strong);
+	}
+	to {
+		background: var(--primary);
+		border-color: var(--primary);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.stack-seg,
+	.stack-layer,
+	.stack-dot {
+		animation: none;
+	}
+	.stack-dot {
+		background: var(--primary);
+		border-color: var(--primary);
+	}
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- %PROFILE_*% placeholders are filled from packages/content at build time (see vite.config.ts). -->
+    <title>%PROFILE_TITLE%</title>
+    <meta name="description" content="%PROFILE_DESCRIPTION%" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="%PROFILE_TITLE%" />
+    <meta property="og:description" content="%PROFILE_DESCRIPTION%" />
+    <meta name="theme-color" content="#0c0e1a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply the saved theme before first paint so a light-mode visitor never sees a dark flash.
+      try {
+        let theme = localStorage.getItem("vite-ui-theme") || "dark";
+        if (theme === "system") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.classList.toggle("light", theme === "light");
+      } catch {
+        // Storage blocked: keep the dark default set on <html>.
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
