@@ -1,6 +1,5 @@
 // The Arabic page's content (/ar), translated from profile.ts. Edit both files together.
 // Names of products, systems and tools stay in English, as Arabic-speaking engineers write them.
-// The name stays in Latin script until its Arabic spelling is confirmed.
 
 import {
 	contact,
@@ -53,19 +52,13 @@ const toolsNoun: Noun = {
 	many: "أداة",
 };
 
-/**
- * Keeps a Latin phrase that starts with a number, such as "200 OK", in its own order inside Arabic
- * text. Without the isolate the browser lays it out right to left and shows "OK 200".
- */
-const ltr = (text: string) => `⁦${text}⁩`;
-
 const profile: Content["profile"] = {
-	name: "Husam Fathi ALQidray",
-	greetingName: "Husam Fathi",
+	name: "حسام فتحي القدراي",
+	greetingName: "حسام فتحي",
 	title: "مهندس برمجيات Full-Stack",
-	headline: "أبني المنتج كاملًا، من تطبيق Flutter إلى طابور RabbitMQ.",
+	headline: "عليك الفكرة، وعليّ الباقي حتى يوم الإطلاق.",
 	intro:
-		"تطبيقات Flutter متعددة المنصات على Google Play، وأنظمة خلفية بلغة Django تعمل لحظيًا، وأتمتة قائمة على الذكاء الاصطناعي. أصمّمها وأبنيها وأُبقيها تعمل في بيئة الإنتاج.",
+		"لن تضطر إلى ملاحقتي لتعرف أين وصل العمل، ولن تتساءل إن كان تطبيقك سيكتمل يومًا. أبني التطبيق كاملًا بنفسي، وأشرح لك كل خطوة بكلمات بسيطة، وأُبقيه يعمل بعد إطلاقه.",
 	status: {
 		short: "أبحث عن وظيفة بدوام كامل",
 		more: " · وأرحّب بالعمل عن بُعد وبدوام جزئي وبالعمل الحر",
@@ -81,37 +74,37 @@ const sections: Sections = {
 		id: "work",
 		nav: "الأعمال",
 		label: "أعمال مختارة",
-		title: "منتجان صمّمتهما وبنيتهما وأديرهما بنفسي.",
+		title: "منتجان بنيتهما وحدي، وما زلت أرعاهما.",
 		intro:
-			"يشمل كلٌّ منهما تطبيق الجوال وواجهة الويب والنظام الخلفي والبنية التحتية.",
+			"لكلٍّ منهما تطبيق جوال وموقع ويب وخوادم تعمل خلفهما. وسيحظى مشروعك بالمثل: شخص واحد يتولّى كل ذلك.",
 	},
 	experience: {
 		id: "experience",
 		nav: "الخبرة",
 		label: "الخبرة",
-		title: `${count(yearsShipping, years)} من إطلاق البرمجيات، في المؤسسات وفي العمل الحر.`,
+		title: `${count(yearsShipping, years)} من إتمام ما أبدؤه، في المؤسسات وفي العمل الحر.`,
 	},
 	about: {
 		id: "about",
 		nav: "نبذة",
 		label: "نبذة",
-		title: "أبني برمجيات تعمل في بيئة الإنتاج منذ 2019.",
+		title: "أبني تطبيقات يعتمد عليها الناس منذ 2019.",
 	},
 	capabilities: {
 		id: "capabilities",
 		nav: "المهارات",
 		label: "المهارات",
-		title: "أقوى ما لديّ: الجوال والأنظمة الخلفية وأتمتة الذكاء الاصطناعي.",
+		title: "ما يمكنني أن أحمله عنك.",
 		intro:
-			"أربعة مجالات أعمل فيها كل يوم. وقائمة الأدوات كاملةً مطويّة في الأسفل لمن يريد التفاصيل.",
+			"أربعة مجالات يمكنك أن تسلّمني إياها وتطمئن. وقائمة الأدوات كاملةً مطويّة في الأسفل لمن يريد التفاصيل.",
 	},
 	contact: {
 		id: "contact",
 		nav: "تواصل",
 		label: "تواصل",
-		title: "تبحث عن مهندس تطبيقات جوال أو مهندس Full-Stack؟",
+		title: "حدّثني عن الفكرة التي لا تفارق ذهنك.",
 		intro:
-			"أبحث عن وظيفة بدوام كامل في تطبيقات الجوال أو الأنظمة الخلفية أو تكامل الذكاء الاصطناعي. وأرحّب أيضًا بالعمل عن بُعد وبدوام جزئي وبالعمل الحر.",
+			"أيًّا كانت مرحلتها اليوم، سأخبرك بصدق بما يلزم لإطلاقها. أبحث عن وظيفة بدوام كامل في تطبيقات الجوال أو الأنظمة الخلفية أو تكامل الذكاء الاصطناعي، وأرحّب أيضًا بالعمل عن بُعد وبدوام جزئي وبالعمل الحر.",
 	},
 };
 
@@ -122,13 +115,13 @@ export const ar: Content = {
 	languageName: "العربية",
 	meta: {
 		title: `${profile.name} — ${profile.title}`,
-		description: `مهندس برمجيات Full-Stack يبني تطبيقات Flutter وأنظمة Django خلفية تعمل لحظيًا وأتمتة بالذكاء الاصطناعي. ${count(yearsShipping, years)} من إطلاق برمجيات تعمل في بيئة الإنتاج.`,
+		description: `مهندس برمجيات Full-Stack يحمل تطبيقك من الفكرة إلى الإطلاق، ثم يُبقيه يعمل. ${count(yearsShipping, years)} من العمل على Flutter و Django والذكاء الاصطناعي، بتقييم خمس نجوم من العملاء.`,
 	},
 	profile,
 	sections,
 	navItems: toNavItems(sections),
 
-	aboutLead: `${count(yearsShipping, years)} من بناء أنظمة الجوال والويب والأنظمة الخلفية وإطلاقها في بيئة الإنتاج، وكثيرًا ما كنت المهندس الوحيد في المشروع.`,
+	aboutLead: `${count(yearsShipping, years)} أحمل فيها التطبيقات من الفكرة الأولى حتى نشرها في المتجر، وكثيرًا ما كنت المهندس الوحيد في المشروع، وأحرص على أن يعرف العملاء غير التقنيين دائمًا ما يجري.`,
 
 	facts: [
 		{ label: "الخبرة", value: `${count(yearsShipping, years)}، منذ 2019` },
@@ -168,7 +161,7 @@ export const ar: Content = {
 				"واجهة API على Django 6.0",
 			],
 			summary:
-				"تحوّل مواد الدراسة إلى تدريب: تصبح ملفات PDF اختبارات اختيار من متعدد يولّدها الذكاء الاصطناعي، تُجدول بالتكرار المتباعد وتُتابع بتحليلات لكل موضوع.",
+				"تساعد المتعلّمين على تذكّر ما يدرسونه: تصبح ملفات PDF الخاصة بهم اختبارات يكتبها الذكاء الاصطناعي وتعود إليهم قبيل أن ينسوا، ويرون المواضيع التي ما زالت تحتاج إلى مراجعة.",
 			built: [
 				"خطوط لتحويل ملفات PDF إلى اختبارات ولتوليد أسئلة الاختيار من متعدد بالذكاء الاصطناعي، مع منطق التكرار المتباعد وتحليلات لكل مستخدم حسب الموضوع.",
 				"نظام خلفي على Django 6.0 بنمط ASGI مع Channels لميزات WebSocket اللحظية، و Celery و django-celery-beat للإشعارات المجدولة والمهام في الخلفية.",
@@ -176,7 +169,7 @@ export const ar: Content = {
 				"تطبيق Flutter مبني على Clean Architecture و BLoC و GetIt و go_router، مع إزالة الخلفية عبر ML Kit، ودعم تعدد اللغات، و Sentry، وتخزين مؤقت دون اتصال عبر Hive.",
 			],
 			outcome:
-				"منشور على Google Play. تُطلَق المنظومة كاملةً (Django وعامل Celery و beat و Redis و RabbitMQ و Nginx و PostgreSQL) من ملف compose.yaml واحد مع سكربتات نشر آلية.",
+				"منشور على Google Play. تعمل المنظومة كاملةً (Django و Celery و Redis و RabbitMQ و Nginx و PostgreSQL) من ملف compose.yaml واحد مع سكربتات نشر آلية، فيصبح إصدار أي تحديث أمرًا روتينيًا.",
 			stack: stacks.skillably,
 			diagram: {
 				type: "layers",
@@ -204,14 +197,15 @@ export const ar: Content = {
 			period: "2024 — الآن",
 			surfaces: ["تطبيق Flutter", "موقع Next.js 16", "نظام خلفي على Django"],
 			summary:
-				"روبوتات تعمل وفق حملات على فيسبوك وإنستغرام، تستخدم OpenAI GPT للرد على التعليقات ومنشورات الصفحات والرسائل الخاصة لحظيًا عبر Meta Graph API.",
+				"كي لا يبقى أي عميل على فيسبوك أو إنستغرام بانتظار رد: روبوتات تعمل وفق حملات وترد على التعليقات والمنشورات والرسائل الخاصة لحظيًا، بردود يكتبها OpenAI GPT.",
 			built: [
 				"مستقبِل webhooks عالي الإنتاجية في Django يفصل الاستقبال عن المعالجة ويسلّم الأحداث إلى Celery.",
 				"إدارة webhooks عبر Svix، وبنية قائمة على الأحداث فوق Kombu و RabbitMQ لتوزيع المهام على الطوابير.",
 				"كيانات نطاق بأسلوب Clean Architecture و DDD (مثل FacebookPageWebhookEventEntity) تعزل بيانات الـ API عن نماذج قاعدة البيانات.",
 				"تطبيق Flutter مع BLoC و GetIt و go_router و fpdart، وتخزين مؤقت دون اتصال عبر Hive و Dio، وترجمة ديناميكية، وسجلات Talker لمراقبة الإنتاج.",
 			],
-			outcome: `يُردّ على webhooks من Meta بالاستجابة ${ltr("200 OK")} في أقل من 50 ميلي ثانية، فتوقفت إعادة المحاولة بسبب انتهاء المهلة. وقلّلت كيانات النطاق الغنية أخطاء التكامل.`,
+			outcome:
+				"يُؤكَّد استلام كل ما ترسله Meta في أقل من 50 ميلي ثانية، فلا تنتهي مهلة أي طلب ولا يُرسَل شيء مرتين. كما قلّل فصل بيانات Meta عن نماذج التطبيق نفسه أخطاء التكامل.",
 			stack: stacks.autobots,
 			diagram: {
 				type: "pipeline",
@@ -255,25 +249,25 @@ export const ar: Content = {
 			area: "الجوال",
 			lead: "Flutter و Dart",
 			description:
-				"تطبيقات متعددة المنصات مبنية على Clean Architecture، أطلقها وأصونها على Google Play.",
+				"تطبيقات متعددة المنصات مبنية لتكبر معك، أنشرها على Google Play وأحافظ على التزامها بسياساته.",
 		},
 		{
 			area: "الأنظمة الخلفية",
 			lead: "Python و Django",
 			description:
-				"واجهات API بنمط ASGI مع WebSockets لحظية وطوابير مهام غير متزامنة.",
+				"خوادم تبقى سريعة حين يزدحم تطبيقك، مع تحديثات لحظية تصل إلى مستخدميك.",
 		},
 		{
 			area: "الذكاء الاصطناعي والأتمتة",
 			lead: "واجهات OpenAI و Meta",
 			description:
-				"روبوتات تعمل بنماذج GPT، وخطوط لتوليد المحتوى، وأدوات لجمع البيانات والأتمتة.",
+				"روبوتات ترد على عملائك في أي ساعة، وأدوات تنجز عنك العمل المتكرر.",
 		},
 		{
 			area: "بيئة الإنتاج",
 			lead: "النشر والمراقبة",
 			description:
-				"خدمات في حاويات، ومصادقة، ومدفوعات، ومراقبة في بيئة الإنتاج.",
+				"تسجيل الدخول والمدفوعات، ومراقبة تكشف المشكلات قبل أن تتحول إلى تقييمات سيئة.",
 		},
 	],
 
@@ -377,7 +371,7 @@ export const ar: Content = {
 		skipToContent: "انتقل إلى المحتوى",
 		primaryNav: "التنقل الرئيسي",
 		mobileNav: "قائمة التنقل",
-		hireMe: "وظّفني",
+		letsTalk: "لنتحدث",
 		openMenu: "افتح القائمة",
 		closeMenu: "أغلق القائمة",
 		changeTheme: "غيّر المظهر",
@@ -392,7 +386,8 @@ export const ar: Content = {
 			timeIn: "في",
 			now: "حاليًا",
 			since: "منذ",
-			stackCaption: "، من العميل إلى البيانات. بنيت كل طبقة فيه بنفسي.",
+			stackCaption:
+				"، من التطبيق إلى قاعدة البيانات. بنيت كل طبقة فيه بنفسي، فهناك شخص واحد تسأله عن أي جزء منه.",
 		},
 		work: {
 			role: "الدور",
@@ -401,7 +396,7 @@ export const ar: Content = {
 			whatIBuilt: "ما بنيته",
 			stackLabel: (project) => `تقنيات ${project}`,
 			linkLabel: (project, site) => `${project} على ${site}`,
-			alsoShipped: "أطلقت أيضًا",
+			alsoShipped: "بنيت أيضًا",
 			alsoShippedNote: "تطبيقات أصغر على Google Play.",
 			playAccounts: "حسابات المطوّر على Google Play",
 			playAccountLabel: (account) => `${account} على Google Play`,

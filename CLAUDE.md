@@ -25,6 +25,7 @@ bun x biome check --write <paths>  # format and lint the files you edited
 - The site is in English at `/` and Arabic at `/ar`. `profile.ts` and `profile.ar.ts` each export a `Content` bundle (type in `types.ts`), including `ui`, the words components use for buttons, labels and aria labels.
 - `shared.ts` holds what reads the same in both languages: links, contact details, stacks, tool names, and `yearsShipping`, the single source for years of experience.
 - Components read their language's bundle with `useContent()` from `apps/web/src/lib/content.tsx`.
+- **Write to the client.** Copy speaks to what the visitor feels and gets (relief, trust, knowing where their project stands), and every promise traces to the CV. Technical detail lives in each project's bullets and the toolkit.
 - **Keep the copies in lockstep.** The CV lives in four places: `profile.ts`, `profile.ar.ts`, `README.md`, and the GitHub profile README in the separate `HusamFathi/HusamFathi` repo. A copy change in one language goes in the other; a CV change goes in all four.
 - `README.md` is a CV-style profile for visitors. The profile repo's copy links the CV with an absolute URL and replaces "About this repository" with a link back here.
 

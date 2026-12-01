@@ -128,7 +128,7 @@ export function SiteHeader() {
 						href={`#${sections.contact.id}`}
 						className={cn(buttonVariants(), "h-9 px-3.5 text-sm")}
 					>
-						{ui.hireMe}
+						{ui.letsTalk}
 					</a>
 					<Sheet
 						open={open}

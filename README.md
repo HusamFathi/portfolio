@@ -6,7 +6,7 @@
 
 📍 Libya (UTC+2) · 💼 Open to full-time, part-time, remote & freelance work
 
-*I build the whole product, from Flutter app to RabbitMQ queue.*
+*You bring the idea. I carry it all the way to launch.*
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-husamfathi.netlify.app-0f766e?style=for-the-badge)](https://husamfathi.netlify.app/)
 [![Download CV](https://img.shields.io/badge/📄_Download_CV-PDF-e11d48?style=for-the-badge)](apps/web/public/Husam_Fathi_ALQidray_CV_2026.pdf)
@@ -28,7 +28,7 @@
 
 | | |
 | --- | --- |
-| 🗓️ **Experience** | 7 years shipping production software, since 2019 |
+| 🗓️ **Experience** | 7 years, since 2019 |
 | 📱 **Google Play** | Apps published under 3 developer accounts: [Atheerio](https://play.google.com/store/apps/dev?id=5027869535780838024), [Atheer-io](https://play.google.com/store/apps/dev?id=7723910534564217209), [MSF-HoR](https://play.google.com/store/apps/dev?id=7956219089975954704) |
 | ⭐ **Freelance** | 5-star rated on Fiverr and Freelancer.com |
 | 🌍 **Languages** | Arabic (native), English (fluent) |
@@ -75,13 +75,13 @@ Sole developer behind the organisation's production apps on Google Play (MSF-HoR
 [![Google Play](https://img.shields.io/badge/Get_it_on-Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.atheerio.skillab.ly)
 [![Website](https://img.shields.io/badge/Website-skillab.ly-7c3aed?style=flat-square&logo=googlechrome&logoColor=white)](https://skillab.ly)
 
-Turns study material into practice: PDFs become AI-generated multiple-choice quizzes, scheduled with spaced repetition and tracked with per-topic analytics.
+Helps learners remember what they study: their own PDFs become AI-written quizzes that come back just before they’d forget, and they can see which topics still need work.
 
 - 🧠 PDF-to-quiz and AI multiple-choice question generation pipelines, with spaced-repetition logic and per-topic analytics.
 - ⚡ Django 6.0 ASGI backend with Channels for real-time WebSockets; Celery and django-celery-beat for scheduled jobs.
 - 🗄️ Per-user Redis caching through a custom DRF view mixin; Adapty subscription webhooks processed on Celery.
 - 📱 Flutter app on Clean Architecture, BLoC, GetIt and go_router, with ML Kit, l10n, Sentry and offline Hive caching.
-- 🐳 The whole stack (Django, Celery, Redis, RabbitMQ, Nginx, PostgreSQL) ships from one Docker Compose file with automated deploy scripts.
+- 🐳 The whole system (Django, Celery, Redis, RabbitMQ, Nginx, PostgreSQL) runs from one Docker Compose file with automated deploy scripts, so releasing an update is routine.
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
 ![Django](https://img.shields.io/badge/Django_6.0-092E20?logo=django&logoColor=white)
@@ -95,10 +95,10 @@ Turns study material into practice: PDFs become AI-generated multiple-choice qui
 ### 🤖 Autobots: social media automation platform
 *Solo full-stack developer · 2024 – Present*
 
-Campaign-driven bots for Facebook and Instagram that use OpenAI GPT to reply to comments, page posts and private messages in real time through the Meta Graph API.
+Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven bots answer comments, posts and private messages in real time, with replies written by OpenAI GPT.
 
 - 📥 Django webhook receiver that separates receiving events from processing them; work is handed to Celery over RabbitMQ (Kombu), with Svix managing webhooks.
-- ⏱️ **Meta webhooks are acknowledged with a 200 OK in under 50 ms**, eliminating third-party timeout retries.
+- ⏱️ **Everything Meta sends gets a 200 OK in under 50 ms**, so nothing times out or has to be sent twice.
 - 🧩 Clean Architecture / DDD domain entities that isolate API payloads from database models, reducing integration bugs.
 - 📱 Flutter app with BLoC, fpdart, offline Hive + Dio caching, dynamic i18n and Talker logging.
 
@@ -111,7 +111,7 @@ Campaign-driven bots for Facebook and Instagram that use OpenAI GPT to reply to 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
 
-### 📦 More shipped work
+### 📦 Also built
 
 | App | What it does |
 | --- | --- |

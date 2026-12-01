@@ -116,7 +116,8 @@ export type UiText = {
 	skipToContent: string;
 	primaryNav: string;
 	mobileNav: string;
-	hireMe: string;
+	/** The call to action in the header and the hero. Keep it short: on phones the header fits it beside the name. */
+	letsTalk: string;
 	openMenu: string;
 	closeMenu: string;
 	changeTheme: string;

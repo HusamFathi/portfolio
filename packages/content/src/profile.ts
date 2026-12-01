@@ -19,10 +19,10 @@ const profile: Content["profile"] = {
 	name: "Husam Fathi ALQidray",
 	greetingName: "Husam Fathi",
 	title: "Full-Stack Software Engineer",
-	// The hero claim: what only this portfolio can say, backed by the projects below.
-	headline: "I build the whole product, from Flutter app to RabbitMQ queue.",
+	// The hero promise, written to the client. The projects below back it.
+	headline: "You bring the idea. I carry it all the way to launch.",
 	intro:
-		"Cross-platform Flutter apps on Google Play, real-time Django backends and AI-driven automation. I design them, build them and keep them running in production.",
+		"You won’t have to chase me for updates or wonder if your app will ever be finished. I build the whole app myself, explain each step in plain words, and keep it running once it’s live.",
 	status: {
 		short: "Open to full-time roles",
 		more: " · remote, part-time and freelance welcome too",
@@ -42,37 +42,37 @@ const sections: Sections = {
 		id: "work",
 		nav: "Work",
 		label: "Selected work",
-		title: "Two products I designed, built and run on my own.",
+		title: "Two products I built alone and still look after.",
 		intro:
-			"Each one covers the mobile app, web front end, backend and infrastructure.",
+			"Each has a mobile app, a website and the servers behind them. Your project would get the same: one person taking care of all of it.",
 	},
 	experience: {
 		id: "experience",
 		nav: "Experience",
 		label: "Experience",
-		title: `${yearsShipping} years of shipping, in-house and freelance.`,
+		title: `${yearsShipping} years of finishing what I start, in-house and freelance.`,
 	},
 	about: {
 		id: "about",
 		nav: "About",
 		label: "About",
-		title: "Building production software since 2019.",
+		title: "Building apps people can count on, since 2019.",
 	},
 	capabilities: {
 		id: "capabilities",
 		nav: "Capabilities",
 		label: "Capabilities",
-		title: "Strongest in mobile, backend and AI automation.",
+		title: "What I can take off your plate.",
 		intro:
-			"Four areas I work in every day. The full toolkit is folded away below for anyone who wants the detail.",
+			"Four areas you can hand over and stop worrying about. The full toolkit is folded away below for anyone who wants the detail.",
 	},
 	contact: {
 		id: "contact",
 		nav: "Contact",
 		label: "Contact",
-		title: "Hiring a mobile or full-stack engineer?",
+		title: "Tell me about the idea you keep coming back to.",
 		intro:
-			"I’m looking for a full-time role in mobile, backend or AI integration. Remote, part-time and freelance work are welcome too.",
+			"Wherever it stands today, I’ll tell you honestly what it will take to get it live. I’m looking for a full-time role in mobile, backend or AI integration, and remote, part-time and freelance work are welcome too.",
 	},
 };
 
@@ -83,19 +83,19 @@ export const en: Content = {
 	languageName: "English",
 	meta: {
 		title: `${profile.name} — ${profile.title}`,
-		description: `Full-Stack Software Engineer building Flutter apps, real-time Django backends and AI automation. ${yearsShipping} years shipping production software.`,
+		description: `Full-Stack Software Engineer who carries your app from idea to launch, then keeps it running. ${yearsShipping} years of Flutter, Django and AI work, rated five stars by clients.`,
 	},
 	profile,
 	sections,
 	navItems: toNavItems(sections),
 
-	aboutLead: `${yearsShipping} years shipping mobile, web and backend systems for production, often as the only engineer on the project.`,
+	aboutLead: `${yearsShipping} years of carrying apps from the first idea to the app store, often as the only engineer, and making sure clients who don’t write code always know what’s happening.`,
 
 	// Quiet facts list in About — no marketing counters.
 	facts: [
 		{
 			label: "Experience",
-			value: `${yearsShipping} years, shipping since 2019`,
+			value: `${yearsShipping} years, since 2019`,
 		},
 		{
 			label: "Google Play",
@@ -130,7 +130,7 @@ export const en: Content = {
 			period: "2025 — Present",
 			surfaces: ["Flutter app", "Next.js 15 landing", "Django 6.0 API"],
 			summary:
-				"Turns study material into practice: PDFs become AI-generated multiple-choice quizzes, scheduled with spaced repetition and tracked with per-topic analytics.",
+				"Helps learners remember what they study: their own PDFs become AI-written quizzes that come back just before they’d forget, and they can see which topics still need work.",
 			built: [
 				"PDF-to-quiz and AI MCQ generation pipelines with spaced-repetition logic and per-topic user analytics.",
 				"Django 6.0 ASGI backend with Channels for real-time WebSocket features; Celery and django-celery-beat for scheduled notifications and background jobs.",
@@ -138,7 +138,7 @@ export const en: Content = {
 				"Flutter app on Clean Architecture, BLoC, GetIt and go_router, with ML Kit background removal, l10n, Sentry and offline Hive caching.",
 			],
 			outcome:
-				"Live on Google Play. The whole stack (Django, Celery worker and beat, Redis, RabbitMQ, Nginx and PostgreSQL) ships from one compose.yaml with automated deploy scripts.",
+				"Live on Google Play. The whole system (Django, Celery, Redis, RabbitMQ, Nginx and PostgreSQL) runs from one compose.yaml with automated deploy scripts, so releasing an update is routine.",
 			stack: stacks.skillably,
 			diagram: {
 				type: "layers",
@@ -163,7 +163,7 @@ export const en: Content = {
 			period: "2024 — Present",
 			surfaces: ["Flutter app", "Next.js 16 web", "Django backend"],
 			summary:
-				"Campaign-driven bots for Facebook and Instagram that use OpenAI GPT to respond to comments, page posts and private messages in real time through the Meta Graph API.",
+				"Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven bots answer comments, posts and private messages in real time, with replies written by OpenAI GPT.",
 			built: [
 				"High-throughput webhook receiver in Django that decouples ingestion from processing, handing events to Celery.",
 				"Svix-powered webhook management and an event-driven architecture on Kombu and RabbitMQ for distributed task queueing.",
@@ -171,7 +171,7 @@ export const en: Content = {
 				"Flutter app with BLoC, GetIt, go_router and fpdart, offline Hive + Dio caching, dynamic i18n, and Talker logging for production observability.",
 			],
 			outcome:
-				"Meta webhooks are acknowledged with a 200 OK in under 50 ms, eliminating third-party timeout retries. Rich domain entities reduced integration bugs.",
+				"Everything Meta sends is acknowledged in under 50 ms, so nothing times out or has to be sent twice. Keeping Meta’s data apart from the app’s own models also cut integration bugs.",
 			stack: stacks.autobots,
 			diagram: {
 				type: "pipeline",
@@ -216,24 +216,25 @@ export const en: Content = {
 			area: "Mobile",
 			lead: "Flutter & Dart",
 			description:
-				"Cross-platform apps on Clean Architecture, shipped and maintained on Google Play.",
+				"Cross-platform apps built to grow with you, published and kept in good standing on Google Play.",
 		},
 		{
 			area: "Backend",
 			lead: "Python & Django",
-			description: "ASGI APIs with real-time WebSockets and async work queues.",
+			description:
+				"Servers that stay quick when your app gets busy, with live updates for your users.",
 		},
 		{
 			area: "AI & Automation",
 			lead: "OpenAI & Meta APIs",
 			description:
-				"GPT-powered bots, generation pipelines, scrapers and automation tooling.",
+				"Bots that reply to your customers at any hour, and tools that do the repetitive work for you.",
 		},
 		{
 			area: "Production",
 			lead: "Deploy & observe",
 			description:
-				"Containerised services, auth, payments and monitoring in production.",
+				"Sign-in, payments and monitoring that catches problems before they turn into bad reviews.",
 		},
 	],
 
@@ -338,7 +339,7 @@ export const en: Content = {
 		skipToContent: "Skip to content",
 		primaryNav: "Primary",
 		mobileNav: "Mobile",
-		hireMe: "Hire me",
+		letsTalk: "Let’s talk",
 		openMenu: "Open menu",
 		closeMenu: "Close",
 		changeTheme: "Change theme",
@@ -353,7 +354,8 @@ export const en: Content = {
 			timeIn: "in",
 			now: "Now",
 			since: "Since",
-			stackCaption: ", client to data. I built every layer.",
+			stackCaption:
+				", from the app to the database. I built every layer, so there’s one person to ask about any of it.",
 		},
 		work: {
 			role: "Role",
@@ -362,7 +364,7 @@ export const en: Content = {
 			whatIBuilt: "What I built",
 			stackLabel: (project) => `${project} stack`,
 			linkLabel: (project, site) => `${project} on ${site}`,
-			alsoShipped: "Also shipped",
+			alsoShipped: "Also built",
 			alsoShippedNote: "Smaller apps on Google Play.",
 			playAccounts: "Google Play developer accounts",
 			playAccountLabel: (account) => `${account} on Google Play`,

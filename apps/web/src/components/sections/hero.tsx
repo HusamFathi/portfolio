@@ -79,7 +79,7 @@ export function Hero() {
 								href={`#${sections.contact.id}`}
 								className={cn(buttonVariants(), "h-11 px-5 text-[0.9375rem]")}
 							>
-								{ui.hireMe}
+								{ui.letsTalk}
 							</a>
 							<a
 								href={`#${sections.work.id}`}
