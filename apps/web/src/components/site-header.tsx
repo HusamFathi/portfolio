@@ -1,0 +1,205 @@
+import type { NavItem } from "@portfolio/content";
+import { Button, buttonVariants } from "@portfolio/ui/components/button";
+import {
+	Sheet,
+	SheetContent,
+	SheetHeader,
+	SheetTitle,
+	SheetTrigger,
+} from "@portfolio/ui/components/sheet";
+import { cn } from "@portfolio/ui/lib/utils";
+import { MenuIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+import { ModeToggle } from "@/components/mode-toggle";
+
+/**
+ * Tracks which section is in view and whether the page has scrolled at all.
+ * Active = last section whose top has passed 35% of the viewport; at the very
+ * bottom, the last section wins even if it's short.
+ */
+function useScrollSpy(items: NavItem[]) {
+	const [active, setActive] = useState("");
+	const [scrolled, setScrolled] = useState(false);
+
+	useEffect(() => {
+		const sections = items
+			.map((i) => document.getElementById(i.id))
+			.filter((el): el is HTMLElement => el !== null);
+		const update = () => {
+			setScrolled(window.scrollY > 8);
+			const line = window.innerHeight * 0.35;
+			let current = "";
+			for (const s of sections)
+				if (s.getBoundingClientRect().top <= line) current = s.id;
+			if (
+				window.innerHeight + window.scrollY >=
+				document.documentElement.scrollHeight - 4
+			) {
+				current = sections[sections.length - 1]?.id ?? current;
+			}
+			setActive(current);
+		};
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		window.addEventListener("resize", update);
+		return () => {
+			window.removeEventListener("scroll", update);
+			window.removeEventListener("resize", update);
+		};
+	}, [items]);
+
+	return { active, scrolled };
+}
+
+export function SiteHeader({
+	items,
+	brand,
+	title,
+	hireId,
+}: {
+	items: NavItem[];
+	brand: string;
+	title: string;
+	hireId: string;
+}) {
+	const { active, scrolled } = useScrollSpy(items);
+	const [open, setOpen] = useState(false);
+	// The phone menu acts on its target only after the sheet has closed, released the scroll lock and
+	// returned focus to its trigger. It then does what an in-page link does: update the URL and scroll.
+	// It also moves focus to the section, so keyboard and screen reader users continue from there.
+	const pending = useRef<string | null>(null);
+
+	function goFromMenu(id: string) {
+		pending.current = id;
+		setOpen(false);
+	}
+
+	return (
+		<header
+			className={cn(
+				"fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200",
+				scrolled
+					? "border-border bg-background/85 backdrop-blur-md"
+					: "border-transparent",
+			)}
+		>
+			<div className="shell flex h-16 items-center justify-between gap-6">
+				<a
+					href="#top"
+					className="flex items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight"
+				>
+					{brand}
+					<span className="text-muted-foreground hidden font-normal lg:inline">
+						{title}
+					</span>
+				</a>
+
+				<nav aria-label="Primary" className="hidden md:block">
+					<ul className="flex items-center gap-1">
+						{items.map((item) => {
+							const isActive = active === item.id;
+							return (
+								<li key={item.id}>
+									<a
+										href={`#${item.id}`}
+										aria-current={isActive ? "location" : undefined}
+										className={cn(
+											"relative block px-3 py-2 text-sm transition-colors",
+											isActive
+												? "text-foreground"
+												: "text-muted-foreground hover:text-foreground",
+										)}
+									>
+										{item.label}
+										<span
+											aria-hidden
+											className={cn(
+												"bg-primary absolute inset-x-3 -bottom-[13px] h-0.5 origin-left transition-transform duration-300",
+												isActive ? "scale-x-100" : "scale-x-0",
+											)}
+										/>
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				</nav>
+
+				<div className="flex items-center gap-2">
+					<ModeToggle />
+					<a
+						href={`#${hireId}`}
+						className={cn(buttonVariants(), "h-9 px-3.5 text-sm")}
+					>
+						Hire me
+					</a>
+					<Sheet
+						open={open}
+						onOpenChange={setOpen}
+						onOpenChangeComplete={(isOpen) => {
+							const id = pending.current;
+							pending.current = null;
+							const target = id && document.getElementById(id);
+							if (isOpen || !target) return;
+							history.pushState(null, "", `#${id}`);
+							target.scrollIntoView();
+							target.focus({ preventScroll: true });
+						}}
+					>
+						<SheetTrigger
+							render={
+								<Button
+									variant="outline"
+									size="icon-lg"
+									className="md:hidden"
+								/>
+							}
+						>
+							<MenuIcon aria-hidden />
+							<span className="sr-only">Open menu</span>
+						</SheetTrigger>
+						<SheetContent side="right" className="w-full max-w-xs text-base">
+							<SheetHeader className="h-16 justify-center border-b px-5 py-0">
+								<SheetTitle className="text-base">{brand}</SheetTitle>
+							</SheetHeader>
+							<nav aria-label="Mobile">
+								<ul className="px-5 py-2">
+									{items.map((item) => {
+										const isActive = active === item.id;
+										return (
+											<li key={item.id}>
+												<a
+													href={`#${item.id}`}
+													aria-current={isActive ? "location" : undefined}
+													onClick={(e) => {
+														e.preventDefault();
+														goFromMenu(item.id);
+													}}
+													className={cn(
+														"flex items-center justify-between border-b py-4 text-lg tracking-tight last:border-0",
+														isActive
+															? "text-foreground"
+															: "text-muted-foreground",
+													)}
+												>
+													{item.label}
+													{isActive && (
+														<span
+															aria-hidden
+															className="bg-primary size-1.5 rounded-full"
+														/>
+													)}
+												</a>
+											</li>
+										);
+									})}
+								</ul>
+							</nav>
+						</SheetContent>
+					</Sheet>
+				</div>
+			</div>
+		</header>
+	);
+}

@@ -1,0 +1,16 @@
+{
+	"name": "@portfolio/content",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/profile.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@portfolio/config": "workspace:*",
+		"typescript": "catalog:"
+	}
+}

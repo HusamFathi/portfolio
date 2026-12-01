@@ -9,7 +9,7 @@
 *I build the whole product, from Flutter app to RabbitMQ queue.*
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-husamfathi.netlify.app-0f766e?style=for-the-badge)](https://husamfathi.netlify.app/)
-[![Download CV](https://img.shields.io/badge/📄_Download_CV-PDF-e11d48?style=for-the-badge)](public/Husam_Fathi_ALQidray_CV_2026.pdf)
+[![Download CV](https://img.shields.io/badge/📄_Download_CV-PDF-e11d48?style=for-the-badge)](apps/web/public/Husam_Fathi_ALQidray_CV_2026.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/husam-f-alqidray-6ab362219/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HusamFathi)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:husamfathi132@gmail.com)
@@ -156,22 +156,26 @@ Campaign-driven bots for Facebook and Instagram that use OpenAI GPT to reply to 
 <details>
 <summary><strong>🧑‍💻 About this repository</strong></summary>
 
-This repo is the source of my portfolio website, live at **[husamfathi.netlify.app](https://husamfathi.netlify.app/)**: a static site built with
+This repo is the source of my portfolio website, live at **[husamfathi.netlify.app](https://husamfathi.netlify.app/)**. It is a Bun and Turborepo monorepo: a single-page React site plus a small API that serves the same content as JSON.
 
-![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
+![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
+![TanStack Router](https://img.shields.io/badge/TanStack_Router-FF4154?logo=reactquery&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white)
+![Hono](https://img.shields.io/badge/Hono-E36002?logo=hono&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
-All content lives in [`src/data/profile.ts`](src/data/profile.ts).
+All content lives in [`packages/content/src/profile.ts`](packages/content/src/profile.ts).
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # static site in out/
+bun install
+bun run dev      # site on http://localhost:3001, API on http://localhost:3000
+bun run build    # static site in apps/web/dist
 ```
 
-Netlify rebuilds and deploys the site on every push to `main` (see [`netlify.toml`](netlify.toml)).
+Netlify rebuilds and deploys the site on every push to `main` (see [`netlify.toml`](netlify.toml)). The development guide is in [`docs/development.md`](docs/development.md).
 
 </details>
 
