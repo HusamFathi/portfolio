@@ -72,7 +72,7 @@ const sections: Sections = {
 		label: "Contact",
 		title: "Tell me about the idea you keep coming back to.",
 		intro:
-			"Wherever it stands today, I’ll tell you honestly what it will take to get it live. I’m looking for a full-time role in mobile, backend or AI integration, and remote, part-time and freelance work are welcome too.",
+			"Wherever it stands today, I’ll tell you honestly what it will take to get it live. Book a call or write to me. I take on mobile, backend and AI integration work, full-time, part-time, remote or freelance.",
 	},
 };
 
