@@ -1,5 +1,6 @@
 @import "@fontsource-variable/bricolage-grotesque/standard.css";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/noto-sans-arabic";
 @import "@portfolio/ui/globals.css";
 
 html {
@@ -94,6 +95,40 @@ body {
 			padding-inline: 3rem;
 		}
 	}
+}
+
+/* ───────────── Arabic ─────────────
+   Arabic text falls through Bricolage to Noto Sans Arabic, which has no width axis. Its tall
+   ascenders and descenders need more line height than the Latin scale's tight headlines. */
+@layer components {
+	:lang(ar) .t-display,
+	:lang(ar) .t-project {
+		line-height: 1.25;
+	}
+	:lang(ar) .t-h2 {
+		line-height: 1.3;
+	}
+	:lang(ar) .t-h3 {
+		line-height: 1.4;
+	}
+	:lang(ar) .t-lead {
+		line-height: 1.7;
+	}
+}
+
+/* Arabic letters join, so tracking breaks words apart. Unlayered, so it beats Tailwind's
+   `tracking-*` utilities too. */
+:lang(ar) {
+	letter-spacing: normal;
+}
+:lang(ar) * {
+	letter-spacing: normal;
+}
+
+/* The language switch on the English page is the only Arabic there. A system font sets that one
+   word, so English visitors don't download the Arabic font for it. */
+html:not(:lang(ar)) [lang="ar"] {
+	font-family: system-ui, sans-serif;
 }
 
 /* ───────────── The one load sequence ─────────────

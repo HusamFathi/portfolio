@@ -1,4 +1,4 @@
-import type { NavItem } from "@portfolio/content";
+import { contents, type NavItem } from "@portfolio/content";
 import { Button, buttonVariants } from "@portfolio/ui/components/button";
 import {
 	Sheet,
@@ -8,10 +8,12 @@ import {
 	SheetTrigger,
 } from "@portfolio/ui/components/sheet";
 import { cn } from "@portfolio/ui/lib/utils";
+import { Link } from "@tanstack/react-router";
 import { MenuIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { ModeToggle } from "@/components/mode-toggle";
+import { useContent } from "@/lib/content";
 
 /**
  * Tracks which section is in view and whether the page has scrolled at all.
@@ -52,17 +54,10 @@ function useScrollSpy(items: NavItem[]) {
 	return { active, scrolled };
 }
 
-export function SiteHeader({
-	items,
-	brand,
-	title,
-	hireId,
-}: {
-	items: NavItem[];
-	brand: string;
-	title: string;
-	hireId: string;
-}) {
+export function SiteHeader() {
+	const content = useContent();
+	const { navItems: items, profile, sections, ui } = content;
+	const brand = profile.name;
 	const { active, scrolled } = useScrollSpy(items);
 	const [open, setOpen] = useState(false);
 	// The phone menu acts on its target only after the sheet has closed, released the scroll lock and
@@ -91,11 +86,11 @@ export function SiteHeader({
 				>
 					{brand}
 					<span className="text-muted-foreground hidden font-normal lg:inline">
-						{title}
+						{profile.title}
 					</span>
 				</a>
 
-				<nav aria-label="Primary" className="hidden md:block">
+				<nav aria-label={ui.primaryNav} className="hidden md:block">
 					<ul className="flex items-center gap-1">
 						{items.map((item) => {
 							const isActive = active === item.id;
@@ -115,7 +110,7 @@ export function SiteHeader({
 										<span
 											aria-hidden
 											className={cn(
-												"bg-primary absolute inset-x-3 -bottom-[13px] h-0.5 origin-left transition-transform duration-300",
+												"bg-primary absolute inset-x-3 -bottom-[13px] h-0.5 origin-left transition-transform duration-300 rtl:origin-right",
 												isActive ? "scale-x-100" : "scale-x-0",
 											)}
 										/>
@@ -127,12 +122,13 @@ export function SiteHeader({
 				</nav>
 
 				<div className="flex items-center gap-2">
+					<LanguageSwitch className="hidden sm:inline-flex" />
 					<ModeToggle />
 					<a
-						href={`#${hireId}`}
+						href={`#${sections.contact.id}`}
 						className={cn(buttonVariants(), "h-9 px-3.5 text-sm")}
 					>
-						Hire me
+						{ui.hireMe}
 					</a>
 					<Sheet
 						open={open}
@@ -157,13 +153,17 @@ export function SiteHeader({
 							}
 						>
 							<MenuIcon aria-hidden />
-							<span className="sr-only">Open menu</span>
+							<span className="sr-only">{ui.openMenu}</span>
 						</SheetTrigger>
-						<SheetContent side="right" className="w-full max-w-xs text-base">
+						<SheetContent
+							side={content.dir === "rtl" ? "left" : "right"}
+							closeLabel={ui.closeMenu}
+							className="w-full max-w-xs text-base"
+						>
 							<SheetHeader className="h-16 justify-center border-b px-5 py-0">
 								<SheetTitle className="text-base">{brand}</SheetTitle>
 							</SheetHeader>
-							<nav aria-label="Mobile">
+							<nav aria-label={ui.mobileNav}>
 								<ul className="px-5 py-2">
 									{items.map((item) => {
 										const isActive = active === item.id;
@@ -196,10 +196,36 @@ export function SiteHeader({
 									})}
 								</ul>
 							</nav>
+							<div className="border-t px-5 py-4 sm:hidden">
+								<LanguageSwitch className="-ms-2.5" />
+							</div>
 						</SheetContent>
 					</Sheet>
 				</div>
 			</div>
 		</header>
+	);
+}
+
+/**
+ * Links to the same page in the other language. The label is in that language, marked with its
+ * `lang` so screen readers pronounce it right.
+ */
+function LanguageSwitch({ className }: { className?: string }) {
+	const { locale } = useContent();
+	const other = contents[locale === "ar" ? "en" : "ar"];
+	return (
+		<Link
+			to={other.path}
+			lang={other.locale}
+			hrefLang={other.locale}
+			className={cn(
+				buttonVariants({ variant: "ghost" }),
+				"h-9 px-2.5 text-sm",
+				className,
+			)}
+		>
+			{other.languageName}
+		</Link>
 	);
 }
