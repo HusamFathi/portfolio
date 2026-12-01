@@ -129,9 +129,23 @@ html:not(:lang(ar)) [lang="ar"] {
 }
 
 /* ───────────── The one load sequence ─────────────
-   The hero stack traces from the client layer down to the data layer, lighting each
-   layer as the line reaches it: the headline's claim, drawn. Layer i lights at
-   i × 300ms + 300ms, and the segment below it takes 300ms to reach layer i + 1. */
+   The headline's words rise out of a blur, 100ms apart. Alongside them, the hero stack traces
+   from the client layer down to the data layer, lighting each layer as the line reaches it: the
+   headline's claim, drawn. Layer i lights at i × 300ms + 300ms, and the segment below it takes
+   300ms to reach layer i + 1. */
+.word-in {
+	display: inline-block;
+	animation: word-in 0.5s ease-out both;
+	animation-delay: calc(var(--i, 0) * 100ms);
+}
+@keyframes word-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+		filter: blur(10px);
+	}
+}
+
 .stack-seg {
 	transform-origin: top;
 	animation: trace 0.3s linear both;
@@ -178,6 +192,7 @@ html:not(:lang(ar)) [lang="ar"] {
 	html {
 		scroll-behavior: auto;
 	}
+	.word-in,
 	.stack-seg,
 	.stack-layer,
 	.stack-dot {

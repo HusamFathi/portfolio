@@ -3,8 +3,9 @@ import { buttonVariants } from "@portfolio/ui/components/button";
 import { Separator } from "@portfolio/ui/components/separator";
 import { cn } from "@portfolio/ui/lib/utils";
 import { FileDownIcon } from "lucide-react";
-import type { CSSProperties } from "react";
+import { type CSSProperties, Fragment } from "react";
 
+import { LightRays } from "@/components/light-rays";
 import { LocalTime } from "@/components/local-time";
 import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
@@ -22,107 +23,110 @@ export function Hero() {
 	return (
 		<section
 			aria-labelledby="hero-title"
-			className="shell pt-24 pb-16 sm:pt-28 lg:pb-20"
+			className="relative isolate overflow-hidden"
 		>
-			<div className="text-muted-foreground flex items-center justify-between gap-4 text-sm">
-				<p className="flex items-center gap-2.5">
-					<span
-						aria-hidden
-						className="bg-primary size-1.5 shrink-0 rounded-full"
-					/>
-					<span>
-						{profile.status.short}
-						<span className="hidden sm:inline">{profile.status.more}</span>
-					</span>
-				</p>
-				<p className="shrink-0">
-					{/* Reads "14:05 in Libya (UTC+2)". Phones drop the offset; "in Libya" keeps the time from reading as the visitor's own. */}
-					<LocalTime timeZone={profile.timeZone} />
-					{profile.location}
-					<span className="hidden sm:inline"> ({profile.utcOffset})</span>
-				</p>
-			</div>
-			<Separator className="mt-4" />
-
-			{/* Phones read top to bottom: who, the claim, then the stack. From lg the claim takes the
-			    left two rows and the portrait and stack frame it on the right. */}
-			<div className="mt-10 grid gap-y-8 lg:mt-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-10">
-				<div className="flex items-center gap-4 lg:col-span-5 lg:col-start-8 lg:row-start-1">
-					<img
-						src={profile.photo}
-						alt={ui.hero.portraitAlt(profile.name)}
-						width={460}
-						height={460}
-						className="border-border size-14 shrink-0 border object-cover sm:size-16"
-					/>
-					<p>
-						<span className="block text-lg font-semibold tracking-tight">
-							{profile.name}
+			<LightRays />
+			<div className="shell pt-24 pb-16 sm:pt-28 lg:pb-20">
+				<div className="text-muted-foreground flex items-center justify-between gap-4 text-sm">
+					<p className="flex items-center gap-2.5">
+						<span
+							aria-hidden
+							className="bg-primary size-1.5 shrink-0 rounded-full"
+						/>
+						<span>
+							{profile.status.short}
+							<span className="hidden sm:inline">{profile.status.more}</span>
 						</span>
-						<span className="t-label block">{profile.title}</span>
+					</p>
+					<p className="shrink-0">
+						{/* Reads "14:05 in Libya (UTC+2)". Phones drop the offset; "in Libya" keeps the time from reading as the visitor's own. */}
+						<LocalTime timeZone={profile.timeZone} />
+						{profile.location}
+						<span className="hidden sm:inline"> ({profile.utcOffset})</span>
 					</p>
 				</div>
+				<Separator className="mt-4" />
 
-				<div className="lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-					<h1 id="hero-title" className="t-display max-w-[15ch] text-balance">
-						{profile.headline}
-					</h1>
-					<p className="t-lead text-muted-foreground mt-8 max-w-[36rem]">
-						{profile.intro}
-					</p>
-
-					<div className="mt-8 flex flex-wrap items-center gap-3">
-						<a
-							href={`#${sections.contact.id}`}
-							className={cn(buttonVariants(), "h-11 px-5 text-[0.9375rem]")}
-						>
-							{ui.hireMe}
-						</a>
-						<a
-							href={`#${sections.work.id}`}
-							className={cn(
-								buttonVariants({ variant: "outline" }),
-								"h-11 px-5 text-[0.9375rem]",
-							)}
-						>
-							{ui.hero.seeWork}
-						</a>
-						<a
-							href={profile.resume}
-							{...newTab}
-							className={cn(
-								buttonVariants({ variant: "ghost" }),
-								"h-11 gap-2 px-3 text-[0.9375rem]",
-							)}
-						>
-							<FileDownIcon aria-hidden />
-							{ui.hero.resume}
-						</a>
-					</div>
-				</div>
-
-				{stackProject && (
-					<div className="mt-6 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:mt-0 lg:self-end">
-						<HeroStack project={stackProject} />
-					</div>
-				)}
-			</div>
-
-			<div className="mt-16 grid gap-y-4 lg:mt-20 lg:grid-cols-12 lg:gap-x-8">
-				<h2 className="text-primary text-sm font-medium lg:col-span-3 lg:pt-4">
-					{ui.hero.now}
-				</h2>
-				<ul className="border-border bg-border grid gap-px border sm:grid-cols-3 lg:col-span-9">
-					{now.map((n) => (
-						<li key={n.what} className="bg-background flex flex-col p-4">
-							<span className="font-medium">{n.what}</span>
-							<span className="t-label mt-1">{n.where}</span>
-							<span className="t-label mt-auto pt-4 tabular-nums">
-								{ui.hero.since} {n.since}
+				{/* Phones read top to bottom: who, the claim, then the stack. From lg the claim takes the
+			    left two rows and the portrait and stack frame it on the right. */}
+				<div className="mt-10 grid gap-y-8 lg:mt-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-10">
+					<div className="flex items-center gap-4 lg:col-span-5 lg:col-start-8 lg:row-start-1">
+						<img
+							src={profile.photo}
+							alt={ui.hero.portraitAlt(profile.name)}
+							width={460}
+							height={460}
+							className="border-border size-14 shrink-0 border object-cover sm:size-16"
+						/>
+						<p>
+							<span className="block text-lg font-semibold tracking-tight">
+								{profile.name}
 							</span>
-						</li>
-					))}
-				</ul>
+							<span className="t-label block">{profile.title}</span>
+						</p>
+					</div>
+
+					<div className="lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+						<h1 id="hero-title" className="t-display max-w-[15ch] text-balance">
+							<StaggeredWords text={profile.headline} />
+						</h1>
+						<p className="t-lead text-muted-foreground mt-8 max-w-[36rem]">
+							{profile.intro}
+						</p>
+
+						<div className="mt-8 flex flex-wrap items-center gap-3">
+							<a
+								href={`#${sections.contact.id}`}
+								className={cn(buttonVariants(), "h-11 px-5 text-[0.9375rem]")}
+							>
+								{ui.hireMe}
+							</a>
+							<a
+								href={`#${sections.work.id}`}
+								className={cn(
+									buttonVariants({ variant: "outline" }),
+									"h-11 px-5 text-[0.9375rem]",
+								)}
+							>
+								{ui.hero.seeWork}
+							</a>
+							<a
+								href={profile.resume}
+								{...newTab}
+								className={cn(
+									buttonVariants({ variant: "ghost" }),
+									"h-11 gap-2 px-3 text-[0.9375rem]",
+								)}
+							>
+								<FileDownIcon aria-hidden />
+								{ui.hero.resume}
+							</a>
+						</div>
+					</div>
+
+					{stackProject && (
+						<div className="mt-6 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:mt-0 lg:self-end">
+							<HeroStack project={stackProject} />
+						</div>
+					)}
+				</div>
+
+				<div className="mt-16 grid gap-y-4 lg:mt-20 lg:grid-cols-12 lg:gap-x-8">
+					<h2 className="text-primary text-sm font-medium lg:col-span-3 lg:pt-4">
+						{ui.hero.now}
+					</h2>
+					<ul className="border-border bg-border grid gap-px border sm:grid-cols-3 lg:col-span-9">
+						{now.map((n) => (
+							<li key={n.what} className="bg-background flex flex-col p-4">
+								<span className="font-medium">{n.what}</span>
+								<span className="t-label mt-1">{n.where}</span>
+								<span className="t-label mt-auto pt-4 tabular-nums">
+									{ui.hero.since} {n.since}
+								</span>
+							</li>
+						))}
+					</ul>
+				</div>
 			</div>
 		</section>
 	);
@@ -188,4 +192,18 @@ function HeroStack({ project }: { project: LayeredProject }) {
 			</figcaption>
 		</figure>
 	);
+}
+
+/** The headline, one word at a time: each word rises out of a blur, 100ms after the one before. */
+function StaggeredWords({ text }: { text: string }) {
+	const words = text.split(" ").filter(Boolean);
+	return words.map((word, i) => (
+		// Words can repeat, so the index keeps keys unique; the word remounts it on a language switch.
+		<Fragment key={`${i}-${word}`}>
+			<span className="word-in" style={{ "--i": i } as CSSProperties}>
+				{word}
+			</span>
+			{i < words.length - 1 && " "}
+		</Fragment>
+	));
 }

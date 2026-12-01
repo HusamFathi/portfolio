@@ -46,7 +46,8 @@ Design rules:
 - One typeface, Tajawal, sets all text in both languages, in static weights 400, 500, 700 and 800 (imported in `index.css`). JetBrains Mono (`t-sys`) sets system names only.
 - Labels are sentence case; buttons carry their text alone.
 - Numbers mark real sequences only, such as pipeline steps.
-- The hero stack is the one load animation, and it stops under `prefers-reduced-motion`.
+- The hero is the one load sequence: the headline's word stagger and the stack trace. Both stop under `prefers-reduced-motion`.
+- `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at half opacity so the text keeps its contrast, and holds a still frame under reduced motion.
 
 ## API
 
