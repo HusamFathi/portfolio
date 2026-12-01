@@ -82,9 +82,7 @@
 }
 
 @theme inline {
-	--font-sans:
-		"Bricolage Grotesque Variable", "Noto Sans Arabic Variable", ui-sans-serif,
-		system-ui, sans-serif;
+	--font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);

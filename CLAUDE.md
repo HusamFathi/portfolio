@@ -43,7 +43,7 @@ bun x biome check --write <paths>  # format and lint the files you edited
 
 Design rules:
 
-- One typeface, Bricolage Grotesque, sets all text, with Noto Sans Arabic behind it for Arabic. JetBrains Mono (`t-sys`) sets system names only.
+- One typeface, Tajawal, sets all text in both languages, in static weights 400, 500, 700 and 800 (imported in `index.css`). JetBrains Mono (`t-sys`) sets system names only.
 - Labels are sentence case; buttons carry their text alone.
 - Numbers mark real sequences only, such as pipeline steps.
 - The hero stack is the one load animation, and it stops under `prefers-reduced-motion`.

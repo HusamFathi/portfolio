@@ -8,7 +8,6 @@ import {
 	Outlet,
 	useLocation,
 } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { ContentProvider } from "@/lib/content";
@@ -41,7 +40,6 @@ function RootComponent() {
 				position="bottom-center"
 				dir={contents[localeFromPath(pathname)].dir}
 			/>
-			<TanStackRouterDevtools position="bottom-left" />
 		</ThemeProvider>
 	);
 }
