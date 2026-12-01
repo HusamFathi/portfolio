@@ -4,7 +4,7 @@
 
 ### Full-Stack Software Engineer · Flutter · Django · AI Automation
 
-📍 Libya (UTC+2) · 💼 Open to full-time, part-time, remote & freelance work
+📍 Libya (UTC+2) · 💼 Open to new projects: full-time, part-time, remote & freelance
 
 *You bring the idea. I carry it all the way to launch.*
 

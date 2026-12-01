@@ -60,8 +60,8 @@ const profile: Content["profile"] = {
 	intro:
 		"لن تضطر إلى ملاحقتي لتعرف أين وصل العمل، ولن تتساءل إن كان تطبيقك سيكتمل يومًا. أبني التطبيق كاملًا بنفسي، وأشرح لك كل خطوة بكلمات بسيطة، وأُبقيه يعمل بعد إطلاقه.",
 	status: {
-		short: "أبحث عن وظيفة بدوام كامل",
-		more: " · وأرحّب بالعمل عن بُعد وبدوام جزئي وبالعمل الحر",
+		short: "أستقبل مشاريع جديدة",
+		more: " · بدوام كامل أو جزئي، عن بُعد أو بالعمل الحر",
 	},
 	location: "ليبيا",
 	...contact,
@@ -114,7 +114,7 @@ export const ar: Content = {
 	path: "/ar",
 	languageName: "العربية",
 	meta: {
-		title: `${profile.name} — ${profile.title}`,
+		title: `${profile.name} - ${profile.title}`,
 		description: `مهندس برمجيات Full-Stack يحمل تطبيقك من الفكرة إلى الإطلاق، ثم يُبقيه يعمل. ${count(yearsShipping, years)} من العمل على Flutter و Django والذكاء الاصطناعي، بتقييم خمس نجوم من العملاء.`,
 	},
 	profile,
@@ -154,7 +154,7 @@ export const ar: Content = {
 			name: "Skillably",
 			kind: "منصة تعلّم مدعومة بالذكاء الاصطناعي",
 			role: "مطوّر Full-Stack منفرد",
-			period: "2025 — الآن",
+			period: "2025 - الآن",
 			surfaces: [
 				"تطبيق Flutter",
 				"صفحة تعريفية على Next.js 15",
@@ -194,7 +194,7 @@ export const ar: Content = {
 			name: "Autobots",
 			kind: "منصة لأتمتة وسائل التواصل الاجتماعي",
 			role: "مطوّر Full-Stack منفرد",
-			period: "2024 — الآن",
+			period: "2024 - الآن",
 			surfaces: ["تطبيق Flutter", "موقع Next.js 16", "نظام خلفي على Django"],
 			summary:
 				"كي لا يبقى أي عميل على فيسبوك أو إنستغرام بانتظار رد: روبوتات تعمل وفق حملات وترد على التعليقات والمنشورات والرسائل الخاصة لحظيًا، بردود يكتبها OpenAI GPT.",

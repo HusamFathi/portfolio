@@ -13,7 +13,7 @@ export function Experience() {
 				{experience.map((e) => (
 					<li key={e.role}>
 						<DatedRow
-							date={`${e.period.start} — ${e.period.end}`}
+							date={`${e.period.start} - ${e.period.end}`}
 							caption={e.period.length}
 							className={e.primary ? "border-border-strong" : undefined}
 						>

@@ -24,8 +24,8 @@ const profile: Content["profile"] = {
 	intro:
 		"You won’t have to chase me for updates or wonder if your app will ever be finished. I build the whole app myself, explain each step in plain words, and keep it running once it’s live.",
 	status: {
-		short: "Open to full-time roles",
-		more: " · remote, part-time and freelance welcome too",
+		short: "Open to new projects",
+		more: " · full-time, part-time, remote or freelance",
 	},
 	location: "Libya",
 	...contact,
@@ -82,7 +82,7 @@ export const en: Content = {
 	path: "/",
 	languageName: "English",
 	meta: {
-		title: `${profile.name} — ${profile.title}`,
+		title: `${profile.name} - ${profile.title}`,
 		description: `Full-Stack Software Engineer who carries your app from idea to launch, then keeps it running. ${yearsShipping} years of Flutter, Django and AI work, rated five stars by clients.`,
 	},
 	profile,
@@ -91,7 +91,7 @@ export const en: Content = {
 
 	aboutLead: `${yearsShipping} years of carrying apps from the first idea to the app store, often as the only engineer, and making sure clients who don’t write code always know what’s happening.`,
 
-	// Quiet facts list in About — no marketing counters.
+	// Quiet facts list in About - no marketing counters.
 	facts: [
 		{
 			label: "Experience",
@@ -106,7 +106,7 @@ export const en: Content = {
 		{ label: "Languages", value: "Arabic (native), English (fluent)" },
 	],
 
-	// What's true right now — shown in the hero.
+	// What's true right now - shown in the hero.
 	now: [
 		{
 			what: "Lead Mobile Developer",
@@ -127,7 +127,7 @@ export const en: Content = {
 			name: "Skillably",
 			kind: "AI-powered learning platform",
 			role: "Solo full-stack developer",
-			period: "2025 — Present",
+			period: "2025 - Present",
 			surfaces: ["Flutter app", "Next.js 15 landing", "Django 6.0 API"],
 			summary:
 				"Helps learners remember what they study: their own PDFs become AI-written quizzes that come back just before they’d forget, and they can see which topics still need work.",
@@ -160,7 +160,7 @@ export const en: Content = {
 			name: "Autobots",
 			kind: "Social media automation platform",
 			role: "Solo full-stack developer",
-			period: "2024 — Present",
+			period: "2024 - Present",
 			surfaces: ["Flutter app", "Next.js 16 web", "Django backend"],
 			summary:
 				"Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven bots answer comments, posts and private messages in real time, with replies written by OpenAI GPT.",
@@ -291,7 +291,7 @@ export const en: Content = {
 		degree: "B.Sc. Electrical & Communication Engineering",
 		school: "University of Benghazi",
 		year: "2021",
-		certifications: ["Udemy — Flutter & Dart"],
+		certifications: ["Udemy - Flutter & Dart"],
 	},
 
 	// Contact section: direct channels, then freelance marketplaces.
