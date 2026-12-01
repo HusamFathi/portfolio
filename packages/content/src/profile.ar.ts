@@ -147,7 +147,7 @@ export const ar: Content = {
 		{
 			what: "أبني Skillably",
 			where: "منصة تعلّم بالذكاء الاصطناعي",
-			since: "2024",
+			since: "2025",
 		},
 		{
 			what: "أبني Autobots",
@@ -161,7 +161,7 @@ export const ar: Content = {
 			name: "Skillably",
 			kind: "منصة تعلّم مدعومة بالذكاء الاصطناعي",
 			role: "مطوّر Full-Stack منفرد",
-			period: "2024 — الآن",
+			period: "2025 — الآن",
 			surfaces: [
 				"تطبيق Flutter",
 				"صفحة تعريفية على Next.js 15",

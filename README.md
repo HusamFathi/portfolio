@@ -70,7 +70,7 @@ Sole developer behind the organisation's production apps on Google Play (MSF-HoR
 ## 🚀 Selected projects
 
 ### 🎓 Skillably: AI-powered learning platform
-*Solo full-stack developer · 2024 – Present*
+*Solo full-stack developer · 2025 – Present*
 
 [![Google Play](https://img.shields.io/badge/Get_it_on-Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.atheerio.skillab.ly)
 [![Website](https://img.shields.io/badge/Website-skillab.ly-7c3aed?style=flat-square&logo=googlechrome&logoColor=white)](https://skillab.ly)

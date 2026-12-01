@@ -116,7 +116,7 @@ export const en: Content = {
 		{
 			what: "Building Skillably",
 			where: "AI learning platform",
-			since: "2024",
+			since: "2025",
 		},
 		{ what: "Building Autobots", where: "Social automation", since: "2024" },
 	],
@@ -127,7 +127,7 @@ export const en: Content = {
 			name: "Skillably",
 			kind: "AI-powered learning platform",
 			role: "Solo full-stack developer",
-			period: "2024 — Present",
+			period: "2025 — Present",
 			surfaces: ["Flutter app", "Next.js 15 landing", "Django 6.0 API"],
 			summary:
 				"Turns study material into practice: PDFs become AI-generated multiple-choice quizzes, scheduled with spaced repetition and tracked with per-topic analytics.",
