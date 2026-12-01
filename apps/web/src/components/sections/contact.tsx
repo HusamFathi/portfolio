@@ -8,6 +8,7 @@ import {
 	PhoneIcon,
 } from "lucide-react";
 
+import { BookMeeting } from "@/components/book-meeting";
 import { CopyEmail } from "@/components/copy-email";
 import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
@@ -54,9 +55,13 @@ export function Contact() {
 						{intro}
 					</p>
 
+					<div className="mt-10">
+						<BookMeeting className="h-11 px-5 text-[0.9375rem]" />
+					</div>
+
 					<a
 						href={`mailto:${profile.email}`}
-						className="decoration-primary hover:text-primary mt-10 inline-block text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] font-semibold tracking-tight break-all underline decoration-2 underline-offset-[6px] transition-colors"
+						className="decoration-primary hover:text-primary mt-16 block w-fit text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] font-semibold tracking-tight break-all underline decoration-2 underline-offset-[6px] transition-colors"
 					>
 						{profile.email}
 					</a>

@@ -371,7 +371,7 @@ export const ar: Content = {
 		skipToContent: "انتقل إلى المحتوى",
 		primaryNav: "التنقل الرئيسي",
 		mobileNav: "قائمة التنقل",
-		letsTalk: "لنتحدث",
+		bookMeeting: "احجز اجتماعًا",
 		openMenu: "افتح القائمة",
 		closeMenu: "أغلق القائمة",
 		changeTheme: "غيّر المظهر",

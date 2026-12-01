@@ -12,6 +12,7 @@ import { Link } from "@tanstack/react-router";
 import { MenuIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { BookMeeting } from "@/components/book-meeting";
 import { ModeToggle } from "@/components/mode-toggle";
 import { useContent } from "@/lib/content";
 
@@ -56,7 +57,7 @@ function useScrollSpy(items: NavItem[]) {
 
 export function SiteHeader() {
 	const content = useContent();
-	const { navItems: items, profile, sections, ui } = content;
+	const { navItems: items, profile, ui } = content;
 	const brand = profile.name;
 	const { active, scrolled } = useScrollSpy(items);
 	const [open, setOpen] = useState(false);
@@ -124,12 +125,8 @@ export function SiteHeader() {
 				<div className="flex items-center gap-2">
 					<LanguageSwitch className="hidden sm:inline-flex" />
 					<ModeToggle />
-					<a
-						href={`#${sections.contact.id}`}
-						className={cn(buttonVariants(), "h-9 px-3.5 text-sm")}
-					>
-						{ui.letsTalk}
-					</a>
+					{/* Phones get the same button in the hero, so the header keeps room for the name. */}
+					<BookMeeting className="hidden h-9 px-3.5 text-sm md:inline-flex" />
 					<Sheet
 						open={open}
 						onOpenChange={setOpen}

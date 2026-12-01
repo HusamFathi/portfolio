@@ -339,7 +339,7 @@ export const en: Content = {
 		skipToContent: "Skip to content",
 		primaryNav: "Primary",
 		mobileNav: "Mobile",
-		letsTalk: "Let’s talk",
+		bookMeeting: "Book a meeting",
 		openMenu: "Open menu",
 		closeMenu: "Close",
 		changeTheme: "Change theme",

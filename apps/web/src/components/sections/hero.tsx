@@ -5,6 +5,7 @@ import { cn } from "@portfolio/ui/lib/utils";
 import { FileDownIcon } from "lucide-react";
 import { type CSSProperties, Fragment } from "react";
 
+import { BookMeeting } from "@/components/book-meeting";
 import { LightRays } from "@/components/light-rays";
 import { LocalTime } from "@/components/local-time";
 import { useContent } from "@/lib/content";
@@ -75,12 +76,7 @@ export function Hero() {
 						</p>
 
 						<div className="mt-8 flex flex-wrap items-center gap-3">
-							<a
-								href={`#${sections.contact.id}`}
-								className={cn(buttonVariants(), "h-11 px-5 text-[0.9375rem]")}
-							>
-								{ui.letsTalk}
-							</a>
+							<BookMeeting className="h-11 px-5 text-[0.9375rem]" />
 							<a
 								href={`#${sections.work.id}`}
 								className={cn(
