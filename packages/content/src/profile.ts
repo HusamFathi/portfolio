@@ -343,7 +343,6 @@ export const en: Content = {
 		openMenu: "Open menu",
 		closeMenu: "Close",
 		changeTheme: "Change theme",
-		themes: { light: "Light", dark: "Dark", system: "System" },
 		backToTop: "Back to top",
 		listSeparator: ", ",
 		hero: {

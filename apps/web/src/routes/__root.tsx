@@ -30,7 +30,8 @@ function RootComponent() {
 		// client-only app (index.html applies the saved theme before paint), so it is typed as inert data.
 		<ThemeProvider
 			attribute="class"
-			defaultTheme="dark"
+			defaultTheme="system"
+			enableSystem
 			disableTransitionOnChange
 			storageKey="vite-ui-theme"
 			scriptProps={{ type: "application/json" }}

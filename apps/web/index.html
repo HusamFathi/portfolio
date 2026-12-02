@@ -9,18 +9,21 @@
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="%PROFILE_TITLE%" />
     <meta property="og:description" content="%PROFILE_DESCRIPTION%" />
-    <meta name="theme-color" content="#1a1823" />
+    <meta name="theme-color" content="#f8f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1823" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
-      // Apply the saved theme before first paint so a light-mode visitor never sees a dark flash.
+      // Apply the theme before first paint so a light-mode visitor never sees a dark flash. With
+      // nothing saved the theme is "system", which follows the visitor's OS.
+      let theme = "system";
       try {
-        let theme = localStorage.getItem("vite-ui-theme") || "dark";
-        if (theme === "system") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.classList.toggle("dark", theme === "dark");
-        document.documentElement.classList.toggle("light", theme === "light");
+        theme = localStorage.getItem("vite-ui-theme") || "system";
       } catch {
-        // Storage blocked: keep the dark default set on <html>.
+        // Storage blocked: follow the system.
       }
+      if (theme === "system") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.classList.toggle("dark", theme === "dark");
+      document.documentElement.classList.toggle("light", theme === "light");
     </script>
   </head>
 

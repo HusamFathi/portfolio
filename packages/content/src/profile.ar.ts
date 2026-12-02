@@ -375,7 +375,6 @@ export const ar: Content = {
 		openMenu: "افتح القائمة",
 		closeMenu: "أغلق القائمة",
 		changeTheme: "غيّر المظهر",
-		themes: { light: "فاتح", dark: "داكن", system: "حسب النظام" },
 		backToTop: "العودة إلى الأعلى",
 		listSeparator: "، ",
 		hero: {

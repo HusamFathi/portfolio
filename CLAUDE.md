@@ -40,7 +40,7 @@ bun x biome check --write <paths>  # format and lint the files you edited
 
 - `packages/ui` (`@portfolio/ui`) holds shadcn/ui components in the base-lyra style, built on Base UI. Compose them with the `render` prop (Base UI's equivalent of Radix's `asChild`). Card has no `render` prop, so wrap it. Add a component with `npx shadcn@latest add <name> -c packages/ui`.
 - Color tokens are in `packages/ui/src/styles/globals.css`. The type scale (`t-display`, `t-h2`, `t-label` and the rest) and the `shell` container are in `apps/web/src/index.css`.
-- Dark is the default theme. next-themes stores the choice under `vite-ui-theme`, and a script in `index.html` applies it before first paint.
+- The theme follows the visitor's system until they press the toggle, a single button that flips between light and dark. next-themes stores the choice under `vite-ui-theme`, and a script in `index.html` applies it before first paint.
 
 Design rules:
 

@@ -121,7 +121,6 @@ export type UiText = {
 	openMenu: string;
 	closeMenu: string;
 	changeTheme: string;
-	themes: { light: string; dark: string; system: string };
 	backToTop: string;
 	/** Joins list items in running text: ", " in English, "، " in Arabic. */
 	listSeparator: string;
