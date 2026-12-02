@@ -385,6 +385,17 @@ export const en: Content = {
 			fullToolkit: "Full toolkit",
 			toolkitSize: (areas, tools) => `${areas} areas, ${tools} tools`,
 			toolkitKey: "Main tools are filled; supporting tools are outlined.",
+			search: {
+				label: "Search my skills",
+				placeholder: "Try Flutter, Celery, Stripe, payments...",
+				clear: "Clear search",
+				results: (q, n) => `${n} ${n === 1 ? "match" : "matches"} for "${q}"`,
+				noMatches: (q) =>
+					`Nothing matches "${q}". Try a broader word, like a language or a platform.`,
+				tools: "Tools",
+				projects: "Projects that used it",
+				roles: "Roles that used it",
+			},
 		},
 		experience: {
 			technologies: "Technologies",

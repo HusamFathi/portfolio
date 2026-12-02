@@ -45,6 +45,12 @@ const areas: Noun = {
 	few: "مجالات",
 	many: "مجالًا",
 };
+const matchesNoun: Noun = {
+	one: "نتيجة واحدة",
+	two: "نتيجتان",
+	few: "نتائج",
+	many: "نتيجة",
+};
 const toolsNoun: Noun = {
 	one: "أداة واحدة",
 	two: "أداتان",
@@ -417,6 +423,16 @@ export const ar: Content = {
 			fullToolkit: "كل الأدوات",
 			toolkitSize: (a, t) => `${count(a, areas)}، ${count(t, toolsNoun)}`,
 			toolkitKey: "الأدوات الأساسية مظلّلة، والمساندة محاطة بإطار.",
+			search: {
+				label: "ابحث في مهاراتي",
+				placeholder: "جرّب Flutter أو Celery أو Stripe أو المدفوعات...",
+				clear: "مسح البحث",
+				results: (q, n) => `${count(n, matchesNoun)} عن «${q}»`,
+				noMatches: (q) => `لا شيء يطابق «${q}». جرّب كلمة أعمّ، مثل لغة أو منصّة.`,
+				tools: "الأدوات",
+				projects: "المشاريع التي استخدمتها",
+				roles: "الوظائف التي استخدمتها",
+			},
 		},
 		experience: {
 			technologies: "التقنيات",

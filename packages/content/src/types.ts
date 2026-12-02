@@ -154,6 +154,17 @@ export type UiText = {
 		fullToolkit: string;
 		toolkitSize: (areas: number, tools: number) => string;
 		toolkitKey: string;
+		search: {
+			label: string;
+			placeholder: string;
+			clear: string;
+			/** Announced and shown as the number of matches changes. */
+			results: (query: string, matches: number) => string;
+			noMatches: (query: string) => string;
+			tools: string;
+			projects: string;
+			roles: string;
+		};
 	};
 	experience: {
 		technologies: string;
