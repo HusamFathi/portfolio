@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>HF</title>
-  <rect width="32" height="32" fill="#0c0e1a"/>
-  <g fill="#e7e9f5">
+  <rect width="32" height="32" fill="#16141e"/>
+  <g fill="#e0ddef">
     <rect x="5" y="8" width="3" height="16"/>
     <rect x="13" y="8" width="3" height="16"/>
     <rect x="8" y="14.5" width="5" height="3"/>
@@ -9,5 +9,5 @@
     <rect x="22" y="8" width="5" height="3"/>
     <rect x="22" y="14.5" width="4" height="3"/>
   </g>
-  <rect x="24" y="21" width="3" height="3" fill="#8a8fff"/>
+  <rect x="24" y="21" width="3" height="3" fill="#a995c9"/>
 </svg>

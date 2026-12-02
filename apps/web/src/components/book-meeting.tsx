@@ -34,8 +34,8 @@ export function BookMeeting({
 					hideEventTypeDetails: false,
 					layout: "month_view",
 					cssVarsPerTheme: {
-						light: { "cal-brand": "#4f46e5" },
-						dark: { "cal-brand": "#6366f1" },
+						light: { "cal-brand": "#8a79ab" },
+						dark: { "cal-brand": "#a995c9" },
 					},
 				});
 			})

@@ -57,7 +57,7 @@ Copy is written to the client: what they feel and get, not the stack. Every prom
 
 - One typeface, Tajawal, for all text in English and Arabic. Headlines use its heavier weights. JetBrains Mono appears only for system names such as services, frameworks and queues.
 - The only load animation is in the hero: the headline's words rise out of a blur one after another, while a line traces the stack from the client layer to the data layer and lights each layer as it passes. Both are off when the visitor prefers reduced motion.
-- Behind the hero, soft indigo rays of light fall from the top (`components/light-rays.tsx`, plain WebGL in the primary color). They hold still when the visitor prefers reduced motion and stop drawing off screen.
+- Behind the hero, soft violet rays of light fall from the top (`components/light-rays.tsx`, plain WebGL in the primary color). They hold still when the visitor prefers reduced motion and stop drawing off screen.
 - Dark is the default theme. The theme toggle stores the choice in `localStorage` (`vite-ui-theme`), and a small script in `index.html` applies it before first paint.
 
 ### shadcn/ui components
