@@ -6,7 +6,7 @@
 
 📍 Libya (UTC+2) · 💼 Open to new projects: full-time, part-time, remote & freelance
 
-*You bring the idea. I carry it all the way to launch.*
+_You bring the idea. I carry it all the way to launch._
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-husamfathi.netlify.app-0f766e?style=for-the-badge)](https://husamfathi.netlify.app/)
 [![Download CV](https://img.shields.io/badge/📄_Download_CV-PDF-e11d48?style=for-the-badge)](apps/web/public/Husam_Fathi_ALQidray_CV_2026.pdf)
@@ -26,12 +26,12 @@
 
 ## ⚡ At a glance
 
-| | |
-| --- | --- |
-| 🗓️ **Experience** | 7 years, since 2019 |
+|                    |                                                                                                                                                                                                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🗓️ **Experience**  | 7 years, since 2019                                                                                                                                                                                                                                                        |
 | 📱 **Google Play** | Apps published under 3 developer accounts: [Atheerio](https://play.google.com/store/apps/dev?id=5027869535780838024), [Atheer-io](https://play.google.com/store/apps/dev?id=7723910534564217209), [MSF-HoR](https://play.google.com/store/apps/dev?id=7956219089975954704) |
-| ⭐ **Freelance** | 5-star rated on Fiverr and Freelancer.com |
-| 🌍 **Languages** | Arabic (native), English (fluent) |
+| ⭐ **Freelance**   | 5-star rated on Fiverr and Freelancer.com                                                                                                                                                                                                                                  |
+| 🌍 **Languages**   | Arabic (native), English (fluent)                                                                                                                                                                                                                                          |
 
 ## 🧑‍💻 For engineers: how I build
 
@@ -70,6 +70,7 @@ flowchart LR
 ## 💼 Experience
 
 ### 🏛️ Lead Mobile Software Developer
+
 **Media Services Foundation, Libyan House of Representatives** · `2022 – Present`
 
 Sole developer behind the organisation's production apps on Google Play (MSF-HoR), owning everything from architecture to store listing.
@@ -88,6 +89,7 @@ Sole developer behind the organisation's production apps on Google Play (MSF-HoR
 ![Google Play](https://img.shields.io/badge/Google_Play-414141?logo=googleplay&logoColor=white)
 
 ### 🌐 Freelance Software Engineer
+
 **Fiverr & Freelancer.com** · `2019 – Present`
 
 ⭐⭐⭐⭐⭐ Consistently rated five stars on both platforms for quality work delivered on time.
@@ -104,7 +106,8 @@ Sole developer behind the organisation's production apps on Google Play (MSF-HoR
 ## 🚀 Selected projects
 
 ### 🎓 Skillably: AI-powered learning platform
-*Solo full-stack developer · 2025 – Present*
+
+_Solo full-stack developer · 2025 – Present_
 
 [![Google Play](https://img.shields.io/badge/Get_it_on-Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.atheerio.skillab.ly)
 [![Website](https://img.shields.io/badge/Website-skillab.ly-7c3aed?style=flat-square&logo=googlechrome&logoColor=white)](https://skillab.ly)
@@ -127,7 +130,8 @@ Helps learners remember what they study: their own PDFs become AI-written quizze
 ![Next.js](https://img.shields.io/badge/Next.js_15-000000?logo=nextdotjs&logoColor=white)
 
 ### 🤖 Autobots: social media automation platform
-*Solo full-stack developer · 2024 – Present*
+
+_Solo full-stack developer · 2024 – Present_
 
 Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven bots answer comments, posts and private messages in real time, with replies written by OpenAI GPT.
 
@@ -147,26 +151,26 @@ Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven
 
 ### 📦 Also built
 
-| App | What it does |
-| --- | --- |
+| App                                                                                                 | What it does                                                                    |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | 🖼️ **[BG Remover Offline](https://play.google.com/store/apps/details?id=com.atheerio.media_tools)** | Removes image backgrounds on the device with Google ML Kit, so it works offline |
-| 🎞️ **[Etar: Video to Images](https://play.google.com/store/apps/dev?id=7723910534564217209)** | Extract quality frames from videos, then edit and share them |
+| 🎞️ **[Etar: Video to Images](https://play.google.com/store/apps/dev?id=7723910534564217209)**       | Extract quality frames from videos, then edit and share them                    |
 
 ## 🛠️ Skills
 
-| Area | Tools |
-| --- | --- |
-| 💬 **Languages** | ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![SQL](https://img.shields.io/badge/SQL-336791?logo=postgresql&logoColor=white) |
-| 📱 **Mobile** | ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![BLoC](https://img.shields.io/badge/BLoC-0175C2) ![Clean Architecture](https://img.shields.io/badge/Clean_Architecture-6A1B9A) ![GetIt](https://img.shields.io/badge/GetIt-00897B) ![go_router](https://img.shields.io/badge/go__router-1565C0) ![fpdart](https://img.shields.io/badge/fpdart-5E35B1) ![Hive](https://img.shields.io/badge/Hive-FF7043) ![Dio](https://img.shields.io/badge/Dio-0288D1) |
-| ⚙️ **Backend** | ![Django](https://img.shields.io/badge/Django_6.0-092E20?logo=django&logoColor=white) ![DRF](https://img.shields.io/badge/DRF-A30000?logo=django&logoColor=white) ![Channels](https://img.shields.io/badge/Channels-2E7D32) ![WebSockets](https://img.shields.io/badge/WebSockets-010101) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white) ![Gunicorn](https://img.shields.io/badge/Gunicorn-499848?logo=gunicorn&logoColor=white) |
-| 🔁 **Async & queues** | ![Celery](https://img.shields.io/badge/Celery-37814A?logo=celery&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?logo=rabbitmq&logoColor=white) ![Kombu](https://img.shields.io/badge/Kombu-558B2F) |
-| 🤖 **AI & automation** | ![OpenAI](https://img.shields.io/badge/OpenAI_API-412991) ![Automation](https://img.shields.io/badge/Python_Automation-3776AB?logo=python&logoColor=white) ![Scraping](https://img.shields.io/badge/Web_Scraping-455A64) |
-| 🎨 **Web frontend** | ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black) ![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?logo=tailwindcss&logoColor=white) ![GSAP](https://img.shields.io/badge/GSAP-88CE02?logo=greensock&logoColor=black) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white) |
-| 🔌 **Integrations** | ![Meta](https://img.shields.io/badge/Meta_Graph_API-0467DF?logo=meta&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white) ![RevenueCat](https://img.shields.io/badge/RevenueCat-F25A5A) ![Adapty](https://img.shields.io/badge/Adapty-6C5CE7) ![Svix](https://img.shields.io/badge/Svix-1A1A2E) |
-| 🔐 **Auth & security** | ![JWT](https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white) ![Firebase Auth](https://img.shields.io/badge/Firebase_Auth-FFCA28?logo=firebase&logoColor=black) ![Google OAuth](https://img.shields.io/badge/Google_OAuth-4285F4?logo=google&logoColor=white) |
-| 📊 **Observability** | ![Sentry](https://img.shields.io/badge/Sentry-362D59?logo=sentry&logoColor=white) ![PostHog](https://img.shields.io/badge/PostHog-F54E00?logo=posthog&logoColor=white) ![Mixpanel](https://img.shields.io/badge/Mixpanel-7856FF?logo=mixpanel&logoColor=white) ![Talker](https://img.shields.io/badge/Talker-00ACC1) |
-| 🐳 **DevOps** | ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white) |
-| 🧪 **Testing** | ![bloc_test](https://img.shields.io/badge/bloc__test-0175C2) ![mocktail](https://img.shields.io/badge/mocktail-7B1FA2) ![Unit tests](https://img.shields.io/badge/Unit_tests-2E7D32) |
+| Area                   | Tools                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 💬 **Languages**       | ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![SQL](https://img.shields.io/badge/SQL-336791?logo=postgresql&logoColor=white)                                                     |
+| 📱 **Mobile**          | ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![BLoC](https://img.shields.io/badge/BLoC-0175C2) ![Clean Architecture](https://img.shields.io/badge/Clean_Architecture-6A1B9A) ![GetIt](https://img.shields.io/badge/GetIt-00897B) ![go_router](https://img.shields.io/badge/go__router-1565C0) ![fpdart](https://img.shields.io/badge/fpdart-5E35B1) ![Hive](https://img.shields.io/badge/Hive-FF7043) ![Dio](https://img.shields.io/badge/Dio-0288D1) |
+| ⚙️ **Backend**         | ![Django](https://img.shields.io/badge/Django_6.0-092E20?logo=django&logoColor=white) ![DRF](https://img.shields.io/badge/DRF-A30000?logo=django&logoColor=white) ![Channels](https://img.shields.io/badge/Channels-2E7D32) ![WebSockets](https://img.shields.io/badge/WebSockets-010101) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white) ![Gunicorn](https://img.shields.io/badge/Gunicorn-499848?logo=gunicorn&logoColor=white)                     |
+| 🔁 **Async & queues**  | ![Celery](https://img.shields.io/badge/Celery-37814A?logo=celery&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?logo=rabbitmq&logoColor=white) ![Kombu](https://img.shields.io/badge/Kombu-558B2F)                                                                                                                                                                                  |
+| 🤖 **AI & automation** | ![OpenAI](https://img.shields.io/badge/OpenAI_API-412991) ![Automation](https://img.shields.io/badge/Python_Automation-3776AB?logo=python&logoColor=white) ![Scraping](https://img.shields.io/badge/Web_Scraping-455A64)                                                                                                                                                                                                                                                                      |
+| 🎨 **Web frontend**    | ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black) ![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?logo=tailwindcss&logoColor=white) ![GSAP](https://img.shields.io/badge/GSAP-88CE02?logo=greensock&logoColor=black) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white)                                       |
+| 🔌 **Integrations**    | ![Meta](https://img.shields.io/badge/Meta_Graph_API-0467DF?logo=meta&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black) ![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white) ![RevenueCat](https://img.shields.io/badge/RevenueCat-F25A5A) ![Adapty](https://img.shields.io/badge/Adapty-6C5CE7) ![Svix](https://img.shields.io/badge/Svix-1A1A2E)                                                         |
+| 🔐 **Auth & security** | ![JWT](https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white) ![Firebase Auth](https://img.shields.io/badge/Firebase_Auth-FFCA28?logo=firebase&logoColor=black) ![Google OAuth](https://img.shields.io/badge/Google_OAuth-4285F4?logo=google&logoColor=white)                                                                                                                                                                                                            |
+| 📊 **Observability**   | ![Sentry](https://img.shields.io/badge/Sentry-362D59?logo=sentry&logoColor=white) ![PostHog](https://img.shields.io/badge/PostHog-F54E00?logo=posthog&logoColor=white) ![Mixpanel](https://img.shields.io/badge/Mixpanel-7856FF?logo=mixpanel&logoColor=white) ![Talker](https://img.shields.io/badge/Talker-00ACC1)                                                                                                                                                                          |
+| 🐳 **DevOps**          | ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)                                                                                                                                                       |
+| 🧪 **Testing**         | ![bloc_test](https://img.shields.io/badge/bloc__test-0175C2) ![mocktail](https://img.shields.io/badge/mocktail-7B1FA2) ![Unit tests](https://img.shields.io/badge/Unit_tests-2E7D32)                                                                                                                                                                                                                                                                                                          |
 
 ## 📊 GitHub stats
 
