@@ -1,5 +1,5 @@
 import type { ArchLayer, Project } from "@portfolio/content";
-import { buttonVariants } from "@portfolio/ui/components/button";
+import { Button, buttonVariants } from "@portfolio/ui/components/button";
 import { Separator } from "@portfolio/ui/components/separator";
 import { cn } from "@portfolio/ui/lib/utils";
 import { FileDownIcon } from "lucide-react";
@@ -8,6 +8,7 @@ import { type CSSProperties, Fragment } from "react";
 import { BookMeeting } from "@/components/book-meeting";
 import { LightRays } from "@/components/light-rays";
 import { LocalTime } from "@/components/local-time";
+import { focusSkillSearch } from "@/components/skill-search";
 import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
 
@@ -98,6 +99,16 @@ export function Hero() {
 								{ui.hero.resume}
 							</a>
 						</div>
+						<p className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-2 text-[0.9375rem]">
+							{ui.hero.skillsPrompt}
+							<Button
+								variant="link"
+								className="h-auto p-0 text-[0.9375rem]"
+								onClick={focusSkillSearch}
+							>
+								{ui.hero.skillsSearch}
+							</Button>
+						</p>
 					</div>
 
 					{stackProject && (

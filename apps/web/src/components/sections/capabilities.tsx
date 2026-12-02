@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 
 import { Section, Track } from "@/components/section";
 import {
-	SkillSearchInput,
+	SkillSearchPanel,
 	SkillSearchResults,
 } from "@/components/skill-search";
 import { useContent } from "@/lib/content";
@@ -44,10 +44,10 @@ export function Capabilities() {
 			</Track>
 
 			<Track className="mt-12">
-				<SkillSearchInput value={query} onChange={setQuery} />
+				<SkillSearchPanel value={query} onChange={setQuery} />
 			</Track>
 
-			<Track className="mt-6">
+			<Track className="mt-8">
 				{searching ? (
 					<SkillSearchResults
 						query={query}

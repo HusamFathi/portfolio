@@ -119,6 +119,8 @@ export type UiText = {
 	/** The booking button in the header, the hero and the contact section. */
 	bookMeeting: string;
 	openMenu: string;
+	/** The header button that jumps to the skills search. */
+	searchSkills: string;
 	closeMenu: string;
 	changeTheme: string;
 	backToTop: string;
@@ -127,6 +129,9 @@ export type UiText = {
 	hero: {
 		seeWork: string;
 		resume: string;
+		/** A line under the hero buttons that sends visitors to the skills search. */
+		skillsPrompt: string;
+		skillsSearch: string;
 		portraitAlt: (name: string) => string;
 		localTime: string;
 		/** Joins the time and the place: "14:05 in Libya". */
@@ -155,8 +160,14 @@ export type UiText = {
 		toolkitSize: (areas: number, tools: number) => string;
 		toolkitKey: string;
 		search: {
+			/** Heading above the search box: it tells the visitor why to use it. */
+			title: string;
+			hint: string;
 			label: string;
 			placeholder: string;
+			tryLabel: string;
+			/** Keywords that return results, offered as one-tap examples. */
+			suggestions: string[];
 			clear: string;
 			/** Announced and shown as the number of matches changes. */
 			results: (query: string, matches: number) => string;

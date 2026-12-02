@@ -9,11 +9,12 @@ import {
 } from "@portfolio/ui/components/sheet";
 import { cn } from "@portfolio/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
-import { MenuIcon } from "lucide-react";
+import { MenuIcon, SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { BookMeeting } from "@/components/book-meeting";
 import { ModeToggle } from "@/components/mode-toggle";
+import { focusSkillSearch } from "@/components/skill-search";
 import { useContent } from "@/lib/content";
 
 /**
@@ -124,6 +125,16 @@ export function SiteHeader() {
 
 				<div className="flex items-center gap-2">
 					<LanguageSwitch className="hidden sm:inline-flex" />
+					{/* Words from lg up, where the header has room; an icon with the same name below. */}
+					<Button
+						variant="outline"
+						size="lg"
+						className="max-lg:w-9 max-lg:px-0 lg:px-3.5 lg:text-sm"
+						onClick={focusSkillSearch}
+					>
+						<SearchIcon aria-hidden className="lg:hidden" />
+						<span className="sr-only lg:not-sr-only">{ui.searchSkills}</span>
+					</Button>
 					<ModeToggle />
 					{/* Phones get the same button in the hero, so the header keeps room for the name. */}
 					<BookMeeting className="hidden h-9 px-3.5 text-sm md:inline-flex" />

@@ -1,4 +1,18 @@
 import { Badge } from "@portfolio/ui/components/badge";
+import { Button } from "@portfolio/ui/components/button";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@portfolio/ui/components/card";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput,
+} from "@portfolio/ui/components/input-group";
 import { SearchIcon, XIcon } from "lucide-react";
 import { Fragment } from "react";
 
@@ -27,7 +41,24 @@ function Highlight({ text, query }: { text: string; query: string }) {
 	);
 }
 
-export function SkillSearchInput({
+const PANEL_ID = "skill-search";
+const INPUT_ID = "skill-search-input";
+
+/** Scrolls to the search panel and puts the cursor in the box, for the header button. */
+export function focusSkillSearch() {
+	const panel = document.getElementById(PANEL_ID);
+	const input = document.getElementById(INPUT_ID);
+	if (!panel || !input) return;
+	const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	panel.scrollIntoView({
+		block: "start",
+		behavior: reduce ? "auto" : "smooth",
+	});
+	input.focus({ preventScroll: true });
+}
+
+/** The search box with the reason to use it and a few keywords to try. */
+export function SkillSearchPanel({
 	value,
 	onChange,
 }: {
@@ -37,35 +68,65 @@ export function SkillSearchInput({
 	const { ui } = useContent();
 	const { search } = ui.capabilities;
 	return (
-		<div className="relative">
-			<SearchIcon
-				aria-hidden
-				className="text-muted-foreground pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2"
-			/>
-			<input
-				type="search"
-				value={value}
-				onChange={(e) => onChange(e.target.value)}
-				onKeyDown={(e) => {
-					if (e.key === "Escape") onChange("");
-				}}
-				aria-label={search.label}
-				placeholder={search.placeholder}
-				autoComplete="off"
-				spellCheck={false}
-				className="border-border bg-background placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-14 w-full border ps-12 pe-14 text-base transition-colors outline-none focus-visible:ring-2 [&::-webkit-search-cancel-button]:appearance-none"
-			/>
-			{value && (
-				<button
-					type="button"
-					onClick={() => onChange("")}
-					aria-label={search.clear}
-					className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 absolute end-1.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center outline-none focus-visible:ring-2"
-				>
-					<XIcon aria-hidden className="size-5" />
-				</button>
-			)}
-		</div>
+		<Card
+			id={PANEL_ID}
+			className="[--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(6)]"
+		>
+			<CardHeader>
+				<CardTitle className="text-xl font-semibold tracking-tight">
+					{search.title}
+				</CardTitle>
+				<CardDescription className="max-w-[40rem] text-[0.9375rem]">
+					{search.hint}
+				</CardDescription>
+			</CardHeader>
+			<CardContent className="space-y-4">
+				<InputGroup className="h-12">
+					<InputGroupAddon>
+						<SearchIcon aria-hidden />
+					</InputGroupAddon>
+					<InputGroupInput
+						id={INPUT_ID}
+						type="search"
+						value={value}
+						onChange={(e) => onChange(e.target.value)}
+						onKeyDown={(e) => {
+							if (e.key === "Escape") onChange("");
+						}}
+						aria-label={search.label}
+						placeholder={search.placeholder}
+						autoComplete="off"
+						spellCheck={false}
+						className="text-base md:text-base [&::-webkit-search-cancel-button]:appearance-none"
+					/>
+					{value && (
+						<InputGroupAddon align="inline-end">
+							<InputGroupButton
+								size="icon-sm"
+								aria-label={search.clear}
+								onClick={() => onChange("")}
+							>
+								<XIcon aria-hidden />
+							</InputGroupButton>
+						</InputGroupAddon>
+					)}
+				</InputGroup>
+				<div className="flex flex-wrap items-center gap-2">
+					<span className="t-label">{search.tryLabel}</span>
+					{search.suggestions.map((s) => (
+						<Button
+							key={s}
+							variant="outline"
+							size="sm"
+							className="font-mono font-normal"
+							onClick={() => onChange(s)}
+						>
+							{s}
+						</Button>
+					))}
+				</div>
+			</CardContent>
+		</Card>
 	);
 }
 
@@ -111,6 +172,7 @@ export function SkillSearchResults({
 										<dd className="flex flex-wrap gap-1.5 sm:col-span-7">
 											{g.tools.map((t) => (
 												<Badge
+													dir="ltr"
 													key={t.name}
 													variant={t.primary ? "secondary" : "outline"}
 													className={
@@ -177,6 +239,7 @@ function WorkHits({
 								{h.tags.map((t) => (
 									<li key={t}>
 										<Badge
+											dir="ltr"
 											variant="secondary"
 											className="h-6 px-2 font-mono text-[0.75rem] font-normal"
 										>

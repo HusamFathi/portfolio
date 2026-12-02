@@ -341,11 +341,14 @@ export const en: Content = {
 		mobileNav: "Mobile",
 		bookMeeting: "Book a meeting",
 		openMenu: "Open menu",
+		searchSkills: "Search skills",
 		closeMenu: "Close",
 		changeTheme: "Change theme",
 		backToTop: "Back to top",
 		listSeparator: ", ",
 		hero: {
+			skillsPrompt: "Looking for a specific skill?",
+			skillsSearch: "Search my skills",
 			seeWork: "See selected work",
 			resume: "Résumé (PDF)",
 			portraitAlt: (name) => `Portrait of ${name}`,
@@ -386,8 +389,12 @@ export const en: Content = {
 			toolkitSize: (areas, tools) => `${areas} areas, ${tools} tools`,
 			toolkitKey: "Main tools are filled; supporting tools are outlined.",
 			search: {
+				title: "Looking for something specific?",
+				hint: "Skip the scrolling. Type a tool or a keyword and see every project and role where I used it.",
 				label: "Search my skills",
-				placeholder: "Try Flutter, Celery, Stripe, payments...",
+				placeholder: "Search a tool or keyword",
+				tryLabel: "Try",
+				suggestions: ["Flutter", "Celery", "Stripe", "Firebase"],
 				clear: "Clear search",
 				results: (q, n) => `${n} ${n === 1 ? "match" : "matches"} for "${q}"`,
 				noMatches: (q) =>
