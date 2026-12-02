@@ -10,6 +10,33 @@ html {
 	scroll-padding-top: 5rem;
 }
 
+/* The default cursor is Tabler's "pointer" arrow, drawn in the page's own colors: a dark outline on
+   a light fill in light mode, the reverse in dark mode. Fields keep the text caret, which the browser
+   sets on them itself. Touch screens, and forced-colors mode (where the cursor must follow the
+   system), keep the native cursor. */
+html {
+	--cursor-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='%23f5f5ff' stroke='%230f0f1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.904 17.563a1.2 1.2 0 0 0 2.228 .308l2.09 -3.093l4.907 4.907a1.067 1.067 0 0 0 1.509 0l1.047 -1.047a1.067 1.067 0 0 0 0 -1.509l-4.907 -4.907l3.113 -2.09a1.2 1.2 0 0 0 -.309 -2.228l-13.582 -3.904l3.904 13.563z'/%3E%3C/svg%3E");
+	--cursor-arrow: var(--cursor-image) 4 4, default;
+}
+html.dark {
+	--cursor-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='%230f0f1a' stroke='%23f5f5ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.904 17.563a1.2 1.2 0 0 0 2.228 .308l2.09 -3.093l4.907 4.907a1.067 1.067 0 0 0 1.509 0l1.047 -1.047a1.067 1.067 0 0 0 0 -1.509l-4.907 -4.907l3.113 -2.09a1.2 1.2 0 0 0 -.309 -2.228l-13.582 -3.904l3.904 13.563z'/%3E%3C/svg%3E");
+}
+@media (pointer: fine) and (forced-colors: none) {
+	html,
+	body {
+		cursor: var(--cursor-arrow);
+	}
+	/* Clickable things get the hand, the image in public/cursors/pointer.png (fingertip at 12 5). */
+	a:any-link,
+	button:not(:disabled),
+	[role="button"],
+	summary {
+		cursor:
+			url("/cursors/pointer.png") 12 5,
+			pointer;
+	}
+}
+
 body {
 	font-size: 1.0625rem;
 	line-height: 1.65;
