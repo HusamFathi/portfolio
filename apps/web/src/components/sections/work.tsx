@@ -15,17 +15,33 @@ import { Section } from "@/components/section";
 import { SystemDiagram } from "@/components/system-diagram";
 import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
+import { rise, useStory } from "@/lib/story";
 
+/**
+ * Scroll story: each project reads as a sequence as it comes up the screen. The claim rises
+ * first, then the diagram traces the system (system-diagram.tsx), then what was built follows
+ * line by line.
+ */
 export function Work() {
 	const { projects, sections } = useContent();
+	const ref = useStory<HTMLDivElement>(({ all }) => {
+		for (const article of all("article")) {
+			rise(all("[data-head]", article), article, { stagger: 0.12 });
+		}
+		for (const list of all("[data-points]")) {
+			rise(all("[data-point]", list), list, { y: 20, stagger: 0.1 });
+		}
+	});
 	return (
 		<Section info={sections.work}>
-			<div className="space-y-10 lg:space-y-14">
-				{projects.map((p) => (
-					<ProjectCard key={p.name} project={p} />
-				))}
+			<div ref={ref}>
+				<div className="space-y-10 lg:space-y-14">
+					{projects.map((p) => (
+						<ProjectCard key={p.name} project={p} />
+					))}
+				</div>
+				<AlsoShipped />
 			</div>
-			<AlsoShipped />
 		</Section>
 	);
 }
@@ -39,14 +55,17 @@ function ProjectCard({ project: p }: { project: Project }) {
 		<article aria-labelledby={titleId}>
 			<Card className="[--card-spacing:--spacing(6)] lg:[--card-spacing:--spacing(10)] gap-0 py-0 text-base">
 				<CardHeader className="gap-8 border-b pt-(--card-spacing) lg:grid-cols-12">
-					<div className="lg:col-span-8">
+					<div data-head className="lg:col-span-8">
 						<h3 id={titleId} className="t-project">
 							{p.name}
 						</h3>
 						<p className="text-muted-foreground mt-2 text-lg">{p.kind}</p>
 						<p className="t-lead mt-6 max-w-[40rem] text-pretty">{p.outcome}</p>
 					</div>
-					<dl className="grid grid-cols-2 gap-x-6 gap-y-5 text-[0.9375rem] lg:col-span-4 lg:grid-cols-1 lg:content-start">
+					<dl
+						data-head
+						className="grid grid-cols-2 gap-x-6 gap-y-5 text-[0.9375rem] lg:col-span-4 lg:grid-cols-1 lg:content-start"
+					>
 						<Meta label={ui.work.role}>{p.role}</Meta>
 						<Meta label={ui.work.period}>
 							<span className="tabular-nums">{p.period}</span>
@@ -67,10 +86,11 @@ function ProjectCard({ project: p }: { project: Project }) {
 					<p className="text-muted-foreground lg:col-span-4">{p.summary}</p>
 					<div className="lg:col-span-8">
 						<h4 className="text-sm font-medium">{ui.work.whatIBuilt}</h4>
-						<ul className="mt-3 grid md:grid-cols-2 md:gap-x-8">
+						<ul data-points className="mt-3 grid md:grid-cols-2 md:gap-x-8">
 							{p.built.map((b) => (
 								<li
 									key={b}
+									data-point
 									className="border-border text-muted-foreground border-t py-4 text-[0.9375rem] leading-relaxed"
 								>
 									{b}
@@ -149,9 +169,9 @@ function AlsoShipped() {
 				<p className="t-label mt-1">{ui.work.alsoShippedNote}</p>
 			</div>
 			<div className="lg:col-span-9">
-				<ul className="border-border border-b">
+				<ul data-points className="border-border border-b">
 					{moreWork.map((w) => (
-						<li key={w.name}>
+						<li key={w.name} data-point>
 							<SmallProjectRow work={w} />
 						</li>
 					))}

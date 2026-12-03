@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { BookMeeting } from "@/components/book-meeting";
 import { ModeToggle } from "@/components/mode-toggle";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { focusSkillSearch } from "@/components/skill-search";
 import { useContent } from "@/lib/content";
 
@@ -211,6 +212,7 @@ export function SiteHeader() {
 					</Sheet>
 				</div>
 			</div>
+			<ScrollProgress />
 		</header>
 	);
 }

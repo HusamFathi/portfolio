@@ -11,6 +11,8 @@ import { LocalTime } from "@/components/local-time";
 import { focusSkillSearch } from "@/components/skill-search";
 import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
+import { gsap } from "@/lib/gsap";
+import { useStory } from "@/lib/story";
 
 type LayeredProject = Project & {
 	diagram: { type: "layers"; layers: ArchLayer[] };
@@ -22,8 +24,30 @@ export function Hero() {
 	const stackProject = projects.find(
 		(p): p is LayeredProject => p.diagram.type === "layers",
 	);
+	// Scroll story: the way out. As the hero leaves, its content drifts down more slowly than the
+	// page and dims, and the light rays fade, so the first screen recedes instead of just scrolling off.
+	const ref = useStory<HTMLElement>(({ root, all }) => {
+		const leave = {
+			trigger: root,
+			start: "top top",
+			end: "bottom top",
+			scrub: true,
+		};
+		const content = all(".shell", root)[0];
+		const rays = all("canvas", root)[0];
+		if (content) {
+			gsap.to(content, {
+				y: 72,
+				opacity: 0.4,
+				ease: "none",
+				scrollTrigger: leave,
+			});
+		}
+		if (rays) gsap.to(rays, { opacity: 0, ease: "none", scrollTrigger: leave });
+	});
 	return (
 		<section
+			ref={ref}
 			aria-labelledby="hero-title"
 			className="relative isolate overflow-hidden"
 		>

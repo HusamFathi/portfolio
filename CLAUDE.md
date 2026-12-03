@@ -50,6 +50,17 @@ Design rules:
 - The hero is the one load sequence: the headline's word stagger and the stack trace. Both stop under `prefers-reduced-motion`.
 - `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at 30% opacity so the text stays the focus, and holds a still frame under reduced motion.
 
+### Scroll stories
+
+GSAP and ScrollTrigger drive the motion that plays as the visitor scrolls. The hero's CSS sequence stays the only one that plays on load.
+
+- Import GSAP from `@/lib/gsap` (it registers the plugins once and keeps ScrollTrigger measured when fonts load or the page height changes), and build every story with `useStory` from `@/lib/story`. `useStory` runs your setup only under `prefers-reduced-motion: no-preference`, hands it `rtl`, `wide` (from `lg`) and a scoped `all()` selector, reverts everything on unmount, and rebuilds on a language switch. `rise()` is the shared "ease up into place" tween.
+- **The markup is the finished page.** A story only hides, dims or restyles things while its script runs, so reduced-motion visitors get the plain content. Where CSS must change with the story, the script sets a data attribute (`data-trace`, `data-stage`) and the rules sit under "Scroll stories" in `index.css`. Never gate content visibility on a class that only the story adds.
+- **GSAP moves transforms and opacity only.** Colors are `oklch` tokens it can't tween, so scrubbed progress toggles `.is-lit` / `.is-on` and CSS fades the color. Tailwind v4's `scale-*` is the individual `scale` property and fights GSAP's `transform`, so don't put `scale-*` on an animated element.
+- **Mirror horizontal motion for Arabic.** Pass `transformOrigin` from `rtl` (`"100% 50%"` vs `"0% 50%"`), position with logical properties (`insetInlineStart`), and prefer vertical motion.
+- The stories: heading rises (`Section`, `RiseWords`), the architecture trace (`SystemDiagram`), the career line (`CareerLine`, drawn from the jobs' and projects' periods), the About read-along, the pinned Capabilities stage, the Contact finale, the hero's exit, and the header's scroll-progress line. They add no copy, so they sit outside the EN/AR lockstep rule.
+- Pin only where the page earns it (one pinned stage today) and never snap or hijack the scroll. Check a new story with the dev server: scroll it in both languages, on a phone width, and with reduced motion emulated.
+
 ## API
 
 Hono on Bun. `GET /` is a health check and `GET /profile/:locale?` returns one language's content as JSON (`en` by default). The site reads its content at build time and never calls the API. The server requires `CORS_ORIGIN`; the web app needs no variables.

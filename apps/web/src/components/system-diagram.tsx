@@ -3,14 +3,23 @@ import { cn } from "@portfolio/ui/lib/utils";
 
 import { useContent } from "@/lib/content";
 import { pad2 } from "@/lib/format";
+import { gsap } from "@/lib/gsap";
+import { endInView, useStory } from "@/lib/story";
 
 /* The form follows the system: a layered architecture reads top to bottom,
    an event pipeline reads across on wide screens, in the page's reading direction. */
 
 const node =
 	"inline-flex h-7 items-center border border-border bg-card px-2 font-mono text-[0.8125rem] text-foreground";
-const dot = "size-2 rounded-full border border-border-strong bg-card";
+const dot = "trace-dot size-2 rounded-full border border-border-strong bg-card";
 
+/**
+ * Scroll story: as the diagram crosses the screen, a line traces the system one layer or step at
+ * a time, the way the hero's stack traces on load. Each step the line has reached lights up and
+ * the ones ahead sit back, so the visitor watches a request travel the architecture. The line
+ * runs across for a pipeline on wide screens and down otherwise. The rules for the lit and dimmed
+ * states are in index.css (`data-trace`); without the story the diagram is the plain figure.
+ */
 export function SystemDiagram({
 	diagram,
 	name,
@@ -19,8 +28,52 @@ export function SystemDiagram({
 	name: string;
 }) {
 	const caption = useContent().ui.work.diagram[diagram.type];
+	const ref = useStory<HTMLElement>(({ root, wide, rtl, all }) => {
+		const steps = all("[data-trace-step]");
+		const fills = all("[data-trace-fill]");
+		const across = wide && diagram.type === "pipeline";
+
+		root.dataset.trace = "on";
+		const trace = gsap.timeline({
+			defaults: { ease: "none" },
+			scrollTrigger: {
+				trigger: root,
+				start: "top 90%",
+				end: endInView(root),
+				scrub: 0.25,
+				invalidateOnRefresh: true,
+			},
+		});
+		// One unit of time per line segment: the line reaches step i at time i.
+		fills.forEach((fill, i) => {
+			trace.fromTo(
+				fill,
+				across
+					? { scaleX: 0, transformOrigin: rtl ? "100% 50%" : "0% 50%" }
+					: { scaleY: 0, transformOrigin: "50% 0%" },
+				across ? { scaleX: 1 } : { scaleY: 1 },
+				i,
+			);
+		});
+		trace.to({}, { duration: 0.6 }); // rest on the finished trace
+
+		const light = () => {
+			const time = trace.time();
+			steps.forEach((step, i) => {
+				step.classList.toggle("is-lit", time >= i - 0.001);
+			});
+		};
+		trace.eventCallback("onUpdate", light);
+		light();
+
+		return () => {
+			root.removeAttribute("data-trace");
+			for (const step of steps) step.classList.remove("is-lit");
+		};
+	});
 	return (
 		<figure
+			ref={ref}
 			className="border-border bg-background border"
 			aria-label={caption.ariaLabel(name)}
 		>
@@ -43,7 +96,8 @@ function Layers({ layers }: { layers: ArchLayer[] }) {
 			{layers.map((l, i) => (
 				<li
 					key={l.layer}
-					className="relative grid grid-cols-[0.5rem_1fr] gap-x-4 pb-4 last:pb-0 sm:grid-cols-[4.5rem_0.5rem_1fr]"
+					data-trace-step
+					className="trace-step relative grid grid-cols-[0.5rem_1fr] gap-x-4 pb-4 last:pb-0 sm:grid-cols-[4.5rem_0.5rem_1fr]"
 				>
 					<span className="t-label col-start-2 leading-7 sm:col-start-1">
 						{l.layer}
@@ -58,7 +112,12 @@ function Layers({ layers }: { layers: ArchLayer[] }) {
 						<span
 							aria-hidden
 							className="bg-border-strong absolute start-[calc(0.25rem-0.5px)] top-[calc(0.875rem+4px)] -bottom-[calc(0.875rem-4px)] w-px sm:start-[calc(4.5rem+1rem+0.25rem-0.5px)]"
-						/>
+						>
+							<span
+								data-trace-fill
+								className="trace-fill bg-primary block size-full"
+							/>
+						</span>
 					)}
 					<span className="col-start-2 flex flex-wrap items-center gap-1.5 sm:col-start-3">
 						{l.nodes.map((n) => (
@@ -84,20 +143,29 @@ function Layers({ layers }: { layers: ArchLayer[] }) {
 function Pipeline({ steps }: { steps: PipeStep[] }) {
 	return (
 		<ol className="relative px-4 py-5 sm:px-5 lg:grid lg:grid-cols-6 lg:gap-x-3 lg:py-6">
-			{/* Horizontal connector through the step dots on wide screens: padding 1.5rem + label 1.75rem + dot margin 0.5rem + half a dot. */}
-			<span
-				aria-hidden
-				className="bg-border-strong absolute top-[calc(4rem-0.5px)] right-5 left-5 hidden h-px lg:block"
-			/>
 			{steps.map((s, i) => (
 				<li
 					key={s.step}
-					className="relative grid grid-cols-[0.5rem_1fr] gap-x-4 pb-4 last:pb-0 lg:block lg:pb-0"
+					data-trace-step
+					className="trace-step relative grid grid-cols-[0.5rem_1fr] gap-x-4 pb-4 last:pb-0 lg:block lg:pb-0"
 				>
-					{i < steps.length - 1 && (
+					{/* Each step owns the line to the next one: down the dots below lg, and across from
+					    lg. It starts at this step's dot (label 1.75rem + dot margin 0.5rem + half a dot)
+					    and ends at the next, a column and its gap away. The last step trails off. */}
+					{i < steps.length - 1 ? (
 						<span
 							aria-hidden
-							className="bg-border-strong absolute start-[calc(0.25rem-0.5px)] top-[calc(0.875rem+4px)] -bottom-[calc(0.875rem-4px)] w-px lg:hidden"
+							className="bg-border-strong absolute start-[calc(0.25rem-0.5px)] top-[calc(0.875rem+4px)] -bottom-[calc(0.875rem-4px)] w-px lg:start-1 lg:top-[calc(2.5rem-0.5px)] lg:bottom-auto lg:h-px lg:w-[calc(100%+0.75rem)]"
+						>
+							<span
+								data-trace-fill
+								className="trace-fill bg-primary block size-full"
+							/>
+						</span>
+					) : (
+						<span
+							aria-hidden
+							className="bg-border-strong absolute start-1 top-[calc(2.5rem-0.5px)] hidden h-px w-full lg:block"
 						/>
 					)}
 					<span
@@ -113,7 +181,13 @@ function Pipeline({ steps }: { steps: PipeStep[] }) {
 					<span aria-hidden className="relative z-10 my-2 hidden h-2 lg:flex">
 						<span className={dot} />
 					</span>
-					<span className={cn(node, "col-start-2 w-fit whitespace-nowrap")}>
+					<span
+						className={cn(
+							node,
+							"col-start-2 w-fit whitespace-nowrap",
+							s.key && "trace-key",
+						)}
+					>
 						{s.node}
 					</span>
 					{s.note && (
@@ -123,7 +197,7 @@ function Pipeline({ steps }: { steps: PipeStep[] }) {
 								s.key ? "text-primary font-medium" : "t-label",
 							)}
 						>
-							{s.note}
+							<bdi>{s.note}</bdi>
 						</span>
 					)}
 				</li>

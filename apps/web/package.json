@@ -13,6 +13,7 @@
 	},
 	"dependencies": {
 		"@calcom/embed-react": "^1.5.3",
+		"@gsap/react": "catalog:",
 		"@fontsource-variable/jetbrains-mono": "^5.3.0",
 		"@fontsource/tajawal": "^5.3.0",
 		"@portfolio/content": "workspace:*",

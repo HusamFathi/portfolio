@@ -10,6 +10,7 @@ import { Hero } from "@/components/sections/hero";
 import { Work } from "@/components/sections/work";
 import { SiteHeader } from "@/components/site-header";
 import { ContentProvider } from "@/lib/content";
+import { useRefreshOnLanguage } from "@/lib/story";
 
 /** The one-page portfolio in one language. Each language's route renders it with its content. */
 export function HomePage({ content }: { content: Content }) {
@@ -47,8 +48,15 @@ export function HomePage({ content }: { content: Content }) {
 					</a>
 				</div>
 			</footer>
+			<RefreshStories />
 		</ContentProvider>
 	);
+}
+
+/** Last in the page, so it runs after every section has built its stories for the language. */
+function RefreshStories() {
+	useRefreshOnLanguage();
+	return null;
 }
 
 /**

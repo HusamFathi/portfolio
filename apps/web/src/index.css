@@ -215,6 +215,105 @@ html:not(:lang(ar)) [lang="ar"] {
 	}
 }
 
+/* ───────────── Scroll stories ─────────────
+   Set pieces that play as the visitor scrolls (GSAP ScrollTrigger, see lib/story.ts). The markup
+   is the finished page. A story's script marks its element with a data attribute while it runs,
+   and only then do these rules dim, hide or restyle anything. Under prefers-reduced-motion the
+   script never runs, so none of this applies. GSAP moves transforms and opacity; colors are
+   oklch tokens it can't tween, so scrubbed progress toggles `.is-lit` and `.is-on` and CSS fades
+   the color. */
+
+/* The architecture trace (system-diagram.tsx): the line reaches each layer or step in turn and
+   lights it. Steps it hasn't reached yet sit back. */
+.trace-fill {
+	opacity: 0;
+}
+[data-trace="on"] .trace-fill {
+	opacity: 1;
+}
+[data-trace="on"] .trace-step {
+	transition: opacity 0.35s ease-out;
+}
+[data-trace="on"] .trace-step:not(.is-lit) {
+	opacity: 0.45;
+}
+.trace-dot {
+	transition:
+		background-color 0.35s ease-out,
+		border-color 0.35s ease-out;
+}
+[data-trace="on"] .is-lit .trace-dot {
+	background: var(--primary);
+	border-color: var(--primary);
+}
+/* The one measured result gets a ring that spreads once as the line arrives. */
+[data-trace="on"] .is-lit .trace-key {
+	animation: trace-ping 0.9s ease-out;
+}
+@keyframes trace-ping {
+	from {
+		box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent);
+	}
+	to {
+		box-shadow: 0 0 0 12px transparent;
+	}
+}
+
+/* The capabilities stage (capabilities.tsx): from lg, the page pins and the four areas take the
+   screen one after another. The list is the same four items; this stacks them in one cell and
+   enlarges the type, and the rail beside them shows where in the four the visitor is. */
+.cap-rail {
+	display: none;
+}
+.cap-stage[data-stage="on"] {
+	height: clamp(30rem, 72svh, 46rem);
+	align-content: center;
+}
+.cap-stage[data-stage="on"] .cap-rail {
+	display: block;
+}
+.cap-stage[data-stage="on"] .cap-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	border-width: 0;
+	background: transparent;
+}
+.cap-stage[data-stage="on"] .cap-item {
+	grid-area: 1 / 1;
+	align-self: center;
+	padding: 0;
+	background: transparent;
+}
+.cap-stage[data-stage="on"] .cap-lead {
+	margin-top: 1rem;
+	font-size: clamp(2.75rem, 1.5rem + 5.2vw, 5.75rem);
+	line-height: 1.02;
+	letter-spacing: -0.016em;
+	font-weight: 800;
+	text-wrap: balance;
+}
+.cap-stage[data-stage="on"] .cap-text {
+	margin-top: 1.5rem;
+	max-width: 36rem;
+	font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
+	line-height: 1.45;
+}
+:lang(ar) .cap-stage[data-stage="on"] .cap-lead {
+	line-height: 1.25;
+	letter-spacing: normal;
+}
+:lang(ar) .cap-stage[data-stage="on"] .cap-text {
+	line-height: 1.7;
+}
+.cap-rail li {
+	transition: color 0.3s ease-out;
+}
+.cap-rail li.is-on {
+	color: var(--foreground);
+	font-weight: 500;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

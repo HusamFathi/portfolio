@@ -13,7 +13,9 @@ import {
 	SkillSearchResults,
 } from "@/components/skill-search";
 import { useContent } from "@/lib/content";
+import { gsap } from "@/lib/gsap";
 import { searchSkills } from "@/lib/skill-search";
+import { rise, useStory } from "@/lib/story";
 
 export function Capabilities() {
 	const content = useContent();
@@ -25,23 +27,117 @@ export function Capabilities() {
 		(n, g) => n + g.primary.length + g.rest.length,
 		0,
 	);
+
+	/*
+	 * Scroll story. From lg the section pins and the four areas take the screen one after another:
+	 * each rises into the middle as the one before lifts away, while a rail beside them shows how
+	 * far through the four the visitor is. The same four list items, stacked in one cell and set
+	 * larger (index.css, `cap-stage`). On narrower screens the grid stays a grid and its tiles rise
+	 * in as they arrive. The page never scrolls sideways or snaps; the pin is just longer scroll.
+	 */
+	const stageRef = useStory<HTMLDivElement>(({ root, all, wide }) => {
+		const items = all("[data-cap]");
+		if (!wide) {
+			rise(items, root, { y: 24, stagger: 0.1 });
+			return;
+		}
+
+		const names = all("[data-cap-name]");
+		const marker = all("[data-cap-marker]")[0];
+		const count = items.length;
+
+		root.dataset.stage = "on";
+		const stage = gsap.timeline({
+			defaults: { ease: "none" },
+			scrollTrigger: {
+				trigger: root,
+				start: "center center",
+				end: () => `+=${Math.round(window.innerHeight * 0.55 * count)}`,
+				pin: true,
+				scrub: 0.4,
+				anticipatePin: 1,
+				invalidateOnRefresh: true,
+			},
+		});
+		items.forEach((item, i) => {
+			if (i > 0) {
+				stage.fromTo(
+					item,
+					{ opacity: 0, y: 56 },
+					{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+					i - 0.2,
+				);
+			}
+			if (i < count - 1) {
+				stage.to(
+					item,
+					{ opacity: 0, y: -56, duration: 0.25, ease: "power2.in" },
+					i + 0.6,
+				);
+			}
+		});
+		if (marker) {
+			stage.to(marker, { yPercent: (count - 1) * 100, duration: count - 1 }, 0);
+		}
+		stage.set({}, {}, count); // one unit of scroll per area, and the last one rests
+
+		const light = () => {
+			const active = Math.min(count - 1, Math.floor(stage.time() + 0.4));
+			names.forEach((name, i) => {
+				name.classList.toggle("is-on", i === active);
+			});
+		};
+		stage.eventCallback("onUpdate", light);
+		light();
+
+		return () => {
+			root.removeAttribute("data-stage");
+			for (const name of names) name.classList.remove("is-on");
+		};
+	});
+
 	return (
 		<Section info={sections.capabilities}>
-			<Track>
-				<ul className="border-border bg-border grid gap-px border sm:grid-cols-2">
+			<div ref={stageRef} className="cap-stage grid lg:grid-cols-12 lg:gap-x-8">
+				<div aria-hidden className="cap-rail lg:col-span-3">
+					<div className="relative h-full">
+						<span className="bg-border absolute inset-y-0 start-0 w-px" />
+						<span
+							data-cap-marker
+							className="bg-primary absolute start-0 top-0 w-0.5"
+							style={{ height: `${100 / coreCapabilities.length}%` }}
+						/>
+						<ol className="text-muted-foreground flex h-full flex-col">
+							{coreCapabilities.map((c) => (
+								<li
+									key={c.area}
+									data-cap-name
+									className="flex flex-1 items-center ps-5 text-[0.9375rem]"
+								>
+									{c.area}
+								</li>
+							))}
+						</ol>
+					</div>
+				</div>
+				<ul className="cap-list border-border bg-border grid gap-px border sm:grid-cols-2 lg:col-span-9 lg:col-start-4">
 					{coreCapabilities.map((c) => (
-						<li key={c.area} className="bg-background p-5 sm:p-6">
+						<li
+							key={c.area}
+							data-cap
+							className="cap-item bg-background p-5 sm:p-6"
+						>
 							<p className="t-label">{c.area}</p>
-							<h3 className="mt-2 text-xl font-semibold tracking-tight">
+							<h3 className="cap-lead mt-2 text-xl font-semibold tracking-tight">
 								{c.lead}
 							</h3>
-							<p className="text-muted-foreground mt-2 text-[0.9375rem]">
+							<p className="cap-text text-muted-foreground mt-2 text-[0.9375rem]">
 								{c.description}
 							</p>
 						</li>
 					))}
 				</ul>
-			</Track>
+			</div>
 
 			<Track className="mt-12">
 				<SkillSearchPanel value={query} onChange={setQuery} />
