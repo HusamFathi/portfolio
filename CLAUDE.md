@@ -49,6 +49,7 @@ Design rules:
 - Numbers mark real sequences only, such as pipeline steps.
 - Two things play on load: the opening splash, then the hero's sequence (the headline's characters floating up and the stack trace). Both stop under `prefers-reduced-motion`; see "The opening splash" below.
 - `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at 30% opacity so the text stays the focus, and holds a still frame under reduced motion.
+- `CursorTrail` (`components/cursor-trail.tsx`, mounted in the root route) leaves a faint glowing trail behind the mouse over the whole page. `components/glow-cursor.tsx` is the React Bits GlowCursor (the TypeScript and Tailwind version from the shadcn registry, `@react-bits/GlowCursor-TS-TW`) with only its imports and class merging changed; `CursorTrail` pins it in a fixed, pointer-transparent layer, colors it from `--primary`, follows the theme toggle, and mounts nothing for touch screens or `prefers-reduced-motion`. The props are turned down from React Bits' defaults on purpose (intensity 0.65, glow 0.4, hotspot 0.2, linger 0.8); raise them there if it should be bolder.
 
 ### The opening splash
 
@@ -57,7 +58,7 @@ Design rules:
 - **`index.html` decides, before first paint.** A small inline script sets `data-splash="on"` on `<html>` unless the visitor prefers reduced motion, the URL has a hash (`/#contact`), or the path isn't `/` or `/ar`. While the mark is on, `index.css` holds the hero's load animations paused on their first frame; the splash removes the mark when it opens, so the hero starts under the lifting curtain. To play it once per tab session, also check and set a flag in `sessionStorage` in that script. The script's 6s failsafe only clears the mark if no splash ever mounted.
 - **Replays.** `Splash` reads the mark once, so a language switch, which re-renders the page in place, doesn't play it again. A full reload does.
 - **Scroll is held in script, not with `overflow: hidden`.** Hiding the root scrollbar widens the page by the scrollbar's width and everything shifts when it returns, and `scrollbar-gutter` doesn't fix that on the root in Chromium. So the scrollbar stays, drawn in the background's color (`scrollbar-color`), and `splash.tsx` stops wheel, scroll keys and touch from moving the page and puts back anything else. The page behind is `inert` and the splash is a labeled `role="dialog"`; its animation is `aria-hidden`.
-- **Check it** with the dev server, cold: both languages, a phone width, a short landscape window, light and dark, reduced motion emulated (no splash), and a `/#section` link (no splash). Nothing on the page should move when the curtain lifts.
+- **Check it** with the dev server, cold: both languages, a phone width, a short landscape window, light and dark, reduced motion emulated (no splash), and a `/#section` link (no splash, and it lands on the section). Nothing on the page should move when the curtain lifts.
 
 ### Scroll stories
 
@@ -69,6 +70,7 @@ GSAP and ScrollTrigger drive the motion that plays as the visitor scrolls. The s
 - **Mirror horizontal motion for Arabic.** Pass `transformOrigin` from `rtl` (`"100% 50%"` vs `"0% 50%"`), position with logical properties (`insetInlineStart`), and prefer vertical motion.
 - **Headings float.** `ScrollFloat` (`components/scroll-float.tsx`) is the React Bits ScrollFloat "float" effect with its default values, except a tighter stagger (0.015s between characters, not 0.03s): put it inside the heading you already have (`<h2 className="t-h2"><ScrollFloat text={title} /></h2>`), so the element, id and type size stay yours. Every section title, Contact's heading and the project titles use it, scrubbed to the scroll (`when="scroll"`). The hero's title is already on screen at load, where a scrubbed float would only ever show its last frame, so it plays once instead (`when="load"`), starting as the splash opens. Arabic floats a word at a time, because its letters join and break apart as separate boxes. Each word clips its own characters (`.float-word` in `index.css`), so a heading of several lines floats cleanly. The characters are `aria-hidden` and the whole text is `sr-only`, so a screen reader reads the heading once.
 - The stories: heading floats (`ScrollFloat`), the architecture trace (`SystemDiagram`), the career line (`CareerLine`, drawn from the jobs' and projects' periods), the About read-along, the pinned Capabilities stage, the Contact finale, the hero's exit, and the header's scroll-progress line. They add no copy, so they sit outside the EN/AR lockstep rule.
+- **Links to a section on a cold load** (`/#contact`) are followed by `useScrollToHash` (`lib/hash-scroll.ts`, called from `HomePage`). ScrollTrigger scrolls to the top while it measures, which undoes the router's own jump to the hash, so the hook waits until the page height holds still and fonts are loaded, calls `ScrollTrigger.refresh()`, jumps to the section instantly (`scroll-padding-top` leaves it under the header) and keeps it there while late reflows land. It gives way to any wheel, touch, key or click, and runs once per full load, so a reload or the back button follows the address too. Links clicked inside the page are the browser's.
 - Pin only where the page earns it (one pinned stage today) and never snap or hijack the scroll. Check a new story with the dev server: scroll it in both languages, on a phone width, and with reduced motion emulated.
 
 ## API
@@ -77,7 +79,7 @@ Hono on Bun. `GET /` is a health check and `GET /profile/:locale?` returns one l
 
 ## Deploy
 
-Netlify builds https://husamfathi.netlify.app/ from `netlify.toml` on every push to `main`. Files in `apps/web/public/` are served from the site root, so content links to them with root-relative paths (e.g. `profile.resume`).
+Netlify builds https://husamfathi.netlify.app/ from `netlify.toml` on every push to `main`. Files in `apps/web/public/` are served from the site root, so content links to them with root-relative paths (e.g. `profile.resume`). `robots.txt` and `sitemap.xml` live there too and name the site's origin and its two language pages (`/` and `/ar/`, with hreflang alternates); update both if the domain changes or a language path is added.
 
 `vercel.json` and `docker-compose.yml` (with `apps/server/Dockerfile`) came with the scaffold and aren't live.
 

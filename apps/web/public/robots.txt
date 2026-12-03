@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://husamfathi.netlify.app/sitemap.xml

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One page per language. Each lists both as alternates, so a search engine can send an Arabic
+     reader to /ar/ and everyone else to /. The Arabic page is the built ar/index.html, whose own
+     address is /ar/. If the domain changes, or a language is added, update robots.txt as well. -->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://husamfathi.netlify.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husamfathi.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husamfathi.netlify.app/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husamfathi.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://husamfathi.netlify.app/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husamfathi.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husamfathi.netlify.app/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husamfathi.netlify.app/" />
+  </url>
+</urlset>

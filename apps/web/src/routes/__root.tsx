@@ -9,6 +9,7 @@ import {
 	useLocation,
 } from "@tanstack/react-router";
 
+import { CursorTrail } from "@/components/cursor-trail";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ContentProvider } from "@/lib/content";
 
@@ -41,6 +42,7 @@ function RootComponent() {
 				position="bottom-center"
 				dir={contents[localeFromPath(pathname)].dir}
 			/>
+			<CursorTrail />
 		</ThemeProvider>
 	);
 }

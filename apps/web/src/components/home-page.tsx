@@ -11,11 +11,13 @@ import { Work } from "@/components/sections/work";
 import { SiteHeader } from "@/components/site-header";
 import { Splash } from "@/components/splash";
 import { ContentProvider } from "@/lib/content";
+import { useScrollToHash } from "@/lib/hash-scroll";
 import { useRefreshOnLanguage } from "@/lib/story";
 
 /** The one-page portfolio in one language. Each language's route renders it with its content. */
 export function HomePage({ content }: { content: Content }) {
 	useDocumentMeta(content.meta);
+	useScrollToHash();
 	const { profile, ui } = content;
 	return (
 		<ContentProvider content={content}>
