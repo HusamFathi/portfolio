@@ -77,13 +77,13 @@ export function Hero() {
 				{/* Phones read top to bottom: who, the claim, then the stack. From lg the claim takes the
 			    left two rows and the portrait and stack frame it on the right. */}
 				<div className="mt-10 grid gap-y-8 lg:mt-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-10">
-					<div className="flex items-center gap-4 lg:col-span-5 lg:col-start-8 lg:row-start-1">
+					<div className="flex items-center gap-4 sm:gap-5 lg:col-span-5 lg:col-start-8 lg:row-start-1">
 						<img
 							src={profile.photo}
 							alt={ui.hero.portraitAlt(profile.name)}
 							width={460}
 							height={460}
-							className="border-border size-14 shrink-0 border object-cover sm:size-16"
+							className="border-border size-24 shrink-0 border object-cover sm:size-32 lg:size-40"
 						/>
 						<p>
 							<span className="block text-lg font-semibold tracking-tight">
