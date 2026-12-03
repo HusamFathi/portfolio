@@ -54,3 +54,6 @@ temp
 
 # Playwright MCP screenshots
 /.playwright-mcp/
+
+# Cloudflare Wrangler local state (wrangler pages dev)
+.wrangler/
