@@ -3,11 +3,12 @@ import { Button, buttonVariants } from "@portfolio/ui/components/button";
 import { Separator } from "@portfolio/ui/components/separator";
 import { cn } from "@portfolio/ui/lib/utils";
 import { FileDownIcon } from "lucide-react";
-import { type CSSProperties, Fragment } from "react";
+import type { CSSProperties } from "react";
 
 import { BookMeeting } from "@/components/book-meeting";
 import { LightRays } from "@/components/light-rays";
 import { LocalTime } from "@/components/local-time";
+import { ScrollFloat } from "@/components/scroll-float";
 import { focusSkillSearch } from "@/components/skill-search";
 import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
@@ -94,7 +95,7 @@ export function Hero() {
 
 					<div className="lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
 						<h1 id="hero-title" className="t-display max-w-[15ch] text-balance">
-							<StaggeredWords text={profile.headline} />
+							<ScrollFloat text={profile.headline} when="load" />
 						</h1>
 						<p className="t-lead text-muted-foreground mt-8 max-w-[36rem]">
 							{profile.intro}
@@ -223,18 +224,4 @@ function HeroStack({ project }: { project: LayeredProject }) {
 			</figcaption>
 		</figure>
 	);
-}
-
-/** The headline, one word at a time: each word rises out of a blur, 100ms after the one before. */
-function StaggeredWords({ text }: { text: string }) {
-	const words = text.split(" ").filter(Boolean);
-	return words.map((word, i) => (
-		// Words can repeat, so the index keeps keys unique; the word remounts it on a language switch.
-		<Fragment key={`${i}-${word}`}>
-			<span className="word-in" style={{ "--i": i } as CSSProperties}>
-				{word}
-			</span>
-			{i < words.length - 1 && " "}
-		</Fragment>
-	));
 }

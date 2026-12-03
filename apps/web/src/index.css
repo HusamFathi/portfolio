@@ -163,23 +163,11 @@ html:not(:lang(ar)) [lang="ar"] {
 	font-family: system-ui, sans-serif;
 }
 
-/* ───────────── The one load sequence ─────────────
-   The headline's words rise out of a blur, 100ms apart. Alongside them, the hero stack traces
-   from the client layer down to the data layer, lighting each layer as the line reaches it: the
-   headline's claim, drawn. Layer i lights at i × 300ms + 300ms, and the segment below it takes
-   300ms to reach layer i + 1. */
-.word-in {
-	display: inline-block;
-	animation: word-in 0.5s ease-out both;
-	animation-delay: calc(var(--i, 0) * 100ms);
-}
-@keyframes word-in {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
-		filter: blur(10px);
-	}
-}
+/* ───────────── The hero's load sequence ─────────────
+   The headline's characters float up into place (scroll-float.tsx plays it on load). Alongside
+   them, the hero stack traces from the client layer down to the data layer, lighting each layer as
+   the line reaches it: the headline's claim, drawn. Layer i lights at i × 300ms + 300ms, and the
+   segment below it takes 300ms to reach layer i + 1. */
 
 .stack-seg {
 	transform-origin: top;
@@ -236,7 +224,7 @@ html[data-splash="on"] {
 	overflow-y: scroll;
 	scrollbar-color: var(--background) var(--background);
 }
-html[data-splash="on"] :is(.word-in, .stack-seg, .stack-layer, .stack-dot) {
+html[data-splash="on"] :is(.stack-seg, .stack-layer, .stack-dot) {
 	animation-play-state: paused;
 }
 
@@ -302,6 +290,19 @@ html[data-splash="on"] :is(.word-in, .stack-seg, .stack-layer, .stack-dot) {
    script never runs, so none of this applies. GSAP moves transforms and opacity; colors are
    oklch tokens it can't tween, so scrubbed progress toggles `.is-lit` and `.is-on` and CSS fades
    the color. */
+
+/* A word of a floating heading (scroll-float.tsx). Its characters rise from below the line, so each
+   word clips them to itself and they appear from under their own line, also on a heading of
+   several. The mask reaches past the glyphs so ascenders, descenders and side bearings aren't cut,
+   and the negative margin gives that room back, so the heading lays out as plain text would. */
+.float-word {
+	display: inline-block;
+	vertical-align: top;
+	white-space: nowrap;
+	overflow: hidden;
+	padding: 0.14em 0.08em;
+	margin: -0.14em -0.08em;
+}
 
 /* The architecture trace (system-diagram.tsx): the line reaches each layer or step in turn and
    lights it. Steps it hasn't reached yet sit back. */
@@ -398,7 +399,6 @@ html[data-splash="on"] :is(.word-in, .stack-seg, .stack-layer, .stack-dot) {
 	html {
 		scroll-behavior: auto;
 	}
-	.word-in,
 	.stack-seg,
 	.stack-layer,
 	.stack-dot {

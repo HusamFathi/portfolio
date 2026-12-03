@@ -10,7 +10,7 @@ import {
 
 import { BookMeeting } from "@/components/book-meeting";
 import { CopyEmail } from "@/components/copy-email";
-import { RiseWords } from "@/components/section";
+import { ScrollFloat } from "@/components/scroll-float";
 import { useContent } from "@/lib/content";
 import { newTab } from "@/lib/format";
 import { gsap } from "@/lib/gsap";
@@ -34,9 +34,9 @@ function ChannelIcon({ channel }: { channel: ContactChannel }) {
 /*
  * Contact breaks from the standard section layout: the heading is set larger and the email leads.
  *
- * Scroll story: the finale. The heading rises word by word, the email is then wiped in from the
- * reading start as the line the whole page has been leading to, and the other ways to reach me
- * follow.
+ * Scroll story: the finale. The heading floats up character by character (scroll-float.tsx), the
+ * email is then wiped in from the reading start as the line the whole page has been leading to,
+ * and the other ways to reach me follow.
  */
 export function Contact() {
 	const { contactChannels, freelanceProfiles, profile, sections, ui } =
@@ -45,12 +45,6 @@ export function Contact() {
 	const ref = useStory<HTMLElement>(({ root, all, rtl }) => {
 		const heading = all("h2", root)[0];
 		if (!heading) return;
-		rise(all("[data-rise]", heading), heading, {
-			y: 28,
-			filter: "blur(10px)",
-			duration: 0.8,
-			stagger: 0.07,
-		});
 		rise(all("[data-fade]", root), heading, {
 			y: 16,
 			delay: 0.2,
@@ -93,7 +87,7 @@ export function Contact() {
 						id={`${id}-title`}
 						className="t-project max-w-[16ch] text-balance"
 					>
-						<RiseWords text={title} />
+						<ScrollFloat text={title} />
 					</h2>
 					<p
 						data-fade

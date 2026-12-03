@@ -11,6 +11,7 @@ import { cn } from "@portfolio/ui/lib/utils";
 import { ArrowUpRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { ScrollFloat } from "@/components/scroll-float";
 import { Section } from "@/components/section";
 import { SystemDiagram } from "@/components/system-diagram";
 import { useContent } from "@/lib/content";
@@ -57,7 +58,7 @@ function ProjectCard({ project: p }: { project: Project }) {
 				<CardHeader className="gap-8 border-b pt-(--card-spacing) lg:grid-cols-12">
 					<div data-head className="lg:col-span-8">
 						<h3 id={titleId} className="t-project">
-							{p.name}
+							<ScrollFloat text={p.name} />
 						</h3>
 						<p className="text-muted-foreground mt-2 text-lg">{p.kind}</p>
 						<p className="t-lead mt-6 max-w-[40rem] text-pretty">{p.outcome}</p>
