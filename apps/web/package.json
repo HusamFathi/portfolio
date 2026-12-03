@@ -20,6 +20,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"@tanstack/react-router": "^1.170.46",
 		"@varlock/vite-integration": "1.5.6",
+		"gsap": "catalog:",
 		"lucide-react": "catalog:",
 		"next-themes": "catalog:",
 		"react": "catalog:",
