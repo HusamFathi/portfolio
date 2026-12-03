@@ -304,7 +304,7 @@ export const en: Content = {
 			external: true,
 		},
 		{
-			label: "Résumé",
+			label: "Resume",
 			value: "PDF, 2026",
 			href: contact.resume,
 			icon: "↓",
@@ -350,7 +350,7 @@ export const en: Content = {
 			skillsPrompt: "Looking for a specific skill?",
 			skillsSearch: "Search my skills",
 			seeWork: "See selected work",
-			resume: "Résumé (PDF)",
+			resume: "Resume (PDF)",
 			portraitAlt: (name) => `Portrait of ${name}`,
 			localTime: "Local time",
 			timeIn: "in",
