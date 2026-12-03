@@ -68,6 +68,13 @@ body {
 		letter-spacing: -0.016em;
 		font-weight: 800;
 	}
+	/* The two words that open the page (splash.tsx), larger than any heading. */
+	.t-splash {
+		font-size: clamp(3rem, 1.25rem + 6vw, 6rem);
+		line-height: 1;
+		letter-spacing: -0.02em;
+		font-weight: 800;
+	}
 	.t-project {
 		font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
 		line-height: 1.04;
@@ -126,6 +133,7 @@ body {
    headlines. */
 @layer components {
 	:lang(ar) .t-display,
+	:lang(ar) .t-splash,
 	:lang(ar) .t-project {
 		line-height: 1.25;
 	}
@@ -213,6 +221,78 @@ html:not(:lang(ar)) [lang="ar"] {
 		background: var(--primary);
 		border-color: var(--primary);
 	}
+}
+
+/* ───────────── The opening splash ─────────────
+   splash.tsx plays before the hero and waits for the visitor to open the site. index.html marks the
+   page (`data-splash`) before first paint, so the hero's load sequence waits, paused on its first
+   frame, and starts when the splash lifts and removes the mark. A visitor who prefers reduced
+   motion never gets the mark.
+
+   The page doesn't scroll behind the splash (splash.tsx holds it at the top), but its scrollbar
+   stays, in the background's own color, so it is out of sight and the page keeps its width. Hiding
+   the scrollbar instead (overflow: hidden) widens the page, and everything shifts when it returns. */
+html[data-splash="on"] {
+	overflow-y: scroll;
+	scrollbar-color: var(--background) var(--background);
+}
+html[data-splash="on"] :is(.word-in, .stack-seg, .stack-layer, .stack-dot) {
+	animation-play-state: paused;
+}
+
+/* One stop on the splash's line: its dot and name light as the traveling dot reaches it. */
+.splash-dot {
+	transition:
+		background-color 0.3s ease-out,
+		border-color 0.3s ease-out;
+}
+.splash-label {
+	opacity: 0.4;
+	transition:
+		opacity 0.3s ease-out,
+		color 0.3s ease-out;
+}
+.splash-stop.is-lit .splash-dot {
+	background: var(--primary);
+	border-color: var(--primary);
+	animation: trace-ping 0.9s ease-out;
+}
+.splash-stop.is-lit .splash-label {
+	opacity: 1;
+	color: var(--foreground);
+}
+/* A phone held sideways leaves the line too short for five stops, and no room for the cue: it keeps the line and the dot. */
+@media (max-height: 480px) {
+	.splash-stop,
+	.splash-cue {
+		display: none;
+	}
+}
+
+/* The scroll cue under the closing line: a hairline with a light that keeps sliding down it. */
+@keyframes splash-cue {
+	from {
+		transform: translateY(-110%);
+	}
+	to {
+		transform: translateY(260%);
+	}
+}
+.splash-cue {
+	position: relative;
+	display: block;
+	width: 1px;
+	height: 2.5rem;
+	overflow: hidden;
+	background: var(--border-strong);
+}
+.splash-cue::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	height: 40%;
+	background: var(--primary);
+	animation: splash-cue 1.7s ease-in-out infinite;
 }
 
 /* ───────────── Scroll stories ─────────────

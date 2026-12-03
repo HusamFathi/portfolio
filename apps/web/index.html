@@ -36,6 +36,30 @@
 			document.documentElement.classList.toggle("dark", theme === "dark");
 			document.documentElement.classList.toggle("light", theme === "light");
 		</script>
+		<script>
+			// The opening splash (components/splash.tsx) plays on a full page load of the home page, in
+			// either language. This marks the page before first paint so index.css can hold the hero's
+			// load sequence until the visitor opens the site from the splash.
+			// Skipped for visitors who prefer reduced motion and for links to a section (/#contact), who
+			// came for that section. To play it once per tab session instead, also check and set a flag
+			// in sessionStorage here.
+			(() => {
+				const root = document.documentElement;
+				if (
+					matchMedia("(prefers-reduced-motion: reduce)").matches ||
+					location.hash ||
+					!/^\/(ar\/?)?$/.test(location.pathname)
+				)
+					return;
+				root.dataset.splash = "on";
+				// The splash waits for the visitor, but if the app never starts to show one, don't leave the
+				// page held.
+				setTimeout(() => {
+					if (!document.querySelector(".splash-screen"))
+						root.removeAttribute("data-splash");
+				}, 6000);
+			})();
+		</script>
 	</head>
 
 	<body>

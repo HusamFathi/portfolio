@@ -9,6 +9,7 @@ import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
 import { Work } from "@/components/sections/work";
 import { SiteHeader } from "@/components/site-header";
+import { Splash } from "@/components/splash";
 import { ContentProvider } from "@/lib/content";
 import { useRefreshOnLanguage } from "@/lib/story";
 
@@ -18,6 +19,7 @@ export function HomePage({ content }: { content: Content }) {
 	const { profile, ui } = content;
 	return (
 		<ContentProvider content={content}>
+			<Splash />
 			<a
 				href="#main"
 				className="bg-primary text-primary-foreground sr-only z-50 px-4 py-2 text-sm focus:not-sr-only focus:fixed focus:start-3 focus:top-3"

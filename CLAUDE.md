@@ -47,12 +47,21 @@ Design rules:
 - One typeface, Tajawal, sets all text in both languages, in static weights 400, 500, 700 and 800 (imported in `index.css`). JetBrains Mono (`t-sys`) sets system names only.
 - Labels are sentence case; buttons carry their text alone.
 - Numbers mark real sequences only, such as pipeline steps.
-- The hero is the one load sequence: the headline's word stagger and the stack trace. Both stop under `prefers-reduced-motion`.
+- Two things play on load: the opening splash, then the hero's sequence (the headline's word stagger and the stack trace). Both stop under `prefers-reduced-motion`; see "The opening splash" below.
 - `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at 30% opacity so the text stays the focus, and holds a still frame under reduced motion.
+
+### The opening splash
+
+`components/splash.tsx` plays when the home page opens, in either language: "Your idea", a dot carrying the first project's layers down a line, "Launch day". It then rests on a closing line ("You won’t carry it alone.") and a small scroll cue until the visitor opens the site by scrolling down, swiping up, clicking or tapping anywhere, or pressing Enter, Space or the down arrow. There is no visible button; keyboards and screen readers get one that only shows while it has focus. Asking early plays the rest quickly and then opens. Its words are `ui.splash` in both bundles.
+
+- **`index.html` decides, before first paint.** A small inline script sets `data-splash="on"` on `<html>` unless the visitor prefers reduced motion, the URL has a hash (`/#contact`), or the path isn't `/` or `/ar`. While the mark is on, `index.css` holds the hero's load animations paused on their first frame; the splash removes the mark when it opens, so the hero starts under the lifting curtain. To play it once per tab session, also check and set a flag in `sessionStorage` in that script. The script's 6s failsafe only clears the mark if no splash ever mounted.
+- **Replays.** `Splash` reads the mark once, so a language switch, which re-renders the page in place, doesn't play it again. A full reload does.
+- **Scroll is held in script, not with `overflow: hidden`.** Hiding the root scrollbar widens the page by the scrollbar's width and everything shifts when it returns, and `scrollbar-gutter` doesn't fix that on the root in Chromium. So the scrollbar stays, drawn in the background's color (`scrollbar-color`), and `splash.tsx` stops wheel, scroll keys and touch from moving the page and puts back anything else. The page behind is `inert` and the splash is a labeled `role="dialog"`; its animation is `aria-hidden`.
+- **Check it** with the dev server, cold: both languages, a phone width, a short landscape window, light and dark, reduced motion emulated (no splash), and a `/#section` link (no splash). Nothing on the page should move when the curtain lifts.
 
 ### Scroll stories
 
-GSAP and ScrollTrigger drive the motion that plays as the visitor scrolls. The hero's CSS sequence stays the only one that plays on load.
+GSAP and ScrollTrigger drive the motion that plays as the visitor scrolls. The splash and the hero's CSS sequence are the only motion that plays on load.
 
 - Import GSAP from `@/lib/gsap` (it registers the plugins once and keeps ScrollTrigger measured when fonts load or the page height changes), and build every story with `useStory` from `@/lib/story`. `useStory` runs your setup only under `prefers-reduced-motion: no-preference`, hands it `rtl`, `wide` (from `lg`) and a scoped `all()` selector, reverts everything on unmount, and rebuilds on a language switch. `rise()` is the shared "ease up into place" tween.
 - **The markup is the finished page.** A story only hides, dims or restyles things while its script runs, so reduced-motion visitors get the plain content. Where CSS must change with the story, the script sets a data attribute (`data-trace`, `data-stage`) and the rules sit under "Scroll stories" in `index.css`. Never gate content visibility on a class that only the story adds.

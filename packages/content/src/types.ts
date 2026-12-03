@@ -192,6 +192,12 @@ export type UiText = {
 		freelanceProfiles: string;
 	};
 	notFound: { label: string; title: string; home: string };
+	/**
+	 * The opening splash. idea and launch are its two ends: where the visitor's project starts and
+	 * where I take it. promise is the closing line it rests on. enter is the label of the button that
+	 * opens the site, which only keyboards and screen readers see.
+	 */
+	splash: { idea: string; launch: string; promise: string; enter: string };
 };
 
 /** Everything one language's page shows. */

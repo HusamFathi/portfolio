@@ -422,5 +422,11 @@ export const en: Content = {
 			title: "There’s nothing at this address.",
 			home: "Go to the home page",
 		},
+		splash: {
+			idea: "Your idea",
+			launch: "Launch day",
+			promise: "You won’t carry it alone.",
+			enter: "Open the site",
+		},
 	},
 };
