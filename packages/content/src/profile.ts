@@ -427,6 +427,7 @@ export const en: Content = {
 			launch: "Launch day",
 			promise: "You won’t carry it alone.",
 			enter: "Open the site",
+			language: "Language",
 		},
 	},
 };

@@ -464,6 +464,7 @@ export const ar: Content = {
 			launch: "يوم الإطلاق",
 			promise: "لن تحمل فكرتك وحدك.",
 			enter: "افتح الموقع",
+			language: "اللغة",
 		},
 	},
 };

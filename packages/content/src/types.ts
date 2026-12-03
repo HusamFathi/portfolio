@@ -195,9 +195,16 @@ export type UiText = {
 	/**
 	 * The opening splash. idea and launch are its two ends: where the visitor's project starts and
 	 * where I take it. promise is the closing line it rests on. enter is the label of the button that
-	 * opens the site, which only keyboards and screen readers see.
+	 * opens the site, which only keyboards and screen readers see. language names the language
+	 * picker in its corner, for screen readers.
 	 */
-	splash: { idea: string; launch: string; promise: string; enter: string };
+	splash: {
+		idea: string;
+		launch: string;
+		promise: string;
+		enter: string;
+		language: string;
+	};
 };
 
 /** Everything one language's page shows. */
