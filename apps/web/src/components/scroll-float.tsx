@@ -130,7 +130,17 @@ export function ScrollFloat({
 		<>
 			{/* The pieces are for the eyes; the whole text is what a screen reader gets. */}
 			<span className="sr-only">{text}</span>
-			<span ref={ref} aria-hidden className="block">
+			{/*
+			 * Text with no Arabic letters (a project name on the Arabic page) is Latin, so it is laid out
+			 * left to right. Split into one box per character inside a right-to-left page, the boxes would
+			 * sit right to left and spell the word backwards. It still starts at the page's own edge.
+			 */}
+			<span
+				ref={ref}
+				aria-hidden
+				dir={byChars ? "ltr" : undefined}
+				className={byChars ? "block rtl:text-right" : "block"}
+			>
 				{words.map((word, i) => (
 					// Words can repeat, so the index keeps keys unique.
 					<Fragment key={`${i}-${word}`}>

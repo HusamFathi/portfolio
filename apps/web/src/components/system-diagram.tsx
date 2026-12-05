@@ -14,6 +14,14 @@ const node =
 const dot = "trace-dot size-2 rounded-full border border-border-strong bg-card";
 
 /**
+ * The direction a diagram note reads in. A note with Arabic in it reads right to left, even when it
+ * opens with a Latin name ("webhooks من Adapty"): `bdi` alone picks its direction from the first
+ * letter and would lay that one out left to right, swapping the two nouns. A note with no Arabic
+ * ("200 OK < 50 ms") stays left to right so its symbols and numbers keep their order.
+ */
+const noteDir = (note: string) => (/[؀-ۿ]/.test(note) ? "rtl" : "ltr");
+
+/**
  * Scroll story: as the diagram crosses the screen, a line traces the system one layer or step at
  * a time, the way the hero's stack traces on load. Each step the line has reached lights its dot
  * and the ones ahead wait with a hollow dot, so the visitor watches a request travel the
@@ -131,7 +139,7 @@ function Layers({ layers }: { layers: ArchLayer[] }) {
 								<span aria-hidden className="inline-block rtl:-scale-x-100">
 									←
 								</span>{" "}
-								<bdi>{l.note}</bdi>
+								<bdi dir={noteDir(l.note)}>{l.note}</bdi>
 							</span>
 						)}
 					</span>
@@ -198,7 +206,7 @@ function Pipeline({ steps }: { steps: PipeStep[] }) {
 								s.key ? "text-primary font-medium" : "t-label",
 							)}
 						>
-							<bdi>{s.note}</bdi>
+							<bdi dir={noteDir(s.note)}>{s.note}</bdi>
 						</span>
 					)}
 				</li>
