@@ -39,28 +39,49 @@ export function useStory<T extends HTMLElement = HTMLElement>(
 		() => {
 			const root = ref.current;
 			if (!root) return;
-			const mm = gsap.matchMedia();
-			mm.add(
-				{
-					motion: "(prefers-reduced-motion: no-preference)",
-					wide: "(min-width: 1024px)",
-				},
-				(context) => {
-					const { motion, wide } = context.conditions as {
-						motion: boolean;
-						wide: boolean;
-					};
-					if (!motion) return;
-					return setup({
-						root,
-						rtl: dir === "rtl",
-						wide,
-						all: (selector, within = root) =>
-							gsap.utils.toArray<HTMLElement>(selector, within),
-					});
-				},
-			);
-			return () => mm.revert();
+			let mm: gsap.MatchMedia | undefined;
+			const build = () => {
+				mm = gsap.matchMedia();
+				mm.add(
+					{
+						motion: "(prefers-reduced-motion: no-preference)",
+						wide: "(min-width: 1024px)",
+					},
+					(context) => {
+						const { motion, wide } = context.conditions as {
+							motion: boolean;
+							wide: boolean;
+						};
+						if (!motion) return;
+						return setup({
+							root,
+							rtl: dir === "rtl",
+							wide,
+							all: (selector, within = root) =>
+								gsap.utils.toArray<HTMLElement>(selector, within),
+						});
+					},
+				);
+			};
+
+			// Every story measures the page as it builds, and together they force over a second of
+			// layout on a phone, all before the first paint. While the opening splash covers the page
+			// nothing behind it is seen, so build after the splash has painted, one story per task.
+			// Without a splash (a /#section link) the page shows at once, so build before paint, as
+			// the stories rely on.
+			if (document.documentElement.dataset.splash !== "on") {
+				build();
+				return () => mm?.revert();
+			}
+			let timer = 0;
+			const frame = requestAnimationFrame(() => {
+				timer = window.setTimeout(build, 0);
+			});
+			return () => {
+				cancelAnimationFrame(frame);
+				clearTimeout(timer);
+				mm?.revert();
+			};
 		},
 		{ scope: ref, dependencies: [dir], revertOnUpdate: true },
 	);
