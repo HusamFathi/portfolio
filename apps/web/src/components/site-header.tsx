@@ -85,15 +85,15 @@ export function SiteHeader() {
 			<div className="shell flex h-16 items-center justify-between gap-6">
 				<a
 					href="#top"
-					className="flex items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight"
+					className="flex shrink-0 items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap"
 				>
 					{brand}
-					<span className="text-muted-foreground hidden font-normal lg:inline">
+					<span className="text-muted-foreground hidden font-normal xl:inline">
 						{profile.title}
 					</span>
 				</a>
 
-				<nav aria-label={ui.primaryNav} className="hidden md:block">
+				<nav aria-label={ui.primaryNav} className="hidden lg:block">
 					<ul className="flex items-center gap-1">
 						{items.map((item) => {
 							const isActive = active === item.id;
@@ -157,7 +157,7 @@ export function SiteHeader() {
 								<Button
 									variant="outline"
 									size="icon-lg"
-									className="md:hidden"
+									className="lg:hidden"
 								/>
 							}
 						>
