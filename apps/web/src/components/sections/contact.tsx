@@ -120,6 +120,17 @@ export function Contact() {
 							<MessageCircleIcon aria-hidden />
 							{ui.contact.whatsapp}
 						</a>
+						<a
+							href={profile.links.linkedin}
+							{...newTab}
+							className={cn(
+								buttonVariants({ variant: "outline" }),
+								"h-10 gap-2 px-3.5 text-sm",
+							)}
+						>
+							{ui.linkedin}
+							<ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />
+						</a>
 					</div>
 
 					<ul data-points className="mt-14 grid gap-x-10 sm:grid-cols-2">

@@ -294,15 +294,9 @@ export const en: Content = {
 		certifications: ["Udemy - Flutter & Dart"],
 	},
 
-	// Contact section: direct channels, then freelance marketplaces.
+	// Contact section: direct channels, then freelance marketplaces. LinkedIn is a button above
+	// this list (see contact.tsx), so it isn't repeated here.
 	contactChannels: [
-		{
-			label: "LinkedIn",
-			value: "husam-f-alqidray",
-			href: links.linkedin,
-			icon: "↗",
-			external: true,
-		},
 		{
 			label: "Resume",
 			value: "PDF, 2026",
@@ -340,6 +334,7 @@ export const en: Content = {
 		primaryNav: "Primary",
 		mobileNav: "Mobile",
 		bookMeeting: "Book a meeting",
+		linkedin: "LinkedIn",
 		openMenu: "Open menu",
 		searchSkills: "Search skills",
 		closeMenu: "Close",

@@ -2,7 +2,7 @@ import type { ArchLayer, Project } from "@portfolio/content";
 import { Button, buttonVariants } from "@portfolio/ui/components/button";
 import { Separator } from "@portfolio/ui/components/separator";
 import { cn } from "@portfolio/ui/lib/utils";
-import { FileDownIcon } from "lucide-react";
+import { ArrowUpRightIcon, FileDownIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { BookMeeting } from "@/components/book-meeting";
@@ -123,6 +123,17 @@ export function Hero() {
 							>
 								<FileDownIcon aria-hidden />
 								{ui.hero.resume}
+							</a>
+							<a
+								href={profile.links.linkedin}
+								{...newTab}
+								className={cn(
+									buttonVariants({ variant: "ghost" }),
+									"h-11 gap-2 px-3 text-[0.9375rem]",
+								)}
+							>
+								{ui.linkedin}
+								<ArrowUpRightIcon aria-hidden className="rtl:-scale-x-100" />
 							</a>
 						</div>
 						<p className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-2 text-[0.9375rem]">

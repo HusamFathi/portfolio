@@ -118,6 +118,8 @@ export type UiText = {
 	mobileNav: string;
 	/** The booking button in the header, the hero and the contact section. */
 	bookMeeting: string;
+	/** The LinkedIn link in the hero and the contact section. */
+	linkedin: string;
 	openMenu: string;
 	/** The header button that jumps to the skills search. */
 	searchSkills: string;

@@ -335,13 +335,6 @@ export const ar: Content = {
 
 	contactChannels: [
 		{
-			label: "LinkedIn",
-			value: "husam-f-alqidray",
-			href: links.linkedin,
-			icon: "↗",
-			external: true,
-		},
-		{
 			label: "السيرة الذاتية",
 			value: "PDF بالإنجليزية، 2026",
 			href: contact.resume,
@@ -378,6 +371,7 @@ export const ar: Content = {
 		primaryNav: "التنقل الرئيسي",
 		mobileNav: "قائمة التنقل",
 		bookMeeting: "احجز اجتماعًا",
+		linkedin: "LinkedIn",
 		openMenu: "افتح القائمة",
 		searchSkills: "ابحث في المهارات",
 		closeMenu: "أغلق القائمة",
