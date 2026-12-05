@@ -7,15 +7,15 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
   <url>
-    <loc>https://husamfathi.netlify.app/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://husamfathi.netlify.app/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://husamfathi.netlify.app/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://husamfathi.netlify.app/" />
+    <loc>https://husamfathi.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husamfathi.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husamfathi.vercel.app/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husamfathi.vercel.app/" />
   </url>
   <url>
-    <loc>https://husamfathi.netlify.app/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://husamfathi.netlify.app/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://husamfathi.netlify.app/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://husamfathi.netlify.app/" />
+    <loc>https://husamfathi.vercel.app/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husamfathi.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husamfathi.vercel.app/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husamfathi.vercel.app/" />
   </url>
 </urlset>

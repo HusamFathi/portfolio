@@ -8,7 +8,7 @@
 
 _You bring the idea. I carry it all the way to launch._
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-husamfathi.netlify.app-0f766e?style=for-the-badge)](https://husamfathi.netlify.app/)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-husamfathi.vercel.app-0f766e?style=for-the-badge)](https://husamfathi.vercel.app/)
 [![Download CV](https://img.shields.io/badge/📄_Download_CV-PDF-e11d48?style=for-the-badge)](apps/web/public/Husam_Fathi_ALQidray_CV_2026.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/husam-f-alqidray-6ab362219/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HusamFathi)
@@ -194,7 +194,7 @@ Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven
 <details>
 <summary><strong>🧑‍💻 About this repository</strong></summary>
 
-This repo is the source of my portfolio website, live at **[husamfathi.netlify.app](https://husamfathi.netlify.app/)**. It is a Bun and Turborepo monorepo: a single-page React site plus a small API that serves the same content as JSON.
+This repo is the source of my portfolio website, live at **[husamfathi.vercel.app](https://husamfathi.vercel.app/)**. It is a Bun and Turborepo monorepo: a single-page React site plus a small API that serves the same content as JSON.
 
 ![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
