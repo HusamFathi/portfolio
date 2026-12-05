@@ -213,7 +213,7 @@ bun run dev      # site on http://localhost:3001, API on http://localhost:3000
 bun run build    # static site in apps/web/dist
 ```
 
-Netlify rebuilds and deploys the site on every push to `main` (see [`netlify.toml`](netlify.toml)). The development guide is in [`docs/development.md`](docs/development.md).
+Vercel builds and deploys the site (see [`vercel.json`](vercel.json)). The development guide is in [`docs/development.md`](docs/development.md).
 
 </details>
 

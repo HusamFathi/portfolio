@@ -1,6 +1,6 @@
 # Development
 
-How to work on [husamfathi.netlify.app](https://husamfathi.netlify.app/). The repo is a Bun monorepo, scaffolded with Better-T-Stack (`bts.jsonc` records the options). Every project, job, skill and link comes from one data file.
+How to work on the portfolio site. The repo is a Bun monorepo, scaffolded with Better-T-Stack (`bts.jsonc` records the options). Every project, job, skill and link comes from one data file.
 
 - **Web:** React 19, TanStack Router, Vite, Tailwind CSS v4 and shadcn/ui (Base UI). The page is client-rendered and builds to static files.
 - **API:** Hono on Bun. It serves the same profile data as JSON.
@@ -76,17 +76,16 @@ Then import it as `@portfolio/ui/components/<component>`.
 
 | Route                   | Returns                                                    |
 | ----------------------- | ---------------------------------------------------------- |
-| `GET /`                 | `OK`, used by the Docker health check                      |
+| `GET /`                 | `OK`, health check                      |
 | `GET /profile/:locale?` | One language's content as JSON: `en` (the default) or `ar` |
 
 ## Deploy
 
-- **Web on Netlify (live):** Netlify builds on every push to `main`, using `netlify.toml`: it installs with Bun, runs `bun x turbo run build --filter=web` and publishes `apps/web/dist`. The page needs no environment variables. `apps/web/public/robots.txt` and `sitemap.xml` are served from the site root; both name the site's address, so update them if the domain changes or a language is added.
-- **Web on Vercel (alternative):** `vercel.json` defines the `web` service. Link the project once with `bun run deploy:setup`. Then run `bun run deploy` for a preview or `bun run deploy:prod` for production.
-- **API on Docker:** `bun run docker:up` builds and starts the server from `docker-compose.yml`, and `bun run docker:down` stops it. The compose file reads `apps/web/.env` and `apps/server/.env` as build secrets, so create both before building. The server requires `CORS_ORIGIN`, the web origin allowed to call the API (see `apps/server/.env.schema`).
+- **Web on Vercel:** `vercel.json` defines the `web` service, its language fallback rewrites and its security headers. Link the project once with `bun run deploy:setup`. Then run `bun run deploy` for a preview or `bun run deploy:prod` for production. The page needs no environment variables. `apps/web/public/robots.txt` and `sitemap.xml` are served from the site root; both name the site’s address, so update them if the domain changes or a language is added.
+- **API:** not deployed. The site reads its content at build time. To run it, `bun run dev:server`. It requires `CORS_ORIGIN`, the web origin allowed to call it (see `apps/server/.env.schema`).
 
 Each app's environment schema is in its `.env.schema`. After you change one, run `bun run env:generate` to regenerate the typed `src/env.ts`.
 
 ## Security headers
 
-`apps/web/public/_headers` sets the Content-Security-Policy and other headers Netlify sends. The two `sha256-` values in `script-src` are hashes of the inline scripts in `apps/web/index.html`. After editing either script, run `bun run build`, hash the inline scripts in `apps/web/dist/index.html` (base64 SHA-256 of the text between the tags) and replace the old hashes, or the browser blocks the script. A new third-party host (a script, frame or API) needs adding to the matching directive.
+The `headers` block in `vercel.json` sets the Content-Security-Policy and other headers Vercel sends. The two `sha256-` values in `script-src` are hashes of the inline scripts in `apps/web/index.html`. After editing either script, run `bun run build`, hash the inline scripts in `apps/web/dist/index.html` (base64 SHA-256 of the text between the tags) and replace the old hashes, or the browser blocks the script. A new third-party host (a script, frame or API) needs adding to the matching directive.

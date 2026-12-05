@@ -16,7 +16,7 @@ app.use(
 	}),
 );
 
-// Health check, used by the Docker Compose healthcheck.
+// Health check.
 app.get("/", (c) => {
 	return c.text("OK");
 });

@@ -34,7 +34,7 @@ bun x biome check --write <paths>  # format and lint the files you edited
 - `apps/web/src/components/home-page.tsx` composes the page; `routes/index.tsx` renders it in English and `routes/ar.tsx` in Arabic. Sections live in `src/components/sections/` and share the 12-column layout from `Section` and `Track` in `src/components/section.tsx`.
 - **Sections and nav come from data.** The `sections` object in each bundle defines each section's `id`, title and nav label, and `navItems` derives from it. To rename, reorder or add a section, edit `sections` in both bundles and `home-page.tsx`.
 - **Arabic is right to left.** Lay out with logical utilities (`start-*`, `ms-*`, `text-start`) and mirror directional icons with `rtl:-scale-x-100`.
-- **Meta tags.** At build time `vite.config.ts` writes `index.html` once per language (`dist/index.html`, `dist/ar/index.html`), filling `lang`, `dir` and the `%PROFILE_*%` placeholders from each bundle's `meta`, so crawlers read the real title without running JavaScript. A new language path also needs its fallback rewrite in `netlify.toml` and `vercel.json`.
+- **Meta tags.** At build time `vite.config.ts` writes `index.html` once per language (`dist/index.html`, `dist/ar/index.html`), filling `lang`, `dir` and the `%PROFILE_*%` placeholders from each bundle's `meta`, so crawlers read the real title without running JavaScript. A new language path also needs its fallback rewrite in `vercel.json`.
 
 ## UI and styling
 
@@ -89,9 +89,9 @@ Hono on Bun. `GET /` is a health check and `GET /profile/:locale?` returns one l
 
 ## Deploy
 
-Netlify builds https://husamfathi.netlify.app/ from `netlify.toml` on every push to `main`. Files in `apps/web/public/` are served from the site root, so content links to them with root-relative paths (e.g. `profile.resume`). `robots.txt` and `sitemap.xml` live there too and name the site's origin and its two language pages (`/` and `/ar/`, with hreflang alternates); update both if the domain changes or a language path is added.
+Vercel builds the site from `vercel.json` (the `web` service). Its language fallback rewrites and security headers (a Content-Security-Policy that allows two inline scripts by hash and the Cal.com embed; see `docs/development.md`) are in that file. Files in `apps/web/public/` are served from the site root, so content links to them with root-relative paths (e.g. `profile.resume`). `robots.txt` and `sitemap.xml` live there too and name the site's origin and its two language pages (`/` and `/ar/`, with hreflang alternates); update both if the domain changes or a language path is added.
 
-`vercel.json` and `docker-compose.yml` (with `apps/server/Dockerfile`) came with the scaffold and aren't live.
+The API in `apps/server` is not deployed.
 
 ## Agent skills
 
