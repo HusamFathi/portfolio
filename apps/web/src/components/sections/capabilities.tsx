@@ -59,19 +59,35 @@ export function Capabilities() {
 				invalidateOnRefresh: true,
 			},
 		});
+		// An area is wiped in from its top edge and wiped out the same way, never faded: at partial
+		// opacity its text would sit under 4.5:1 for most of the scroll between two areas. Whatever
+		// is shown is at full strength. The 10% beyond the box at the open end keeps ascenders and
+		// descenders from being cut once the area has arrived.
+		const OPEN = "inset(-10% -10% -10% -10%)";
+		const NOT_YET = "inset(0% -10% 100% -10%)";
+		const GONE = "inset(100% -10% 0% -10%)";
 		items.forEach((item, i) => {
 			if (i > 0) {
 				stage.fromTo(
 					item,
-					{ opacity: 0, y: 56 },
-					{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+					{ clipPath: NOT_YET, y: 56 },
+					{ clipPath: OPEN, y: 0, duration: 0.35, ease: "power2.out" },
 					i - 0.2,
 				);
 			}
 			if (i < count - 1) {
-				stage.to(
+				// Starts from OPEN by name, and must not render that at once: the arrival above has
+				// already set this area's closed state, and an immediate render would undo it.
+				stage.fromTo(
 					item,
-					{ opacity: 0, y: -56, duration: 0.25, ease: "power2.in" },
+					{ clipPath: OPEN },
+					{
+						clipPath: GONE,
+						y: -56,
+						duration: 0.25,
+						ease: "power2.in",
+						immediateRender: false,
+					},
 					i + 0.6,
 				);
 			}

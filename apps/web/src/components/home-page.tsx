@@ -22,9 +22,11 @@ export function HomePage({ content }: { content: Content }) {
 	return (
 		<ContentProvider content={content}>
 			<Splash />
+			{/* The padding sits under `focus:` because `not-sr-only` resets padding: plain `px-4 py-2` is
+			    cancelled on focus and leaves a 20px-tall target with no room around its text. */}
 			<a
 				href="#main"
-				className="bg-primary text-primary-foreground sr-only z-50 px-4 py-2 text-sm focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
+				className="bg-primary text-primary-foreground sr-only z-50 text-sm focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:px-4 focus:py-2"
 			>
 				{ui.skipToContent}
 			</a>

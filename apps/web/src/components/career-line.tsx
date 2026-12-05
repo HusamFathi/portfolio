@@ -20,9 +20,10 @@ const yearOf = (text: string) => Number(text.match(/\d{4}/)?.[0]);
  * The career at a glance: every job and product on one time axis, drawn from the same periods
  * the rows below state. It repeats those rows, so screen readers skip it.
  *
- * Scroll story: as it comes into view the years fade in and each bar grows from its first year
- * to today, oldest first, so the visitor watches the work stack up without a gap. The bars grow
- * from the reading start, so they run right to left in Arabic.
+ * Scroll story: as it comes into view the years and names settle into place and each bar grows
+ * from its first year to today, oldest first, so the visitor watches the work stack up without a
+ * gap. The bars grow from the reading start, so they run right to left in Arabic. Only the year
+ * lines and the bars fade or scale: the words move and keep their contrast.
  */
 export function CareerLine({ className }: { className?: string }) {
 	const { experience, projects, ui } = useContent();
@@ -79,7 +80,7 @@ export function CareerLine({ className }: { className?: string }) {
 		timeline
 			.from(
 				all("[data-year]"),
-				{ opacity: 0, y: 10, stagger: 0.06, duration: 0.3, ease: "power2.out" },
+				{ y: 10, stagger: 0.06, duration: 0.3, ease: "power2.out" },
 				0,
 			)
 			.from(
@@ -93,11 +94,7 @@ export function CareerLine({ className }: { className?: string }) {
 		bars.forEach((bar, i) => {
 			const at = 0.45 + i * 0.55;
 			timeline
-				.from(
-					labels[i],
-					{ opacity: 0, y: 12, duration: 0.35, ease: "power2.out" },
-					at,
-				)
+				.from(labels[i], { y: 12, duration: 0.35, ease: "power2.out" }, at)
 				.from(
 					bar,
 					{
@@ -109,7 +106,25 @@ export function CareerLine({ className }: { className?: string }) {
 					at,
 				);
 		});
-		timeline.from(all("[data-now]"), { opacity: 0, duration: 0.5 }, ">-0.3");
+		// Today's line draws down from the top; its name, which is text, is wiped in with it from
+		// the top and settles into place, so the word never shows before its line or at partial
+		// opacity.
+		timeline
+			.from(
+				all("[data-now]"),
+				{ scaleY: 0, transformOrigin: "50% 0%", duration: 0.5 },
+				">-0.3",
+			)
+			.from(
+				all("[data-now-label]"),
+				{
+					clipPath: "inset(0% -10% 100% -10%)",
+					y: -8,
+					duration: 0.5,
+					clearProps: "clipPath",
+				},
+				"<",
+			);
 	});
 
 	return (
@@ -174,13 +189,18 @@ export function CareerLine({ className }: { className?: string }) {
 						})}
 					</ul>
 
-					{/* Today: a line down through every row, named below. */}
+					{/* Today: a line down through every row, named below. The line and its name are separate
+					    pieces, so the story can draw the line and only move the name: a fade on the line
+					    would fade the name with it. */}
 					<span
-						data-now
-						className="bg-primary absolute -top-1 -bottom-2 w-px"
+						className="absolute -top-1 -bottom-2 w-px"
 						style={{ insetInlineStart: pct(nowAt) }}
 					>
-						<span className="text-primary absolute end-1 top-full mt-1 text-sm font-medium whitespace-nowrap">
+						<span data-now className="bg-primary absolute inset-0" />
+						<span
+							data-now-label
+							className="text-primary absolute end-1 top-full mt-1 text-sm font-medium whitespace-nowrap"
+						>
 							{ui.hero.now}
 						</span>
 					</span>

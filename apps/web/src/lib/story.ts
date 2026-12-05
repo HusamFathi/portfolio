@@ -6,8 +6,9 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 /*
  * Scroll stories: pieces of the page that play as the visitor scrolls.
  *
- * Every story starts from the finished page. Elements are only hidden, dimmed or collapsed by
- * GSAP itself (`from` tweens apply before first paint), and a story's script doesn't run at all
+ * Every story starts from the finished page. Elements are only moved, clipped or collapsed by
+ * GSAP itself (`from` tweens apply before first paint). Words are never faded or dimmed, so text
+ * keeps its contrast in every state. A story's script doesn't run at all
  * under `prefers-reduced-motion`, so those visitors, and anyone without JavaScript, get the
  * content in its final form.
  */
@@ -69,7 +70,8 @@ export function useStory<T extends HTMLElement = HTMLElement>(
 
 /**
  * Eases `targets` up into place the first time `trigger` comes into view. The tween applies its
- * hidden state at once, so nothing flashes before it plays.
+ * offset at once, so nothing jumps when it plays. It only moves things: it never fades them, because
+ * most targets are text, and text at partial opacity sits under 4.5:1 while it fades.
  */
 export function rise(
 	targets: gsap.TweenTarget,
@@ -77,11 +79,10 @@ export function rise(
 	vars: gsap.TweenVars = {},
 ) {
 	return gsap.from(targets, {
-		opacity: 0,
 		y: 28,
 		duration: 0.7,
 		stagger: 0.07,
-		clearProps: "opacity,transform,filter",
+		clearProps: "transform",
 		...vars,
 		scrollTrigger: { trigger, start: "top 90%", once: true },
 	});

@@ -36,8 +36,12 @@ const clamped = (position: string) =>
 /**
  * A heading whose characters float up into place, each rising from below its line and settling
  * from a stretch. This is the "float" effect of React Bits' ScrollFloat, with its defaults except
- * a tighter stagger (0.015s between characters, not 0.03s):
+ * a tighter stagger (0.015s between characters, not 0.03s) and no opacity fade:
  * https://reactbits.dev/text-animations/scroll-float
+ *
+ * The pieces start below their line, where the word's clip mask (`.float-word`) hides them, so they
+ * need no fade to be hidden. A fade would hold the heading under 3:1 for as long as a visitor rests
+ * part-way through the reveal; the pieces that show are always at full strength.
  *
  * It fills the heading you put it in, so the page keeps its own element, id and type size:
  *
@@ -73,7 +77,6 @@ export function ScrollFloat({
 
 		const sign = direction === "down" ? -1 : 1;
 		const hidden = {
-			opacity: 0,
 			yPercent: Math.max(0, distance) * sign,
 			scaleY: stretch,
 			scaleX: stretch > 0 ? stretch ** -0.43 : 1,
@@ -95,7 +98,6 @@ export function ScrollFloat({
 					},
 		);
 		timeline.fromTo(pieces, hidden, {
-			opacity: 1,
 			yPercent: 0,
 			scaleY: 1,
 			scaleX: 1,
