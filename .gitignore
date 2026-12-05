@@ -40,7 +40,6 @@ yarn-error.log*
 
 # Deploy tooling
 .vercel
-.netlify
 
 # Testing
 coverage
@@ -55,5 +54,3 @@ temp
 # Playwright MCP screenshots
 /.playwright-mcp/
 
-# Cloudflare Wrangler local state (wrangler pages dev)
-.wrangler/

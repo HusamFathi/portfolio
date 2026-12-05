@@ -1,6 +1,0 @@
-# Cloudflare Pages reads this file; Netlify reads netlify.toml, which says the same.
-# An unknown path under /ar loads the Arabic page, so the app shows its not-found view in Arabic.
-# Any other unknown path falls back to index.html on its own (Pages does this when a site has no
-# 404.html), and files that exist, such as the CV PDF, are served as they are. A rule pointing at
-# index.html would be refused as a loop, which is why this one points at the folder.
-/ar/*  /ar/  200

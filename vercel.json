@@ -25,5 +25,32 @@
 				"service": "web"
 			}
 		}
+	],
+	"headers": [
+		{
+			"source": "/(.*)",
+			"headers": [
+				{
+					"key": "Content-Security-Policy",
+					"value": "default-src 'self'; script-src 'self' 'sha256-mFLJvwFRt+QGT+3mV9ddAwtMEJk2hvpVTohe2xcG0o0=' 'sha256-DbljZ3V/hOlG6M3RFjHD0MN7xGj2vVHB9M/jpKQYT1g=' https://app.cal.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://app.cal.com https://cal.com; font-src 'self' data:; connect-src 'self' https://app.cal.com https://cal.com https://api.cal.com; frame-src https://app.cal.com https://cal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+				},
+				{
+					"key": "X-Content-Type-Options",
+					"value": "nosniff"
+				},
+				{
+					"key": "Referrer-Policy",
+					"value": "strict-origin-when-cross-origin"
+				},
+				{
+					"key": "Permissions-Policy",
+					"value": "camera=(), microphone=(), geolocation=(), payment=()"
+				},
+				{
+					"key": "Strict-Transport-Security",
+					"value": "max-age=31536000"
+				}
+			]
+		}
 	]
 }

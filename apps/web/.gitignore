@@ -24,7 +24,6 @@
 
 # Deployment
 .vercel
-.netlify
 .wrangler
 .alchemy
 
