@@ -42,8 +42,9 @@ let leftFrom: Locale | null = null;
  * "Launch day" lands at the other end. A closing line of reassurance and a small scroll cue follow,
  * and it waits there until the visitor opens the site: scrolling down, swiping up, a click or tap
  * anywhere, or Enter, Space or the down arrow all do it. There is no visible button. Keyboards and
- * screen readers get one that shows when it is focused. The screen lifts away like a curtain and
- * the hero's own sequence starts underneath it. Asking early, before the intro has finished, plays
+ * screen readers get one that shows when it is focused. Focus starts on the dialog and passes to
+ * `<main>` as the screen lifts away like a curtain and the hero's own sequence starts underneath
+ * it. Asking early, before the intro has finished, plays
  * the rest of it quickly and then opens. A language picker sits in the corner; choosing the other
  * language swaps the page and its splash, which is already waiting.
  *
@@ -197,6 +198,12 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 				onComplete: () => {
 					leftFrom = null;
 					open();
+					// Focus is on the splash, which is about to leave the page. Hand it to the page's content
+					// first, so keyboard and screen reader users carry on from the hero and not from nowhere.
+					const main = document.getElementById("main");
+					if (main && screen.contains(document.activeElement)) {
+						main.focus({ preventScroll: true });
+					}
 					onDone();
 				},
 			});
@@ -226,7 +233,7 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 			// Never wait long: a slow network gets the splash in a fallback face rather than a late one.
 			let alive = true;
 			// Changed language from the splash: the intro has been seen, so this one starts where that one
-			// stood, with its words in place. Keyboard focus, which went with the old page, comes back here.
+			// stood, with its words in place.
 			if (leftFrom !== null && leftFrom !== locale) {
 				intro.progress(1, false);
 				gsap.from([inner, cta, ...q("[data-lang]")], {
@@ -234,8 +241,10 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 					duration: 0.35,
 					ease: "power1.out",
 				});
-				screen.focus({ preventScroll: true });
 			}
+			// Focus starts on the dialog, so a screen reader announces it by name and the first Tab lands
+			// inside it. After a language change this also brings back the focus that went with the old page.
+			screen.focus({ preventScroll: true });
 			const sample = `${ui.splash.idea} ${ui.splash.launch} ${ui.splash.promise} ${ui.splash.enter} ${stops.map((s) => s.layer).join(" ")}`;
 			Promise.race([
 				Promise.all([
