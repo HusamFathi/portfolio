@@ -1,11 +1,15 @@
 import { cn } from "@portfolio/ui/lib/utils";
 import { useEffect, useRef } from "react";
 
+/** Seconds of watched motion before the rays hold still: under the five WCAG 2.2.2 allows. */
+const settleAfter = 4.5;
+
 /**
  * Soft rays of light falling from the top of its parent, in the theme's primary color. The shader
  * is Spell UI's Light Rays, ported from three.js to plain WebGL so the page doesn't ship a 3D
- * library for one quad. It sits behind the content and takes no pointer events. It holds a still
- * frame when the visitor prefers reduced motion, and stops drawing while off screen.
+ * library for one quad. It sits behind the content and takes no pointer events. It drifts for a
+ * few seconds once the hero is in view, then holds a still frame (WCAG 2.2.2); it holds one from
+ * the start when the visitor prefers reduced motion, and stops drawing while off screen.
  */
 export function LightRays({ className }: { className?: string }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -91,14 +95,32 @@ export function LightRays({ className }: { className?: string }) {
 		let onScreen = true;
 		let frame = 0;
 		let last = 0;
+		// Moving content that starts by itself and runs past five seconds needs a way to pause it
+		// (WCAG 2.2.2). The rays drift for a few seconds of watched time, then hold the frame they
+		// reached, as they do for visitors who prefer reduced motion. Behind the opening splash no
+		// one can see them, so the clock waits for it to lift; a hidden tab can't spend it either.
+		let watched = 0;
+		let settled = false;
 		const tick = (now: number) => {
-			time += (now - last) / 1000;
+			const gap = (now - last) / 1000;
 			last = now;
-			draw();
+			if (document.documentElement.dataset.splash !== "on") {
+				// The shader's clock takes small steps so a stalled frame doesn't make the rays jump. The
+				// limit counts real time, so a slow device still stops within five seconds; a gap from a
+				// hidden tab counts for at most one.
+				time += Math.min(gap, 0.1);
+				watched += Math.min(gap, 1);
+				draw();
+				if (watched >= settleAfter) {
+					settled = true;
+					stop();
+					return;
+				}
+			}
 			frame = requestAnimationFrame(tick);
 		};
 		const start = () => {
-			if (frame || !onScreen || reducedMotion.matches) return;
+			if (frame || !onScreen || settled || reducedMotion.matches) return;
 			last = performance.now();
 			frame = requestAnimationFrame(tick);
 		};

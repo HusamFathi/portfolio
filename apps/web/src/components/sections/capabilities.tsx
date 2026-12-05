@@ -144,6 +144,15 @@ export function Capabilities() {
 			</Track>
 
 			<Track className="mt-8">
+				{/* Always mounted, so the result count is announced when it appears: a status message that
+				    arrives together with its own live region is often missed (WCAG 4.1.3). */}
+				<p role="status" className="sr-only">
+					{searching
+						? result.total === 0
+							? ui.capabilities.search.noMatches(query.trim())
+							: ui.capabilities.search.results(query.trim(), result.total)
+						: ""}
+				</p>
 				{searching ? (
 					<SkillSearchResults
 						query={query}

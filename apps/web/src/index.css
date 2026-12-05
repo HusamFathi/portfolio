@@ -257,7 +257,9 @@ html[data-splash="on"] :is(.stack-seg, .stack-layer, .stack-dot) {
 	}
 }
 
-/* The scroll cue under the closing line: a hairline with a light that keeps sliding down it. */
+/* The scroll cue under the closing line: a hairline with a light that slides down it three times
+   (4.8s), then rests. Motion that starts by itself and runs past 5 seconds needs a way to pause it
+   (WCAG 2.2.2), and a splash waiting for the visitor has no room for one. */
 @keyframes splash-cue {
 	from {
 		transform: translateY(-110%);
@@ -280,7 +282,7 @@ html[data-splash="on"] :is(.stack-seg, .stack-layer, .stack-dot) {
 	inset: 0;
 	height: 40%;
 	background: var(--primary);
-	animation: splash-cue 1.7s ease-in-out infinite;
+	animation: splash-cue 1.6s ease-in-out 3;
 }
 
 /* ───────────── Scroll stories ─────────────
@@ -304,19 +306,26 @@ html[data-splash="on"] :is(.stack-seg, .stack-layer, .stack-dot) {
 	margin: -0.14em -0.08em;
 }
 
+/* The About read-along (about.tsx): words begin in the muted color and take the full text color as
+   the scroll reaches them. Both colors are AA, so a word never sits at a contrast it can't be read
+   at; an opacity fade would have. */
+[data-read="on"] [data-word] {
+	color: var(--muted-foreground);
+	transition: color 0.25s ease-out;
+}
+[data-read="on"] [data-word].is-read {
+	color: var(--foreground);
+}
+
 /* The architecture trace (system-diagram.tsx): the line reaches each layer or step in turn and
-   lights it. Steps it hasn't reached yet sit back. */
+   lights it. The words stay at full strength the whole time (dimming text under 4.5:1 would fail
+   AA for as long as the visitor reads it), so the story is told by the line and the dots: a step the
+   line hasn't reached has a hollow dot and no line yet. */
 .trace-fill {
 	opacity: 0;
 }
 [data-trace="on"] .trace-fill {
 	opacity: 1;
-}
-[data-trace="on"] .trace-step {
-	transition: opacity 0.35s ease-out;
-}
-[data-trace="on"] .trace-step:not(.is-lit) {
-	opacity: 0.45;
 }
 .trace-dot {
 	transition:

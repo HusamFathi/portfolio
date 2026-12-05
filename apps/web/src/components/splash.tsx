@@ -422,7 +422,7 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 				{/* For keyboards and screen readers, which can't see the cue: the way in as a button that shows only while it has focus. */}
 				<button
 					type="button"
-					className="t-label hover:text-foreground focus-visible:text-foreground sr-only underline underline-offset-4 outline-none focus-visible:not-sr-only"
+					className="t-label hover:text-foreground focus-visible:text-foreground sr-only underline underline-offset-4 focus-visible:not-sr-only"
 				>
 					{ui.splash.enter}
 				</button>

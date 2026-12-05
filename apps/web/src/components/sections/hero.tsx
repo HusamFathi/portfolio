@@ -26,7 +26,9 @@ export function Hero() {
 		(p): p is LayeredProject => p.diagram.type === "layers",
 	);
 	// Scroll story: the way out. As the hero leaves, its content drifts down more slowly than the
-	// page and dims, and the light rays fade, so the first screen recedes instead of just scrolling off.
+	// page and the light rays fade, so the first screen recedes instead of just scrolling off. The
+	// content keeps full opacity: fading it would hold its text under 4.5:1 at every scroll
+	// position on the way out.
 	const ref = useStory<HTMLElement>(({ root, all }) => {
 		const leave = {
 			trigger: root,
@@ -39,7 +41,6 @@ export function Hero() {
 		if (content) {
 			gsap.to(content, {
 				y: 72,
-				opacity: 0.4,
 				ease: "none",
 				scrollTrigger: leave,
 			});

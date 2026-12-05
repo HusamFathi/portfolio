@@ -15,10 +15,11 @@ const dot = "trace-dot size-2 rounded-full border border-border-strong bg-card";
 
 /**
  * Scroll story: as the diagram crosses the screen, a line traces the system one layer or step at
- * a time, the way the hero's stack traces on load. Each step the line has reached lights up and
- * the ones ahead sit back, so the visitor watches a request travel the architecture. The line
- * runs across for a pipeline on wide screens and down otherwise. The rules for the lit and dimmed
- * states are in index.css (`data-trace`); without the story the diagram is the plain figure.
+ * a time, the way the hero's stack traces on load. Each step the line has reached lights its dot
+ * and the ones ahead wait with a hollow dot, so the visitor watches a request travel the
+ * architecture. The text is never dimmed: it stays at full contrast while the line catches up. The
+ * line runs across for a pipeline on wide screens and down otherwise. The rules for the lit state
+ * are in index.css (`data-trace`); without the story the diagram is the plain figure.
  */
 export function SystemDiagram({
 	diagram,

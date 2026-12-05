@@ -145,18 +145,15 @@ export function SkillSearchResults({
 	const shown = query.trim();
 	return (
 		<div>
+			{/* The count is announced by the live region in Capabilities, which is on the page before the
+			    first keystroke so screen readers are already listening when it changes. */}
 			{result.total === 0 ? (
-				<p
-					role="status"
-					className="text-muted-foreground border-border border-y py-8"
-				>
+				<p className="text-muted-foreground border-border border-y py-8">
 					{search.noMatches(shown)}
 				</p>
 			) : (
 				<div className="space-y-10">
-					<p role="status" className="t-label">
-						{search.results(shown, result.total)}
-					</p>
+					<p className="t-label">{search.results(shown, result.total)}</p>
 					{result.tools.length > 0 && (
 						<section aria-label={search.tools}>
 							<h3 className="t-label pb-3">{search.tools}</h3>

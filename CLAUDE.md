@@ -42,13 +42,21 @@ bun x biome check --write <paths>  # format and lint the files you edited
 - Color tokens are in `packages/ui/src/styles/globals.css`. The type scale (`t-display`, `t-h2`, `t-label` and the rest) and the `shell` container are in `apps/web/src/index.css`.
 - The theme follows the visitor's system until they press the toggle, a single button that flips between light and dark. next-themes stores the choice under `vite-ui-theme`, and a script in `index.html` applies it before first paint.
 
+Accessibility: the target is WCAG 2.2 AA, in both languages and both themes.
+
+- **Text never goes under 4.5:1, in any state.** That includes the hover state, text over the hero's light rays (the rays tint the paper behind it, so light mode's `--muted-foreground` is set to 6.4:1 on purpose) and text a scroll story has "not reached yet". Stories dim lines, dots and decoration, never words: the About read-along recolors words from muted to full strength, and the architecture trace lights its dots. Don't fade text with `opacity` for effect.
+- **Focus is the site's 2px outline.** Don't put `outline-none` on anything a keyboard can reach and don't swap it for a ring. The registry's 1px `ring-ring/50` was about 2:1. Elements that only take focus programmatically (`<main>`, sections, the splash) are the exception.
+- **A text field's edge is `border-field`** (3:1 against the page and a card), not `border-input`, which is for decoration. Controls with a text label can keep a pale border.
+- **Status messages sit in a live region that is already on the page** (`role="status"`, as the skills search count in `capabilities.tsx`), not one that mounts with its message.
+- Check with axe-core in a real browser across the whole scroll in EN and AR, light and dark. Scroll stories change what a scan sees as the page moves, so one scan at the top proves little.
+
 Design rules:
 
 - One typeface, Tajawal, sets all text in both languages, in static weights 400, 500, 700 and 800 (imported in `index.css`). JetBrains Mono (`t-sys`) sets system names only.
 - Labels are sentence case; buttons carry their text alone.
 - Numbers mark real sequences only, such as pipeline steps.
 - Two things play on load: the opening splash, then the hero's sequence (the headline's characters floating up and the stack trace). Both stop under `prefers-reduced-motion`; see "The opening splash" below.
-- `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at 30% opacity so the text stays the focus, and holds a still frame under reduced motion.
+- `LightRays` (`components/light-rays.tsx`) draws the hero background in plain WebGL, colored from `--primary`. It runs at 30% opacity so the text stays the focus, and holds a still frame under reduced motion. It also holds one after 4.5 seconds of watched motion (the clock waits while the splash covers it), because motion that starts by itself and runs past 5 seconds needs a pause control (WCAG 2.2.2). Anything else that loops on its own needs the same limit.
 - `CursorTrail` (`components/cursor-trail.tsx`, mounted in the root route) leaves a faint glowing trail behind the mouse over the whole page. `components/glow-cursor.tsx` is the React Bits GlowCursor (the TypeScript and Tailwind version from the shadcn registry, `@react-bits/GlowCursor-TS-TW`) with only its imports and class merging changed; `CursorTrail` pins it in a fixed, pointer-transparent layer, colors it from `--primary`, follows the theme toggle, and mounts nothing for touch screens or `prefers-reduced-motion`. The props are turned down from React Bits' defaults on purpose (intensity 0.65, glow 0.4, hotspot 0.2, linger 0.8); raise them there if it should be bolder.
 
 ### The opening splash
