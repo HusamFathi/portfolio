@@ -1,0 +1,9 @@
+# Security headers, served by Netlify for every path.
+# The two sha256 values in script-src are the inline scripts in index.html (theme and splash
+# marks). If you edit either script, rebuild and replace its hash (see docs/development.md).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-mFLJvwFRt+QGT+3mV9ddAwtMEJk2hvpVTohe2xcG0o0=' 'sha256-DbljZ3V/hOlG6M3RFjHD0MN7xGj2vVHB9M/jpKQYT1g=' https://app.cal.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://app.cal.com https://cal.com; font-src 'self' data:; connect-src 'self' https://app.cal.com https://cal.com https://api.cal.com; frame-src https://app.cal.com https://cal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000

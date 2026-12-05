@@ -86,3 +86,7 @@ Then import it as `@portfolio/ui/components/<component>`.
 - **API on Docker:** `bun run docker:up` builds and starts the server from `docker-compose.yml`, and `bun run docker:down` stops it. The compose file reads `apps/web/.env` and `apps/server/.env` as build secrets, so create both before building. The server requires `CORS_ORIGIN`, the web origin allowed to call the API (see `apps/server/.env.schema`).
 
 Each app's environment schema is in its `.env.schema`. After you change one, run `bun run env:generate` to regenerate the typed `src/env.ts`.
+
+## Security headers
+
+`apps/web/public/_headers` sets the Content-Security-Policy and other headers Netlify sends. The two `sha256-` values in `script-src` are hashes of the inline scripts in `apps/web/index.html`. After editing either script, run `bun run build`, hash the inline scripts in `apps/web/dist/index.html` (base64 SHA-256 of the text between the tags) and replace the old hashes, or the browser blocks the script. A new third-party host (a script, frame or API) needs adding to the matching directive.
