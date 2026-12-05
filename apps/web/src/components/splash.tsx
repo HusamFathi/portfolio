@@ -405,7 +405,7 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 					))}
 					<span
 						data-lead
-						className="bg-primary absolute inset-x-0 -top-1.5 mx-auto size-3 rounded-full shadow-[0_0_24px_var(--primary)]"
+						className="bg-primary absolute inset-x-0 -top-1.5 mx-auto size-3 rounded-full"
 					/>
 				</div>
 

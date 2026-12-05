@@ -85,7 +85,7 @@ export function SiteHeader() {
 			<div className="shell flex h-16 items-center justify-between gap-6">
 				<a
 					href="#top"
-					className="flex shrink-0 items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap"
+					className="flex shrink-0 items-baseline gap-2 text-[0.9375rem] font-semibold whitespace-nowrap"
 				>
 					{brand}
 					<span className="text-muted-foreground hidden font-normal xl:inline">
@@ -186,7 +186,7 @@ export function SiteHeader() {
 														goFromMenu(item.id);
 													}}
 													className={cn(
-														"flex items-center justify-between border-b py-4 text-lg tracking-tight last:border-0",
+														"flex items-center justify-between border-b py-4 text-lg last:border-0",
 														isActive
 															? "text-foreground"
 															: "text-muted-foreground",

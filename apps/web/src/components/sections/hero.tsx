@@ -87,7 +87,7 @@ export function Hero() {
 							className="border-border size-24 shrink-0 border object-cover sm:size-32 lg:size-40"
 						/>
 						<p>
-							<span className="block text-lg font-semibold tracking-tight">
+							<span className="block text-lg font-semibold">
 								{profile.name}
 							</span>
 							<span className="t-label block">{profile.title}</span>

@@ -164,9 +164,7 @@ function AlsoShipped() {
 	return (
 		<div className="mt-20 grid gap-y-6 lg:mt-24 lg:grid-cols-12 lg:gap-x-8">
 			<div className="lg:col-span-3">
-				<h3 className="text-lg font-semibold tracking-tight">
-					{ui.work.alsoShipped}
-				</h3>
+				<h3 className="text-lg font-semibold">{ui.work.alsoShipped}</h3>
 				<p className="t-label mt-1">{ui.work.alsoShippedNote}</p>
 			</div>
 			<div className="lg:col-span-9">

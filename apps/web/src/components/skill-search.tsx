@@ -226,7 +226,7 @@ function WorkHits({
 					<li key={h.title} className="border-border border-t py-4">
 						<a
 							href={href}
-							className="hover:text-primary inline-block text-lg font-semibold tracking-tight transition-colors"
+							className="hover:text-primary inline-block text-lg font-semibold transition-colors"
 						>
 							<Highlight text={h.title} query={query} />
 						</a>
